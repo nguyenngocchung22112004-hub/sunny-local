@@ -22,6 +22,11 @@ REVOKE ALL ON SCHEMA sunny FROM PUBLIC;`;
 
 export function postgresOptions(connectionString:string){
   const url=new URL(connectionString);
+  // Repair literal percent signs without double-encoding existing URI escapes.
+  url.password=url.password.replace(/%(?![0-9a-fA-F]{2})/g,'%25');
+  try{decodeURIComponent(url.password);}catch{
+    throw Object.assign(new Error('Percent-encode the password in DATABASE_URL'),{code:'DATABASE_URL_ENCODING'});
+  }
   // URI sslmode must not override certificate verification supplied below.
   for(const key of ['sslmode','sslcert','sslkey','sslrootcert','ssl'])url.searchParams.delete(key);
   return {connectionString:url.toString(),max:3,connectionTimeoutMillis:15000,
