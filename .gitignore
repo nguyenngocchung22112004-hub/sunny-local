@@ -1,0 +1,12 @@
+data/
+logs/
+backups/
+node_modules/
+*.apk
+*.apk.idsig
+android/*.p12
+.env
+.env.*
+!.env.example
+*.pem
+*.key

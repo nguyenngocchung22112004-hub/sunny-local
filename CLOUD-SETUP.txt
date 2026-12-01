@@ -1,0 +1,63 @@
+SUNNY LOCAL 0.2.0 — RENDER FREE + SUPABASE FREE
+
+Tình trạng: mã triển khai đã chuẩn bị. Chưa có URL online cho đến khi tạo dịch vụ.
+Bản game này hiện có 5 màn PvE, chưa phải bản đầy đủ chức năng.
+
+1. SUPABASE
+Tạo project RIÊNG cho Sunny trên gói Free, ưu tiên Singapore.
+Không dùng project đang chứa dữ liệu của ứng dụng khác.
+Trong Connect, chọn Session pooler (port 5432, hỗ trợ IPv4).
+Lấy connection string và thay mật khẩu bằng giá trị URL-encoded.
+Tải CA certificate trong phần cấu hình SSL database.
+Không đưa mật khẩu/connection string vào chat, Git hoặc APK.
+
+2. CHUYỂN TIẾN TRÌNH TRƯỚC KHI MỞ SERVER ONLINE
+Dừng server local để không có người chơi thay đổi save trong lúc chuyển.
+Dùng Node 22.23.2. Trong thư mục SunnyLocal, chạy npm ci.
+Lưu DATABASE_URL và DATABASE_CA_CERT vào file .env cục bộ (được .gitignore).
+DATABASE_CA_CERT nhận PEM nhiều dòng có dấu ngoặc kép hoặc chuỗi chứa \n.
+Chạy: node --env-file=.env --experimental-strip-types tools/migrate.ts
+Script sao lưu SQLite trước khi chuyển, giữ ID/tài khoản/mật khẩu đã băm/save/biên nhận.
+Phiên đăng nhập không được chuyển. Trận đang mở bị hủy và không phát thưởng.
+Script chỉ nhập vào database chưa có tài khoản; không ghi đè database đang chơi.
+Sau chuyển, đăng nhập lại bằng tài khoản cũ. Giữ bản backup SQLite.
+
+3. RENDER
+Tạo tài khoản Render (người dùng tự đăng ký/đăng nhập).
+Đưa NỘI DUNG thư mục outputs/SunnyCloud vào repository GitHub PRIVATE riêng.
+Không đưa toàn bộ SunnyLocal lên Git: thư mục đó có APK, dữ liệu và khóa ký.
+Render > New > Blueprint > chọn repository > render.yaml.
+Chọn Free. Không tạo Render Postgres (gói free có hạn sử dụng).
+Nhập DATABASE_URL của Supabase Session pooler và DATABASE_CA_CERT.
+Giữ nguyên xác minh TLS; không đặt rejectUnauthorized=false.
+Render tự cấp RENDER_EXTERNAL_URL. Không cần tên miền trả phí.
+Mở https://TEN-SERVER.onrender.com/health: cần ok=true và storage=postgres.
+
+4. ĐIỆN THOẠI
+Cài cập nhật Sunny-Local.apk 0.2.0 (cùng package và khóa ký cũ).
+Nhập địa chỉ https://TEN-SERVER.onrender.com trong màn đăng nhập.
+Không thêm :8787 vào địa chỉ Render. Dùng tài khoản đã chuyển.
+Lần đầu sau thời gian nghỉ, app chờ /health tối đa khoảng 90 giây.
+App dùng wss:// và thử kết nối lại nếu mất mạng.
+Trận đang chạy được giữ trên PostgreSQL khi server khởi động lại.
+Gửi lại kết quả trận không phát thưởng hai lần.
+
+5. KIỂM TRA TRƯỚC KHI BỎ PC
+Tắt Wi-Fi điện thoại, dùng 4G: đăng nhập, kiểm tra vàng/đội hình/cấp/sao cũ.
+Chơi một trận, khởi động lại server Render, đăng nhập lại và kiểm tra save.
+Thử rớt mạng rồi nối lại trong và sau trận. Xác nhận không nhận thưởng trùng.
+Server phải hoạt động khi PC đã tắt. Chưa kiểm thử online nếu chưa có URL thật.
+
+6. SAO LƯU VÀ GIỚI HẠN
+Sao lưu cloud: node --env-file=.env --experimental-strip-types tools/cloud-backup.ts
+Backup có mật khẩu đã băm và tiến trình: giữ riêng, không đăng công khai.
+Render Free ngủ sau 15 phút không có lưu lượng; mở lại khoảng một phút.
+Supabase Free có thể tạm dừng sau một tuần không hoạt động.
+Hạn mức/điều kiện miễn phí có thể thay đổi. Không bật nâng cấp trả phí tự động.
+Giữ SQLite cũ để quay lại local; tiến trình mới trên cloud không tự đồng bộ về SQLite.
+
+Tài liệu chính thức:
+https://render.com/docs/free
+https://render.com/docs/blueprint-spec
+https://supabase.com/docs/guides/database/connecting-to-postgres
+https://supabase.com/pricing
