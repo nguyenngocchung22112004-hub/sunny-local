@@ -13,6 +13,9 @@ export function startServer(options:any={}) {
   const game=new LocalGame(options.db??process.env.DATABASE_URL??join(root,'data','sunny.sqlite'),options.config??join(root,'assets','ConfigData-en.json'),{fullGame:options.fullGame,schema:options.schema});
   const publicUrl=process.env.PUBLIC_URL||process.env.RENDER_EXTERNAL_URL;
   const attempts=new Map<string,{count:number,until:number}>();
+  const connected=new Map<any,number>();
+  const httpClients=new Map<number,{seen:number,packets:any[]}>(),rpcRate=new Map<number,{count:number,until:number}>();
+  function publish(pushes:any[]=[]){const now=Date.now();for(const [id,client] of httpClients)if(now-client.seen>300000)httpClients.delete(id);for(const push of pushes){for(const [socket,id] of connected)if(socket.readyState===1&&push.targets.includes(id))socket.send(JSON.stringify(push.packet));for(const id of push.targets){const client=httpClients.get(id);if(client){client.packets.push(push.packet);if(client.packets.length>100)client.packets.shift();}}}}
   const log=(s:string)=>console.log(s);
   const server=createServer(async(req,res)=>{
     const json=(value:any,status=200)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(value));};
@@ -22,6 +25,13 @@ export function startServer(options:any={}) {
       if(req.method==='GET'&&url.pathname==='/health'){await game.db.get('SELECT 1 AS ok');return json({ok:true,game:'Sunny Local',version:game.full?'0.3.0':'0.2.0',storage:game.db.kind,protocol:game.full?'original-rebuilt':'local-v2'});}
       if(req.method==='GET'&&url.pathname==='/static/clientConfigData.json')return json({local:true,language_list:['en','vn'],package_sdk:{'com.sunny.local':'local'},version:game.full?'0.3.0':'0.2.0'});
       if(req.method==='GET'&&url.pathname==='/'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end('<meta name="viewport" content="width=device-width"><title>Sunny Local</title><h1>Sunny Local đang chạy</h1><p>Nhập địa chỉ trang này trong ứng dụng Sunny Local trên điện thoại.</p><p>Server cá nhân Sunny Rebirth. Dùng APK giao diện gốc phiên bản 0.3.0 để đăng nhập.</p>');return;}
+      if(req.method==='POST'&&url.pathname==='/rpc'){
+        let body='',size=0;for await(const chunk of req){size+=chunk.length;if(size>2097152){json({error:'Request too large'},413);req.destroy();return;}body+=chunk.toString('utf8');}
+        const message=JSON.parse(body),packet=message.packet;let cmd=typeof packet?.func_name==='string'?packet.func_name:'';
+        try{if(!Array.isArray(message.session)||!Array.isArray(packet?.params)||!cmd)throw new GameError('Malformed command');const id=await game.identify(message.session[0],message.session[1]),now=Date.now();for(const [key,bucket] of rpcRate)if(bucket.until<now)rpcRate.delete(key);let rate=rpcRate.get(id);if(!rate){rate={count:0,until:now+30000};rpcRate.set(id,rate);}if(++rate.count>120)throw new GameError('Too many requests. Wait thirty seconds.');
+          let client=httpClients.get(id);if(!client){if(httpClients.size>=200)httpClients.delete(httpClients.keys().next().value!);client={seen:now,packets:[]};httpClients.set(id,client);}client.seen=now;const waiting=client.packets.splice(0),result=await game.dispatch(id,cmd,cmd==='Login'?message.session:packet.params);publish(result.pushes);return json({packets:[...waiting,...result.events,{func_name:cmd,data:result.data}]});
+        }catch(e:any){return json({packets:[{func_name:cmd,error:{code:e instanceof DomainError?e.code:-1,msg:e instanceof GameError||e instanceof DomainError?e.message:'Invalid request or server unavailable'}}]});}
+      }
       if(req.method!=='POST'||url.pathname!=='/auth')return json({error:'Not found'},404);
       const ip=req.socket.remoteAddress||'unknown',now=Date.now();
       for(const [key,value] of attempts)if(value.until<now)attempts.delete(key);
@@ -34,7 +44,6 @@ export function startServer(options:any={}) {
     }catch(e:any){json({err_code:e instanceof DomainError?e.code:400,err_msg:e instanceof GameError||e instanceof DomainError?e.message:e instanceof SyntaxError?'Invalid JSON':'Server temporarily unavailable'},req.url==='/health'?503:200);}
   });
   const wss=new WebSocketServer({server,maxPayload:2097152});
-  const connected=new Map<any,number>();
   wss.on('connection',ws=>{
     let account:number|null=null,chain=Promise.resolve(),alive=true,count=0;
     ws.on('pong',()=>alive=true);
@@ -44,7 +53,7 @@ export function startServer(options:any={}) {
       if(cmd==='Login'){const identified=await game.identify(msg.params[0],msg.params[1]);if(account&&account!==identified)throw new GameError('Reconnect to switch account');account=identified;connected.set(ws,identified);}else if(!account)throw new GameError('Login required');
       const result=await game.dispatch(account!,cmd,msg.params);
       if(ws.readyState===1){for(const event of result.events)ws.send(JSON.stringify(event));ws.send(JSON.stringify({func_name:cmd,data:result.data}));}
-      for(const push of result.pushes||[])for(const [socket,id] of connected)if(socket.readyState===1&&push.targets.includes(id))socket.send(JSON.stringify(push.packet));
+      publish(result.pushes);
     }catch(e:any){if(ws.readyState===1)ws.send(JSON.stringify({func_name:cmd,error:{code:e instanceof DomainError?e.code:-1,msg:e instanceof GameError||e instanceof DomainError?e.message:'Invalid request or server unavailable'}}));}});});
     ws.on('error',()=>{});
     ws.on('close',()=>{clearInterval(heartbeat);connected.delete(ws);});

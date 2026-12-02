@@ -23,7 +23,7 @@ Expedition NPC, lottery odds/jackpot, Soul Shop và phần thưởng/ghép trậ
 Nam; tuầnChủ nhật05:00. GetLvReward được thay Captain Milestones vì bảng
 quà cấp cũ trong APK rỗng. SDK, GM và sự kiện thanh toán cũ không bật.
 
-KIỂM THỬ: 46/46 qua, 0bỏ qua, SQLite + PostgreSQL Docker và migration rỗng
+KIỂM THỬ: 47/47 qua, 0bỏ qua, SQLite + PostgreSQL Docker và migration rỗng
 riêng. Bao gồm rollback, restart, reconnect, claim trùng, quyền/ACL chat và
 replay, gift/pity/loot quotas, thức tỉnh/friendship/achievement, các mode,
 job chạy bù/đồng hồ lùi; kiểm tra wire cross arena theo client gốc.
@@ -45,3 +45,7 @@ ngủ; APK chờ đánh thức tối đa120giây và tự reconnect. Không dùn
 trên Render Free để lưu production. Công cụ QA chỉ bind127.0.0.1:8788 và
 work/original-preview.sqlite; QA_LEVEL/QA_ROSTER chỉ sửa tài khoản QA local.
 Build tools/build-original.ps1 (-AssetsOnly nếu chỉ sửa JS).
+
+HTTPS: APK dùng POST /rpc có xác thực session cho mỗi lệnh, cùng handler và
+biên nhận với WebSocket. Thông báo chat được xếp hàng giới hạn và nhận qua
+lệnh kế tiếp/heartbeat. Không hạ TLS; xử lý WebSocket TLS cũ trong native APK.

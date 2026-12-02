@@ -1,0 +1,19 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {once} from 'node:events';
+import {startServer} from '../server.ts';
+
+test('HTTP command transport authenticates every call, preserves event order and routes private pushes without leaking saves',async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'sunny-rpc-')),app=startServer({port:0,host:'127.0.0.1',db:join(dir,'qa.sqlite'),fullGame:true});
+ try{await once(app.server,'listening');const base='http://127.0.0.1:'+app.server.address().port;
+  const signup=async(name:string)=>{const r=await fetch(base+'/auth?api=signup',{method:'POST',body:JSON.stringify([name,'qa-password'])});return r.json();};const a=await signup('rpccaptain'),b=await signup('rpcother');
+  const rpc=async(session:any,func_name:string,params:any[]=[])=>{const response=await fetch(base+'/rpc',{method:'POST',body:JSON.stringify({session,packet:{func_name,params}})});assert.equal(response.status,200);return (await response.json()).packets;};
+  const login=await rpc(a,'Login',b);assert.equal(login.at(-1).data.fullGame,true);assert.equal(login.at(-1).func_name,'Login');await rpc(b,'Login');
+  const bad=await rpc([a[0],'invalid-session'],'BagInfo');assert.ok(bad[0].error);assert.ok(!bad[0].data);
+  const before=(await rpc(a,'PlayerInfo')).at(-1).data.player_attr;const reward=await rpc(a,'UseGiftBagCode',['SUNNYLOCAL']);assert.ok(reward.findIndex((p:any)=>p.func_name==='PlayerAttr')<reward.length-1);assert.equal(reward.at(-1).func_name,'UseGiftBagCode');const after=(await rpc(a,'PlayerInfo')).at(-1).data.player_attr;assert.ok(after.stone>before.stone);await rpc(a,'UseGiftBagCode',['SUNNYLOCAL']);assert.deepEqual((await rpc(a,'PlayerInfo')).at(-1).data.player_attr,after);
+  await rpc(a,'Chat',[-2,'spoof',b[0],'Private HTTPS message',0]);const inbox=await rpc(b,'Time');assert.ok(inbox.some((p:any)=>p.func_name==='Chat'&&p.data.chat.msg==='Private HTTPS message'));assert.ok(!(await rpc(b,'Time')).some((p:any)=>p.func_name==='Chat'));const own=(await rpc(a,'PlayerInfo')).at(-1).data;assert.equal(own.player.id,a[0]);assert.equal(own.player_attr.team_name,'rpccaptain');
+ }finally{await app.close();rmSync(dir,{recursive:true,force:true});}
+});
