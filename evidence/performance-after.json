@@ -1,0 +1,628 @@
+{
+  "label": "after",
+  "summary": {
+    "DailyInfo": {
+      "samples": 30,
+      "p50": 1048,
+      "p95": 1925
+    },
+    "GetHeros": {
+      "samples": 30,
+      "p50": 1044,
+      "p95": 1068
+    },
+    "Set": {
+      "samples": 30,
+      "p50": 1186,
+      "p95": 1202
+    },
+    "BeforeFight": {
+      "samples": 30,
+      "p50": 1619,
+      "p95": 2046
+    }
+  },
+  "failures": [],
+  "results": [
+    {
+      "cmd": "DailyInfo",
+      "ms": 1925,
+      "timing": "app;dur=426, queue;dur=0, db;dur=425, queries;desc=\"3\""
+    },
+    {
+      "cmd": "GetHeros",
+      "ms": 1917,
+      "timing": "app;dur=435, queue;dur=0, db;dur=430, queries;desc=\"3\""
+    },
+    {
+      "cmd": "Set",
+      "ms": 1197,
+      "timing": "app;dur=572, queue;dur=0, db;dur=571, queries;desc=\"4\""
+    },
+    {
+      "cmd": "BeforeFight",
+      "ms": 1622,
+      "timing": "app;dur=1002, queue;dur=0, db;dur=999, queries;desc=\"7\""
+    },
+    {
+      "cmd": "DailyInfo",
+      "ms": 1051,
+      "timing": "app;dur=424, queue;dur=0, db;dur=424, queries;desc=\"3\""
+    },
+    {
+      "cmd": "GetHeros",
+      "ms": 1048,
+      "timing": "app;dur=440, queue;dur=0, db;dur=439, queries;desc=\"3\""
+    },
+    {
+      "cmd": "Set",
+      "ms": 1202,
+      "timing": "app;dur=569, queue;dur=0, db;dur=568, queries;desc=\"4\""
+    },
+    {
+      "cmd": "BeforeFight",
+      "ms": 1960,
+      "timing": "app;dur=1336, queue;dur=0, db;dur=998, queries;desc=\"7\""
+    },
+    {
+      "cmd": "DailyInfo",
+      "ms": 1057,
+      "timing": "app;dur=450, queue;dur=0, db;dur=427, queries;desc=\"3\""
+    },
+    {
+      "cmd": "GetHeros",
+      "ms": 1062,
+      "timing": "app;dur=428, queue;dur=0, db;dur=427, queries;desc=\"3\""
+    },
+    {
+      "cmd": "Set",
+      "ms": 1175,
+      "timing": "app;dur=571, queue;dur=0, db;dur=570, queries;desc=\"4\""
+    },
+    {
+      "cmd": "BeforeFight",
+      "ms": 1599,
+      "timing": "app;dur=998, queue;dur=0, db;dur=997, queries;desc=\"7\""
+    },
+    {
+      "cmd": "DailyInfo",
+      "ms": 1062,
+      "timing": "app;dur=433, queue;dur=0, db;dur=433, queries;desc=\"3\""
+    },
+    {
+      "cmd": "GetHeros",
+      "ms": 1065,
+      "timing": "app;dur=426, queue;dur=0, db;dur=426, queries;desc=\"3\""
+    },
+    {
+      "cmd": "Set",
+      "ms": 1184,
+      "timing": "app;dur=570, queue;dur=0, db;dur=569, queries;desc=\"4\""
+    },
+    {
+      "cmd": "BeforeFight",
+      "ms": 1717,
+      "timing": "app;dur=997, queue;dur=0, db;dur=996, queries;desc=\"7\""
+    },
+    {
+      "cmd": "DailyInfo",
+      "ms": 1054,
+      "timing": "app;dur=426, queue;dur=0, db;dur=426, queries;desc=\"3\""
+    },
+    {
+      "cmd": "GetHeros",
+      "ms": 1031,
+      "timing": "app;dur=427, queue;dur=0, db;dur=426, queries;desc=\"3\""
+    },
+    {
+      "cmd": "Set",
+      "ms": 1189,
+      "timing": "app;dur=571, queue;dur=0, db;dur=571, queries;desc=\"4\""
+    },
+    {
+      "cmd": "BeforeFight",
+      "ms": 1618,
+      "timing": "app;dur=1000, queue;dur=0, db;dur=999, queries;desc=\"7\""
+    },
+    {
+      "cmd": "DailyInfo",
+      "ms": 1032,
+      "timing": "app;dur=427, queue;dur=0, db;dur=427, queries;desc=\"3\""
+    },
+    {
+      "cmd": "GetHeros",
+      "ms": 1044,
+      "timing": "app;dur=427, queue;dur=0, db;dur=426, queries;desc=\"3\""
+    },
+    {
+      "cmd": "Set",
+      "ms": 1184,
+      "timing": "app;dur=571, queue;dur=0, db;dur=570, queries;desc=\"4\""
+    },
+    {
+      "cmd": "BeforeFight",
+      "ms": 1619,
+      "timing": "app;dur=1002, queue;dur=0, db;dur=1000, queries;desc=\"7\""
+    },
+    {
+      "cmd": "DailyInfo",
+      "ms": 1048,
+      "timing": "app;dur=427, queue;dur=0, db;dur=427, queries;desc=\"3\""
+    },
+    {
+      "cmd": "GetHeros",
+      "ms": 1046,
+      "timing": "app;dur=427, queue;dur=0, db;dur=427, queries;desc=\"3\""
+    },
+    {
+      "cmd": "Set",
+      "ms": 1186,
+      "timing": "app;dur=570, queue;dur=0, db;dur=570, queries;desc=\"4\""
+    },
+    {
+      "cmd": "BeforeFight",
+      "ms": 2477,
+      "timing": "app;dur=997, queue;dur=0, db;dur=995, queries;desc=\"7\""
+    },
+    {
+      "cmd": "DailyInfo",
+      "ms": 1042,
+      "timing": "app;dur=426, queue;dur=0, db;dur=426, queries;desc=\"3\""
+    },
+    {
+      "cmd": "GetHeros",
+      "ms": 1032,
+      "timing": "app;dur=426, queue;dur=0, db;dur=426, queries;desc=\"3\""
+    },
+    {
+      "cmd": "Set",
+      "ms": 1183,
+      "timing": "app;dur=569, queue;dur=0, db;dur=568, queries;desc=\"4\""
+    },
+    {
+      "cmd": "BeforeFight",
+      "ms": 1676,
+      "timing": "app;dur=996, queue;dur=0, db;dur=995, queries;desc=\"7\""
+    },
+    {
+      "cmd": "DailyInfo",
+      "ms": 1049,
+      "timing": "app;dur=426, queue;dur=0, db;dur=425, queries;desc=\"3\""
+    },
+    {
+      "cmd": "GetHeros",
+      "ms": 1045,
+      "timing": "app;dur=429, queue;dur=0, db;dur=428, queries;desc=\"3\""
+    },
+    {
+      "cmd": "Set",
+      "ms": 1184,
+      "timing": "app;dur=570, queue;dur=0, db;dur=569, queries;desc=\"4\""
+    },
+    {
+      "cmd": "BeforeFight",
+      "ms": 1603,
+      "timing": "app;dur=996, queue;dur=0, db;dur=994, queries;desc=\"7\""
+    },
+    {
+      "cmd": "DailyInfo",
+      "ms": 1041,
+      "timing": "app;dur=426, queue;dur=0, db;dur=426, queries;desc=\"3\""
+    },
+    {
+      "cmd": "GetHeros",
+      "ms": 1068,
+      "timing": "app;dur=426, queue;dur=0, db;dur=426, queries;desc=\"3\""
+    },
+    {
+      "cmd": "Set",
+      "ms": 1176,
+      "timing": "app;dur=569, queue;dur=0, db;dur=569, queries;desc=\"4\""
+    },
+    {
+      "cmd": "BeforeFight",
+      "ms": 1619,
+      "timing": "app;dur=999, queue;dur=0, db;dur=997, queries;desc=\"7\""
+    },
+    {
+      "cmd": "DailyInfo",
+      "ms": 1046,
+      "timing": "app;dur=426, queue;dur=0, db;dur=426, queries;desc=\"3\""
+    },
+    {
+      "cmd": "GetHeros",
+      "ms": 1033,
+      "timing": "app;dur=426, queue;dur=0, db;dur=426, queries;desc=\"3\""
+    },
+    {
+      "cmd": "Set",
+      "ms": 1182,
+      "timing": "app;dur=569, queue;dur=0, db;dur=569, queries;desc=\"4\""
+    },
+    {
+      "cmd": "BeforeFight",
+      "ms": 2046,
+      "timing": "app;dur=1431, queue;dur=0, db;dur=1429, queries;desc=\"10\""
+    },
+    {
+      "cmd": "DailyInfo",
+      "ms": 1040,
+      "timing": "app;dur=426, queue;dur=0, db;dur=426, queries;desc=\"3\""
+    },
+    {
+      "cmd": "GetHeros",
+      "ms": 1041,
+      "timing": "app;dur=426, queue;dur=0, db;dur=426, queries;desc=\"3\""
+    },
+    {
+      "cmd": "Set",
+      "ms": 1187,
+      "timing": "app;dur=569, queue;dur=0, db;dur=569, queries;desc=\"4\""
+    },
+    {
+      "cmd": "BeforeFight",
+      "ms": 1614,
+      "timing": "app;dur=999, queue;dur=0, db;dur=997, queries;desc=\"7\""
+    },
+    {
+      "cmd": "DailyInfo",
+      "ms": 1032,
+      "timing": "app;dur=427, queue;dur=0, db;dur=426, queries;desc=\"3\""
+    },
+    {
+      "cmd": "GetHeros",
+      "ms": 1041,
+      "timing": "app;dur=426, queue;dur=0, db;dur=426, queries;desc=\"3\""
+    },
+    {
+      "cmd": "Set",
+      "ms": 1184,
+      "timing": "app;dur=569, queue;dur=0, db;dur=569, queries;desc=\"4\""
+    },
+    {
+      "cmd": "BeforeFight",
+      "ms": 1601,
+      "timing": "app;dur=998, queue;dur=0, db;dur=997, queries;desc=\"7\""
+    },
+    {
+      "cmd": "DailyInfo",
+      "ms": 1040,
+      "timing": "app;dur=426, queue;dur=0, db;dur=426, queries;desc=\"3\""
+    },
+    {
+      "cmd": "GetHeros",
+      "ms": 1042,
+      "timing": "app;dur=426, queue;dur=0, db;dur=426, queries;desc=\"3\""
+    },
+    {
+      "cmd": "Set",
+      "ms": 1190,
+      "timing": "app;dur=569, queue;dur=0, db;dur=569, queries;desc=\"4\""
+    },
+    {
+      "cmd": "BeforeFight",
+      "ms": 1615,
+      "timing": "app;dur=998, queue;dur=0, db;dur=996, queries;desc=\"7\""
+    },
+    {
+      "cmd": "DailyInfo",
+      "ms": 1040,
+      "timing": "app;dur=426, queue;dur=0, db;dur=426, queries;desc=\"3\""
+    },
+    {
+      "cmd": "GetHeros",
+      "ms": 1043,
+      "timing": "app;dur=427, queue;dur=0, db;dur=426, queries;desc=\"3\""
+    },
+    {
+      "cmd": "Set",
+      "ms": 1186,
+      "timing": "app;dur=569, queue;dur=0, db;dur=569, queries;desc=\"4\""
+    },
+    {
+      "cmd": "BeforeFight",
+      "ms": 1617,
+      "timing": "app;dur=998, queue;dur=0, db;dur=997, queries;desc=\"7\""
+    },
+    {
+      "cmd": "DailyInfo",
+      "ms": 1044,
+      "timing": "app;dur=426, queue;dur=0, db;dur=426, queries;desc=\"3\""
+    },
+    {
+      "cmd": "GetHeros",
+      "ms": 1030,
+      "timing": "app;dur=427, queue;dur=0, db;dur=426, queries;desc=\"3\""
+    },
+    {
+      "cmd": "Set",
+      "ms": 1206,
+      "timing": "app;dur=569, queue;dur=0, db;dur=569, queries;desc=\"4\""
+    },
+    {
+      "cmd": "BeforeFight",
+      "ms": 1623,
+      "timing": "app;dur=1004, queue;dur=0, db;dur=1003, queries;desc=\"7\""
+    },
+    {
+      "cmd": "DailyInfo",
+      "ms": 1048,
+      "timing": "app;dur=429, queue;dur=0, db;dur=428, queries;desc=\"3\""
+    },
+    {
+      "cmd": "GetHeros",
+      "ms": 1050,
+      "timing": "app;dur=430, queue;dur=0, db;dur=429, queries;desc=\"3\""
+    },
+    {
+      "cmd": "Set",
+      "ms": 1192,
+      "timing": "app;dur=572, queue;dur=0, db;dur=572, queries;desc=\"4\""
+    },
+    {
+      "cmd": "BeforeFight",
+      "ms": 1626,
+      "timing": "app;dur=1003, queue;dur=0, db;dur=1002, queries;desc=\"7\""
+    },
+    {
+      "cmd": "DailyInfo",
+      "ms": 1049,
+      "timing": "app;dur=430, queue;dur=0, db;dur=430, queries;desc=\"3\""
+    },
+    {
+      "cmd": "GetHeros",
+      "ms": 1045,
+      "timing": "app;dur=429, queue;dur=0, db;dur=428, queries;desc=\"3\""
+    },
+    {
+      "cmd": "Set",
+      "ms": 1193,
+      "timing": "app;dur=572, queue;dur=0, db;dur=572, queries;desc=\"4\""
+    },
+    {
+      "cmd": "BeforeFight",
+      "ms": 1626,
+      "timing": "app;dur=1002, queue;dur=0, db;dur=1001, queries;desc=\"7\""
+    },
+    {
+      "cmd": "DailyInfo",
+      "ms": 1049,
+      "timing": "app;dur=428, queue;dur=0, db;dur=428, queries;desc=\"3\""
+    },
+    {
+      "cmd": "GetHeros",
+      "ms": 1044,
+      "timing": "app;dur=429, queue;dur=0, db;dur=428, queries;desc=\"3\""
+    },
+    {
+      "cmd": "Set",
+      "ms": 1191,
+      "timing": "app;dur=573, queue;dur=0, db;dur=572, queries;desc=\"4\""
+    },
+    {
+      "cmd": "BeforeFight",
+      "ms": 1620,
+      "timing": "app;dur=1003, queue;dur=0, db;dur=1001, queries;desc=\"7\""
+    },
+    {
+      "cmd": "DailyInfo",
+      "ms": 1054,
+      "timing": "app;dur=430, queue;dur=0, db;dur=429, queries;desc=\"3\""
+    },
+    {
+      "cmd": "GetHeros",
+      "ms": 1046,
+      "timing": "app;dur=429, queue;dur=0, db;dur=429, queries;desc=\"3\""
+    },
+    {
+      "cmd": "Set",
+      "ms": 1193,
+      "timing": "app;dur=574, queue;dur=0, db;dur=573, queries;desc=\"4\""
+    },
+    {
+      "cmd": "BeforeFight",
+      "ms": 1609,
+      "timing": "app;dur=1002, queue;dur=0, db;dur=1001, queries;desc=\"7\""
+    },
+    {
+      "cmd": "DailyInfo",
+      "ms": 1046,
+      "timing": "app;dur=427, queue;dur=0, db;dur=427, queries;desc=\"3\""
+    },
+    {
+      "cmd": "GetHeros",
+      "ms": 1048,
+      "timing": "app;dur=427, queue;dur=0, db;dur=427, queries;desc=\"3\""
+    },
+    {
+      "cmd": "Set",
+      "ms": 1189,
+      "timing": "app;dur=571, queue;dur=0, db;dur=570, queries;desc=\"4\""
+    },
+    {
+      "cmd": "BeforeFight",
+      "ms": 1618,
+      "timing": "app;dur=1002, queue;dur=0, db;dur=1001, queries;desc=\"7\""
+    },
+    {
+      "cmd": "DailyInfo",
+      "ms": 1042,
+      "timing": "app;dur=427, queue;dur=0, db;dur=427, queries;desc=\"3\""
+    },
+    {
+      "cmd": "GetHeros",
+      "ms": 1044,
+      "timing": "app;dur=428, queue;dur=0, db;dur=427, queries;desc=\"3\""
+    },
+    {
+      "cmd": "Set",
+      "ms": 1186,
+      "timing": "app;dur=571, queue;dur=0, db;dur=570, queries;desc=\"4\""
+    },
+    {
+      "cmd": "BeforeFight",
+      "ms": 1621,
+      "timing": "app;dur=1000, queue;dur=0, db;dur=999, queries;desc=\"7\""
+    },
+    {
+      "cmd": "DailyInfo",
+      "ms": 1898,
+      "timing": "app;dur=425, queue;dur=0, db;dur=424, queries;desc=\"3\""
+    },
+    {
+      "cmd": "GetHeros",
+      "ms": 1039,
+      "timing": "app;dur=425, queue;dur=0, db;dur=424, queries;desc=\"3\""
+    },
+    {
+      "cmd": "Set",
+      "ms": 1178,
+      "timing": "app;dur=567, queue;dur=0, db;dur=567, queries;desc=\"4\""
+    },
+    {
+      "cmd": "BeforeFight",
+      "ms": 2032,
+      "timing": "app;dur=1418, queue;dur=0, db;dur=1417, queries;desc=\"10\""
+    },
+    {
+      "cmd": "DailyInfo",
+      "ms": 1029,
+      "timing": "app;dur=424, queue;dur=0, db;dur=424, queries;desc=\"3\""
+    },
+    {
+      "cmd": "GetHeros",
+      "ms": 1042,
+      "timing": "app;dur=425, queue;dur=0, db;dur=424, queries;desc=\"3\""
+    },
+    {
+      "cmd": "Set",
+      "ms": 1180,
+      "timing": "app;dur=567, queue;dur=0, db;dur=567, queries;desc=\"4\""
+    },
+    {
+      "cmd": "BeforeFight",
+      "ms": 1613,
+      "timing": "app;dur=996, queue;dur=0, db;dur=993, queries;desc=\"7\""
+    },
+    {
+      "cmd": "DailyInfo",
+      "ms": 1937,
+      "timing": "app;dur=426, queue;dur=0, db;dur=426, queries;desc=\"3\""
+    },
+    {
+      "cmd": "GetHeros",
+      "ms": 1039,
+      "timing": "app;dur=426, queue;dur=0, db;dur=426, queries;desc=\"3\""
+    },
+    {
+      "cmd": "Set",
+      "ms": 1185,
+      "timing": "app;dur=569, queue;dur=0, db;dur=569, queries;desc=\"4\""
+    },
+    {
+      "cmd": "BeforeFight",
+      "ms": 1617,
+      "timing": "app;dur=998, queue;dur=0, db;dur=997, queries;desc=\"7\""
+    },
+    {
+      "cmd": "DailyInfo",
+      "ms": 1058,
+      "timing": "app;dur=426, queue;dur=0, db;dur=426, queries;desc=\"3\""
+    },
+    {
+      "cmd": "GetHeros",
+      "ms": 1044,
+      "timing": "app;dur=426, queue;dur=0, db;dur=426, queries;desc=\"3\""
+    },
+    {
+      "cmd": "Set",
+      "ms": 1185,
+      "timing": "app;dur=569, queue;dur=0, db;dur=569, queries;desc=\"4\""
+    },
+    {
+      "cmd": "BeforeFight",
+      "ms": 1618,
+      "timing": "app;dur=998, queue;dur=0, db;dur=997, queries;desc=\"7\""
+    },
+    {
+      "cmd": "DailyInfo",
+      "ms": 1042,
+      "timing": "app;dur=427, queue;dur=0, db;dur=426, queries;desc=\"3\""
+    },
+    {
+      "cmd": "GetHeros",
+      "ms": 1041,
+      "timing": "app;dur=426, queue;dur=0, db;dur=426, queries;desc=\"3\""
+    },
+    {
+      "cmd": "Set",
+      "ms": 1182,
+      "timing": "app;dur=570, queue;dur=0, db;dur=569, queries;desc=\"4\""
+    },
+    {
+      "cmd": "BeforeFight",
+      "ms": 1620,
+      "timing": "app;dur=997, queue;dur=0, db;dur=996, queries;desc=\"7\""
+    },
+    {
+      "cmd": "DailyInfo",
+      "ms": 1029,
+      "timing": "app;dur=426, queue;dur=0, db;dur=426, queries;desc=\"3\""
+    },
+    {
+      "cmd": "GetHeros",
+      "ms": 1044,
+      "timing": "app;dur=427, queue;dur=0, db;dur=427, queries;desc=\"3\""
+    },
+    {
+      "cmd": "Set",
+      "ms": 1189,
+      "timing": "app;dur=569, queue;dur=0, db;dur=568, queries;desc=\"4\""
+    },
+    {
+      "cmd": "BeforeFight",
+      "ms": 1612,
+      "timing": "app;dur=998, queue;dur=0, db;dur=997, queries;desc=\"7\""
+    },
+    {
+      "cmd": "DailyInfo",
+      "ms": 1030,
+      "timing": "app;dur=426, queue;dur=0, db;dur=426, queries;desc=\"3\""
+    },
+    {
+      "cmd": "GetHeros",
+      "ms": 1042,
+      "timing": "app;dur=426, queue;dur=0, db;dur=426, queries;desc=\"3\""
+    },
+    {
+      "cmd": "Set",
+      "ms": 1183,
+      "timing": "app;dur=569, queue;dur=0, db;dur=569, queries;desc=\"4\""
+    },
+    {
+      "cmd": "BeforeFight",
+      "ms": 1614,
+      "timing": "app;dur=997, queue;dur=0, db;dur=996, queries;desc=\"7\""
+    },
+    {
+      "cmd": "DailyInfo",
+      "ms": 1049,
+      "timing": "app;dur=427, queue;dur=0, db;dur=427, queries;desc=\"3\""
+    },
+    {
+      "cmd": "GetHeros",
+      "ms": 1042,
+      "timing": "app;dur=427, queue;dur=0, db;dur=426, queries;desc=\"3\""
+    },
+    {
+      "cmd": "Set",
+      "ms": 1189,
+      "timing": "app;dur=569, queue;dur=0, db;dur=569, queries;desc=\"4\""
+    },
+    {
+      "cmd": "BeforeFight",
+      "ms": 1615,
+      "timing": "app;dur=997, queue;dur=0, db;dur=996, queries;desc=\"7\""
+    }
+  ]
+}

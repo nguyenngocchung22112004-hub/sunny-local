@@ -34,3 +34,21 @@ cache invalidation/rollback, reward snapshot rollback, job chạy bù, HTTP
 batch/auth/ACL/chat, client coalesce/batch và giữ riêng lệnh mua trùng.
 Kiểm tra Supabase staging: TLS xác thực, save production giữ nguyên,
 receipt và snapshot đúng. Đo Render sau triển khai và QA MuMu ghi bổ sung.
+
+KẾT QUẢ RENDER SAU TRIỂN KHAI d2472cc — 30 mẫu/lệnh, server đang thức:
+DailyInfo p50=1048ms p95=1925ms (trước p50=4103ms).
+GetHeros p50=1044ms p95=1068ms (trước p50=1062ms).
+Set p50=1186ms p95=1202ms (trước p50=8648ms).
+BeforeFight p50=1619ms p95=2046ms (trước p50=8435ms).
+120/120 yêu cầu hợp lệ, không lỗi trong lần đo hoàn chỉnh. Hai lần đo
+ban đầu dừng do nhận HTML trong lúc rollout; không tính vào mẫu hoàn chỉnh.
+BeforeFight dùng lại trận mở của tài khoản QA, không đại diện mọi trận mới.
+Baseline chỉ 3 mẫu nên so sánh p95 cần thận trọng. Free vẫn có cold start.
+MuMu APK mới đăng nhập cá nhân thành công: Login 1483ms, PlayerInfo1219ms,
+Set1846ms; một lần Login khác11682ms, chưa loại bỏ mọi biến động mạng.
+APK đã chuyển đến Download/Sunny-Rebirth-Personal.apk trên điện thoại,
+SHA256 963d92e6ec4795c72f858b63e71c51091afbfafb04f2e134643199b9e69387ae.
+Không kiểm thử trò chơi trên điện thoại.
+Trận mới 1-1 trên MuMu, tài khoản cá nhân: BeforeFight4646ms (baseline
+native trước tối ưu khoảng15giây); vào được battle nguyên bản. Đây là
+mẫu trận mới riêng, không thay thế benchmark idempotent ở trên.
