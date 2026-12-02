@@ -1,0 +1,36 @@
+TỐI ƯU PHẢN HỒI — 02/12/2026
+
+Đã đo trước cập nhật trên Render, 3mẫu/lệnh, server đang thức:
+DailyInfo p50=4103ms; GetHeros p50=1062ms; Set p50=8648ms;
+BeforeFight p50=8435ms. BeforeFight ở phép đo này dùng lại cùng trận đang
+mở để đo đường kiểm tra/idempotent; không coi là thời gian mọi trận mới.
+
+Thay đổi: PostgreSQL đọc riêng không giữ khóa ghi toàn schema; giao dịch
+chỉ đọc ở mức REPEATABLE READ. Giữ khóa ghi và biên nhận cũ. SQLite vẫn
+xếp hàng toàn bộ giao dịch. Cache SELECT chỉ trong một giao dịch, trả bản
+sao và hủy khi bảng liên quan thay đổi; không cache token đăng nhập.
+
+Khai báo chính sách lệnh tường minh. Time không gọi database/game jobs;
+Set/SetLastGuide/SetLastDialog không chụp lại toàn bộ kho/tướng. BeforeFight
+và BuyGoods2 chỉ so sánh PlayerAttr, các thao tác khác mặc định giữ thông
+báo đầy đủ. Snapshot legacy PostgreSQL gom một SELECT và một UPDATE.
+
+Job ngày/tuần chạy khi khởi động và kiểm tra30giây/lần khi server thức.
+Trạng thái job vẫn lưu DB và chạy bù sau ngủ. Thay đổi xếp hạng lưu snapshot
+thưởng cùng giao dịch, không chờ timer; rollback hủy cả hai.
+
+HTTPS /rpc tương thích yêu cầu packet cũ; nhận thêm packets tối đa16lệnh
+chỉ đọc, một lần xác thực và một snapshot đọc. Batch chứa lệnh ghi bị từ
+chối toàn bộ. APK gom lệnh đọc trong10ms và gộp lệnh đọc trùng đang chờ;
+không gộp hay tự gửi lại thao tác tiêu tiền. Thông tin cá nhân vẫn lấy từ
+personal-login.json khi build, file này không đưa vào Git.
+
+Server-Timing và log PERF chỉ có tên lệnh, số truy vấn/cache hit và thời
+ gian xử lý/database/hàng đợi; không có payload, token hay mật khẩu.
+
+Kiểm thử:53qua/0bỏ qua với SQLite, Docker PostgreSQL và migration rỗng.
+Đã kiểm tra snapshot read trong lúc writer chưa commit, cấm ghi trong read,
+cache invalidation/rollback, reward snapshot rollback, job chạy bù, HTTP
+batch/auth/ACL/chat, client coalesce/batch và giữ riêng lệnh mua trùng.
+Kiểm tra Supabase staging: TLS xác thực, save production giữ nguyên,
+receipt và snapshot đúng. Đo Render sau triển khai và QA MuMu ghi bổ sung.

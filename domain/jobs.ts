@@ -2,6 +2,14 @@ import {settleWars} from './war.ts';
 import type {FullGame} from './game.ts';
 import {gameCycle} from './config.ts';
 const DAY=86400000;
+const runners=new WeakMap<FullGame,{dirty:boolean,last:number,due:number,running?:Promise<any>}>();
+function runner(game:FullGame){let state=runners.get(game);if(!state){state={dirty:false,last:0,due:0};runners.set(game,state);}return state;}
+export function markJobsDirty(game:FullGame){runner(game).dirty=true;}
+export async function refreshScheduledRankings(game:FullGame,command:string){
+ const arena=command==='ArenaInfo'||command==='ArenaFight',wheel=command==='CsLucky',kinds=arena?['arena-daily','arena-weekly']:wheel?['lottery-weekly']:['guild-weekly'];const s=game.store,now=s.clock();
+ for(const kind of kinds){const weekly=kind!=='arena-daily',latest=await s.db.get('SELECT MAX(due) AS due FROM scheduled_jobs WHERE kind=? AND completed IS NOT NULL',kind),due=Math.max(boundary(now,weekly),Number(latest?.due||0)+(weekly?7:1)*DAY);await s.db.run('INSERT INTO scheduled_jobs VALUES(?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET payload=excluded.payload WHERE scheduled_jobs.completed IS NULL',kind+':'+due,kind,due,JSON.stringify({entries:await ranking(game,kind,now)}),null);}
+}
+export async function maybeRunScheduledJobs(game:FullGame){const state=runner(game),now=game.store.clock();if(state.running)return state.running;if(now>=state.last&&now<state.due&&(!state.dirty||now-state.last<30000))return;state.running=runScheduledJobs(game);try{return await state.running;}finally{state.running=undefined;}}
 function boundary(now:number,weekly:boolean){const cycle=gameCycle(now,weekly);return Date.parse(cycle+'T00:00:00Z')-2*3600000+(weekly?7:1)*DAY;}
 async function ranking(game:FullGame,kind:string,now:number){const s=game.store;if(kind==='lottery-weekly')return Object.values((await s.system(10000001,'lottery-global:cross:'+gameCycle(now,true),{ranks:{}})).ranks).sort((a:any,b:any)=>b.luck_point-a.luck_point||a.player_id-b.player_id).map((r:any,i)=>({player:r.player_id,rank:i+1}));if(kind==='guild-weekly'){const groups=(await s.db.all('SELECT id,properties FROM guilds')).map((r:any)=>({id:Number(r.id),...JSON.parse(r.properties)})).sort((a:any,b:any)=>(b.warWins||0)-(a.warWins||0)||a.id-b.id);return (await s.db.all('SELECT m.player,m.guild FROM guild_members m JOIN players p ON p.id=m.player WHERE p.account IS NOT NULL')).map((r:any)=>({player:Number(r.player),rank:groups.findIndex(g=>g.id===Number(r.guild))+1}));}return (await s.db.all("SELECT e.player,e.rank FROM arena_entries e JOIN players p ON p.id=e.player WHERE e.mode='arena' AND p.account IS NOT NULL")).map((r:any)=>({player:Number(r.player),rank:Number(r.rank)}));}
 // Persist ranking snapshots, due times and receipts. Sleeping hosts use the last
@@ -18,4 +26,5 @@ export async function runScheduledJobs(game:FullGame){const s=game.store,c=game.
   }
   const latest=await s.db.get('SELECT MAX(due) AS due FROM scheduled_jobs WHERE kind=? AND completed IS NOT NULL',kind),due=Math.max(boundary(now,weekly),Number(latest?.due||0)+(weekly?7:1)*DAY);await s.db.run('INSERT INTO scheduled_jobs VALUES(?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET payload=excluded.payload',kind+':'+due,kind,due,JSON.stringify({entries:await ranking(game,kind,now)}),null);
  }
+ s.db.afterCommit(()=>{const state=runner(game);state.dirty=false;state.last=now;state.due=boundary(now,false);});
 });}

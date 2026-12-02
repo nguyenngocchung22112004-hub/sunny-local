@@ -37,49 +37,41 @@ export function postgresOptions(connectionString:string){
 export async function openDatabase(path:string,options:{schema?:string}={}) {
   const schema=options.schema??process.env.DATABASE_SCHEMA??'sunny';
   if(!/^sunny(?:_[a-z0-9]+)*$/.test(schema))throw Error('Invalid database schema');
-  const remote=/^postgres(ql)?:/.test(path),context=new AsyncLocalStorage<any>();
-  let tail=Promise.resolve();
-  const db=remote?null:new DatabaseSync(path);
-  const pool=remote?new pg.Pool(postgresOptions(path)):null;
+  const remote=/^postgres(ql)?:/.test(path),context=new AsyncLocalStorage<any>(),measurement=new AsyncLocalStorage<any>();
+  let tail=Promise.resolve();const readers=new Set<Promise<any>>();
+  const db=remote?null:new DatabaseSync(path),pool=remote?new pg.Pool(postgresOptions(path)):null;
   pool?.on('error',()=>console.error('Database connection interrupted'));
-  async function transaction(fn:()=>any):Promise<any> {
-    if(context.getStore())return fn();
-    let release:()=>void=()=>{};
-    const previous=tail;tail=new Promise<void>(r=>release=r);await previous;
-    let client:any;
-    try {
-      client=pool?await pool.connect():db;
-      // schema is restricted to lowercase identifiers above. Keep lock acquisition
-      // and search_path in the same transaction with one network round trip.
-      await (pool?client.query("BEGIN;SELECT pg_advisory_xact_lock(hashtextextended('"+schema+"',878701));SET LOCAL search_path TO "+schema+', public'):db!.exec('BEGIN IMMEDIATE'));
-      return await context.run(client,async()=>{
-        try{const result=await fn();await(pool?client.query('COMMIT'):db!.exec('COMMIT'));return result;}
-        catch(e){await(pool?client.query('ROLLBACK'):db!.exec('ROLLBACK'));throw e;}
-      });
+  async function driver(client:any,sql:string,args:any[]=[]){const began=performance.now();try{return await client.query(sql,args);}finally{const m=measurement.getStore();if(m){m.queries++;m.dbMs+=performance.now()-began;}}}
+  async function execute(fn:()=>any,readOnly=false):Promise<any>{
+    const current=context.getStore();if(current){if(current.readOnly&&!readOnly)throw Error('Write transaction inside read-only request');return fn();}
+    let release:()=>void=()=>{};const began=performance.now();
+    if(!readOnly||!pool){const previous=tail;tail=new Promise<void>(r=>release=r);await previous;}
+    const m=measurement.getStore();if(m)m.queueMs+=performance.now()-began;
+    let client:any;try{client=pool?await pool.connect():db;
+      const begin=readOnly&&pool?'BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY;SET LOCAL search_path TO '+schema+', public':"BEGIN;SELECT pg_advisory_xact_lock(hashtextextended('"+schema+"',878701));SET LOCAL search_path TO "+schema+', public';
+      if(pool)await driver(client,begin);else db!.exec('BEGIN IMMEDIATE');
+      return await context.run({client,readOnly,cache:new Map(),revision:0,afterCommit:[]},async()=>{const ctx=context.getStore();try{const result=await fn();if(pool)await driver(client,'COMMIT');else db!.exec('COMMIT');for(const commit of ctx.afterCommit)commit();return result;}catch(error){if(pool)await driver(client,'ROLLBACK');else db!.exec('ROLLBACK');throw error;}});
     }finally{if(pool&&client)client.release();release();}
   }
+  const transaction=(fn:()=>any)=>execute(fn,false);
+  async function read(fn:()=>any):Promise<any>{if(context.getStore())return fn();const pending=execute(fn,true);readers.add(pending);try{return await pending;}finally{readers.delete(pending);}}
+  function invalidate(sql:string){const ctx=context.getStore();ctx.revision++;const match=sql.match(/^\s*(?:INSERT\s+INTO|UPDATE|DELETE\s+FROM)\s+(?:[a-z_]+\.)?([a-z_]+)/i);if(!match){ctx.cache.clear();return;}const table=match[1].toLowerCase();for(const [key,item] of ctx.cache)if(item.tables.has(table))ctx.cache.delete(key);}
   async function query(sql:string,args:any[],mode:'get'|'all'|'run'):Promise<any>{
-    if(!context.getStore())return transaction(()=>query(sql,args,mode));
-    if(pool){let i=0;const result=await context.getStore().query(sql.replace(/\?/g,()=>'$'+(++i)),args);return mode==='get'?result.rows[0]:mode==='all'?result.rows:{lastInsertRowid:result.rows[0]?.id,changes:result.rowCount};}
-    const stmt=db!.prepare(sql);
-    if(mode==='get')return stmt.get(...args);
-    if(mode==='all')return stmt.all(...args);
-    if(/RETURNING id\s*$/i.test(sql)){const row:any=stmt.get(...args);return {lastInsertRowid:row.id,changes:1};}
-    return stmt.run(...args);
+    if(!context.getStore())return mode==='run'?transaction(()=>query(sql,args,mode)):read(()=>query(sql,args,mode));
+    const ctx=context.getStore(),select=/^\s*SELECT\b/i.test(sql),cacheable=select&&!/FOR\s+UPDATE|random\(|now\(|clock_timestamp/i.test(sql),key=JSON.stringify([mode,sql,args]),revision=ctx.revision;
+    if(ctx.readOnly&&!select)throw Error('Non-SELECT query in read-only request');
+    if(cacheable&&ctx.cache.has(key)){const m=measurement.getStore();if(m)m.cacheHits++;return structuredClone(ctx.cache.get(key).value);}
+    if(!select)invalidate(sql);let value:any;
+    if(pool){let i=0;const result=await driver(ctx.client,sql.replace(/\?/g,()=>'$'+(++i)),args);value=mode==='get'?result.rows[0]:mode==='all'?result.rows:{lastInsertRowid:result.rows[0]?.id,changes:result.rowCount};}
+    else{const began=performance.now();try{const stmt=db!.prepare(sql);value=mode==='get'?stmt.get(...args):mode==='all'?stmt.all(...args):/RETURNING id\s*$/i.test(sql)?(()=>{const row:any=stmt.get(...args);return {lastInsertRowid:row.id,changes:1};})():stmt.run(...args);}finally{const m=measurement.getStore();if(m){m.queries++;m.dbMs+=performance.now()-began;}}}
+    if(cacheable&&revision===ctx.revision)ctx.cache.set(key,{value:structuredClone(value),tables:new Set([...sql.matchAll(/\b(?:FROM|JOIN)\s+(?:[a-z_]+\.)?([a-z_]+)/gi)].map(m=>m[1].toLowerCase()))});return value;
   }
-  return {
-    kind:remote?'postgres':'sqlite',schema,transaction,
-    get:(sql:string,...args:any[])=>query(sql,args,'get'),
-    all:(sql:string,...args:any[])=>query(sql,args,'all'),
-    run:(sql:string,...args:any[])=>query(sql,args,'run'),
-    async exec(sql:string){return transaction(()=>pool?context.getStore().query(sql):db!.exec(sql));},
-    async initialize(){
-      if(pool){await transaction(async()=>{await context.getStore().query(postgresSchema.replaceAll('sunny.',schema+'.').replace('SCHEMA IF NOT EXISTS sunny;','SCHEMA IF NOT EXISTS '+schema+';').replace('SCHEMA sunny FROM', 'SCHEMA '+schema+' FROM'));});}
-      else{db!.exec('PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON;'+sqliteSchema);}
-      await query('DELETE FROM sessions WHERE expires < ?',[Date.now()],'run');
-      // Cloud restarts/redeploys must not cancel an active phone battle.
-      if(!pool)await query("UPDATE battles SET status='cancelled' WHERE status='open'",[],'run');
-    },
-    async close(){await tail;if(pool)await pool.end();else db!.close();}
+  return {kind:remote?'postgres':'sqlite',schema,transaction,read,
+    afterCommit(fn:()=>void){const ctx=context.getStore();if(!ctx)throw Error('Transaction required');ctx.afterCommit.push(fn);},
+    async measure(fn:()=>any){const metrics={queries:0,dbMs:0,queueMs:0,cacheHits:0,totalMs:0},start=performance.now();const value=await measurement.run(metrics,fn);metrics.totalMs=performance.now()-start;return {value,metrics:Object.fromEntries(Object.entries(metrics).map(([k,v])=>[k,Math.round(v)]))};},
+    get:(sql:string,...args:any[])=>query(sql,args,'get'),all:(sql:string,...args:any[])=>query(sql,args,'all'),run:(sql:string,...args:any[])=>query(sql,args,'run'),
+    async exec(sql:string){return transaction(()=>{invalidate(sql);return pool?driver(context.getStore().client,sql):db!.exec(sql);});},
+    async initialize(){if(pool)await transaction(async()=>{await driver(context.getStore().client,postgresSchema.replaceAll('sunny.',schema+'.').replace('SCHEMA IF NOT EXISTS sunny;','SCHEMA IF NOT EXISTS '+schema+';').replace('SCHEMA sunny FROM', 'SCHEMA '+schema+' FROM'));});else db!.exec('PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON;'+sqliteSchema);await query('DELETE FROM sessions WHERE expires < ?',[Date.now()],'run');if(!pool)await query("UPDATE battles SET status='cancelled' WHERE status='open'",[],'run');},
+    async close(){await tail;await Promise.allSettled([...readers]);if(pool)await pool.end();else db!.close();}
   };
 }

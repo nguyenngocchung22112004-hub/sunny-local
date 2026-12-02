@@ -1,0 +1,87 @@
+{
+  "label": "before",
+  "summary": {
+    "DailyInfo": {
+      "samples": 3,
+      "p50": 4103,
+      "p95": 4105
+    },
+    "GetHeros": {
+      "samples": 3,
+      "p50": 1062,
+      "p95": 4102
+    },
+    "Set": {
+      "samples": 3,
+      "p50": 8648,
+      "p95": 8778
+    },
+    "BeforeFight": {
+      "samples": 3,
+      "p50": 8435,
+      "p95": 8639
+    }
+  },
+  "results": [
+    {
+      "cmd": "DailyInfo",
+      "ms": 4105,
+      "timing": null
+    },
+    {
+      "cmd": "GetHeros",
+      "ms": 1055,
+      "timing": null
+    },
+    {
+      "cmd": "Set",
+      "ms": 5594,
+      "timing": null
+    },
+    {
+      "cmd": "BeforeFight",
+      "ms": 8435,
+      "timing": null
+    },
+    {
+      "cmd": "DailyInfo",
+      "ms": 4103,
+      "timing": null
+    },
+    {
+      "cmd": "GetHeros",
+      "ms": 4102,
+      "timing": null
+    },
+    {
+      "cmd": "Set",
+      "ms": 8648,
+      "timing": null
+    },
+    {
+      "cmd": "BeforeFight",
+      "ms": 5584,
+      "timing": null
+    },
+    {
+      "cmd": "DailyInfo",
+      "ms": 1280,
+      "timing": null
+    },
+    {
+      "cmd": "GetHeros",
+      "ms": 1062,
+      "timing": null
+    },
+    {
+      "cmd": "Set",
+      "ms": 8778,
+      "timing": null
+    },
+    {
+      "cmd": "BeforeFight",
+      "ms": 8639,
+      "timing": null
+    }
+  ]
+}

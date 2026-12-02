@@ -3,7 +3,8 @@ import { randomBytes, randomInt, scryptSync, timingSafeEqual, createHash } from 
 import { readFileSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import {FullGame} from './domain/game.ts';
-import {runScheduledJobs} from './domain/jobs.ts';
+import {refreshScheduledRankings} from './domain/jobs.ts';
+import {commandPolicy,rankingChanges} from './domain/command-policy.ts';
 
 export class GameError extends Error { code = 400; }
 const fail = (s: string): never => { throw new GameError(s); };
@@ -49,14 +50,21 @@ export class LocalGame {
   async save(id:number,s:any){await this.db.run('UPDATE saves SET json=? WHERE account=?',JSON.stringify(s),id);if(this.full)await this.full.store.mirrorLegacy(id,s);}
   async view(id:number){const s=await this.load(id);return {...s,chapters:this.chapters.map((c:any,i:number)=>({id:c.id,name:c.name,gold:c.coin,heroExp:c.hero_exp,teamExp:c.team_exp,stars:s.stars[c.id]||0,unlocked:i===0||!!s.stars[this.chapters[i-1].id]})),heroes:s.heroes.map((h:any)=>({...h,name:this.config.hero.find((x:any)=>x.id===h.id).name,upgradeCost:h.level*100,maxLevel:20}))};}
   async dispatch(id:number,cmd:string,p:any[]){
+    await this.ready;
+    const measured=await this.db.measure(()=>this.dispatchCommand(id,cmd,p));return {...measured.value,metrics:measured.metrics};
+  }
+  async dispatchCommand(id:number,cmd:string,p:any[]){
     await this.ready;if(!this.full)return {data:await this.command(id,cmd,p),events:[],pushes:[]};
-    return this.transaction(async()=>{
-      const passive=!['SpInfo','SkillUpgradeInfo'].includes(cmd)&&(/^(Get|Player|Has)/.test(cmd)||/(Info|Rank|Logs|History|Historys)$/.test(cmd)||['Login','Time','DailyGet','MidnightGet','ChatMessage','BlackList','CaptainGoals','CrossDarkArenaAllRankInfo','MatcDarkhFighters','CrossMatcDarkhFighters','MatchFighters'].includes(cmd));
-      if(passive){if(['Login','Time','MessageInfo'].includes(cmd))await runScheduledJobs(this.full!);if(cmd==='Login'||cmd==='PlayerInfo')await this.full!.regenerate(id);const data=await this.command(id,cmd,p);if(cmd==='ArenaInfo')await runScheduledJobs(this.full!);return {data,events:[],pushes:[]};}
-      await runScheduledJobs(this.full!);const before=await this.full!.snapshot(id);await this.full!.regenerate(id);
-      const data=await this.command(id,cmd,p),after=await this.full!.snapshot(id),pushes=data?._push||[];
-      if(data&&Object.hasOwn(data,'_push'))delete data._push;if(['ArenaFight','CsLucky','ApplyGroup','CreateGroup','ExitGroup','AduitGroupApplyLog'].includes(cmd))await runScheduledJobs(this.full!);
-      return {data,pushes,events:[...this.full!.notifications(before,after),...(data?.converted||[]).map((heroId:number)=>({func_name:'Hero2Soul',data:{heroId}}))]};
+    if(cmd==='Time')return {data:await this.command(id,cmd,p),events:[],pushes:[]};
+    const policy=commandPolicy(cmd),run=policy.readOnly?this.db.read:this.db.transaction;
+    return run(async()=>{
+      const before=policy.effects==='none'?null:await this.full!.snapshot(id,policy.effects);
+      if(policy.regenerate)await this.full!.regenerate(id);
+      const data=await this.command(id,cmd,p),pushes=data?._push||[];
+      if(data&&Object.hasOwn(data,'_push'))delete data._push;
+      if(rankingChanges.has(cmd))await refreshScheduledRankings(this.full!,cmd);
+      const events=before?this.full!.notifications(before,await this.full!.snapshot(id,policy.effects)):[];
+      return {data,pushes,events:[...events,...(data?.converted||[]).map((heroId:number)=>({func_name:'Hero2Soul',data:{heroId}}))]};
     });
   }
   async command(id:number,cmd:string,p:any[]){
