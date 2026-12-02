@@ -1,0 +1,120 @@
+{
+  "schema": "sunny_stage_20261202_v2",
+  "samples": [
+    {
+      "before": {
+        "queries": 16,
+        "dbMs": 3780,
+        "queueMs": 0,
+        "cacheHits": 2,
+        "totalMs": 3791
+      },
+      "after": {
+        "queries": 19,
+        "dbMs": 4484,
+        "queueMs": 0,
+        "cacheHits": 2,
+        "totalMs": 4629
+      },
+      "duplicate": {
+        "queries": 6,
+        "dbMs": 1417,
+        "queueMs": 0,
+        "cacheHits": 2,
+        "totalMs": 1419
+      }
+    },
+    {
+      "before": {
+        "queries": 12,
+        "dbMs": 2825,
+        "queueMs": 0,
+        "cacheHits": 3,
+        "totalMs": 2829
+      },
+      "after": {
+        "queries": 19,
+        "dbMs": 4489,
+        "queueMs": 0,
+        "cacheHits": 2,
+        "totalMs": 4684
+      },
+      "duplicate": {
+        "queries": 6,
+        "dbMs": 1416,
+        "queueMs": 0,
+        "cacheHits": 2,
+        "totalMs": 1418
+      }
+    },
+    {
+      "before": {
+        "queries": 14,
+        "dbMs": 3301,
+        "queueMs": 0,
+        "cacheHits": 3,
+        "totalMs": 3305
+      },
+      "after": {
+        "queries": 19,
+        "dbMs": 4482,
+        "queueMs": 0,
+        "cacheHits": 2,
+        "totalMs": 4690
+      },
+      "duplicate": {
+        "queries": 6,
+        "dbMs": 1412,
+        "queueMs": 0,
+        "cacheHits": 2,
+        "totalMs": 1414
+      }
+    },
+    {
+      "before": {
+        "queries": 12,
+        "dbMs": 2826,
+        "queueMs": 0,
+        "cacheHits": 3,
+        "totalMs": 2828
+      },
+      "after": {
+        "queries": 19,
+        "dbMs": 4520,
+        "queueMs": 0,
+        "cacheHits": 2,
+        "totalMs": 4749
+      },
+      "duplicate": {
+        "queries": 6,
+        "dbMs": 1417,
+        "queueMs": 0,
+        "cacheHits": 2,
+        "totalMs": 1420
+      }
+    },
+    {
+      "before": {
+        "queries": 12,
+        "dbMs": 2828,
+        "queueMs": 0,
+        "cacheHits": 3,
+        "totalMs": 2831
+      },
+      "after": {
+        "queries": 19,
+        "dbMs": 4480,
+        "queueMs": 0,
+        "cacheHits": 2,
+        "totalMs": 4608
+      },
+      "duplicate": {
+        "queries": 6,
+        "dbMs": 1416,
+        "queueMs": 0,
+        "cacheHits": 2,
+        "totalMs": 1419
+      }
+    }
+  ]
+}

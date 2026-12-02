@@ -89,3 +89,12 @@ chuẩn hóa gold/EXP/lineup/items/heroes. SQLite không đổi. 57 test toàn b
 và1test mới PostgreSQL đều qua. Supabase staging: TLS/parity/receipt đúng,
 production unchanged. Backup riêng cloud-1796207465548.json.
 Giao thức và APK không đổi.
+
+GOM GHI ECONOMY — 02/12/2026
+Đọc inventory một lượt, xác thực lần lượt từng delta kể cả trùng ID,
+rồi gộp ghi ví/inventory/ledger bằng batchWrites trong transaction cũ.
+Không thay giao thức/APK. 60/60 test qua SQLite/PostgreSQL/migration,
+bao gồm rollback, số dư và thứ tự delta âm/dương của cùng vật phẩm.
+Supabase QA5trận mới: AfterFight19query, trung vị4684ms; retry6query,
+không nhận thưởng lặp. Đây là xử lý trực tiếp tới Supabase, không RTT Render.
+Backup riêng cloud-1796207840905.json trước rollout.

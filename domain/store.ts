@@ -40,10 +40,13 @@ export class PlayerStore {
   async setSystem(id:number,key:string,value:any){await this.db.run('INSERT INTO player_systems VALUES(?,?,?) ON CONFLICT(player,system) DO UPDATE SET json=excluded.json',id,key,JSON.stringify(value));}
   async change(id:number,source:string,changes:{wallet?:Record<string,number>,items?:{kind:string,id:number,amount:number}[]}){return this.db.transaction(async()=>{
     requireValue(source.length>0,'Missing economy source');
-    const balances=Object.keys(changes.wallet||{}).length?await this.wallet(id):{};
-    for(const [currency,delta] of Object.entries(changes.wallet||{})){integer(Math.abs(delta));requireValue(Object.hasOwn(balances,currency),'Unknown currency');const next=balances[currency]+delta;requireValue(Number.isSafeInteger(next)&&next>=0,'Not enough '+currency,currency==='gold'?12002:400);await this.db.run('UPDATE wallets SET amount=? WHERE player=? AND currency=?',next,id,currency);}
-    for(const item of changes.items||[]){integer(item.id,1);integer(Math.abs(item.amount));requireValue(['item','equip'].includes(item.kind),'Invalid inventory kind');this.config.find(item.kind==='item'?'item':'equip',item.id);const row=await this.db.get('SELECT amount FROM inventory WHERE player=? AND kind=? AND item=?',id,item.kind,item.id);const next=Number(row?.amount||0)+item.amount;requireValue(Number.isSafeInteger(next)&&next>=0,'Not enough items');await this.db.run('INSERT INTO inventory VALUES(?,?,?,?) ON CONFLICT(player,kind,item) DO UPDATE SET amount=excluded.amount',id,item.kind,item.id,next);}
-    await this.db.run('INSERT INTO economy_ledger VALUES(?,?,?,?,?)',randomUUID(),id,source,JSON.stringify(changes),this.clock());
+    const balances=Object.keys(changes.wallet||{}).length?await this.wallet(id):{},writes:{sql:string,args:any[]}[]=[];
+    for(const [currency,delta] of Object.entries(changes.wallet||{})){integer(Math.abs(delta));requireValue(Object.hasOwn(balances,currency),'Unknown currency');const next=balances[currency]+delta;requireValue(Number.isSafeInteger(next)&&next>=0,'Not enough '+currency,currency==='gold'?12002:400);writes.push({sql:'UPDATE wallets SET amount=? WHERE player=? AND currency=?',args:[next,id,currency]});}
+    const inventory=changes.items?.length?new Map((await this.db.all('SELECT kind,item,amount FROM inventory WHERE player=?',id)).map((r:any)=>[r.kind+':'+r.item,Number(r.amount)])):new Map(),updated=new Map<string,any>();
+    for(const item of changes.items||[]){integer(item.id,1);integer(Math.abs(item.amount));requireValue(['item','equip'].includes(item.kind),'Invalid inventory kind');this.config.find(item.kind==='item'?'item':'equip',item.id);const key=item.kind+':'+item.id,next=Number(inventory.get(key)||0)+item.amount;requireValue(Number.isSafeInteger(next)&&next>=0,'Not enough items');inventory.set(key,next);updated.set(key,{...item,amount:next});}
+    for(const item of updated.values())writes.push({sql:'INSERT INTO inventory VALUES(?,?,?,?) ON CONFLICT(player,kind,item) DO UPDATE SET amount=excluded.amount',args:[id,item.kind,item.id,item.amount]});
+    writes.push({sql:'INSERT INTO economy_ledger VALUES(?,?,?,?,?)',args:[randomUUID(),id,source,JSON.stringify(changes),this.clock()]});
+    await this.db.batchWrites(writes);
   });}
   async claim(id:number,source:string,cycle:string,apply:()=>Promise<any>){return this.db.transaction(async()=>{
     const prior=await this.db.get('SELECT receipt FROM reward_claims WHERE player=? AND source=? AND cycle=?',id,source,cycle);if(prior)return JSON.parse(prior.receipt);
