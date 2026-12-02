@@ -1,0 +1,32 @@
+[
+  {
+    "before": {
+      "ms": 2920,
+      "timing": "app;dur=1997, queue;dur=0, db;dur=1989, queries;desc=\"14\", combat;dur=0, setup;dur=0, simulation;dur=0"
+    },
+    "after": {
+      "ms": 5329,
+      "timing": "app;dur=4433, queue;dur=0, db;dur=2057, queries;desc=\"14\", combat;dur=2371, setup;dur=7, simulation;dur=2364"
+    }
+  },
+  {
+    "before": {
+      "ms": 2876,
+      "timing": "app;dur=1999, queue;dur=0, db;dur=1995, queries;desc=\"14\", combat;dur=0, setup;dur=0, simulation;dur=0"
+    },
+    "after": {
+      "ms": 4455,
+      "timing": "app;dur=3817, queue;dur=0, db;dur=1995, queries;desc=\"14\", combat;dur=1819, setup;dur=7, simulation;dur=1811"
+    }
+  },
+  {
+    "before": {
+      "ms": 2360,
+      "timing": "app;dur=1711, queue;dur=0, db;dur=1707, queries;desc=\"12\", combat;dur=0, setup;dur=0, simulation;dur=0"
+    },
+    "after": {
+      "ms": 5241,
+      "timing": "app;dur=4350, queue;dur=0, db;dur=1997, queries;desc=\"14\", combat;dur=2349, setup;dur=6, simulation;dur=2343"
+    }
+  }
+]

@@ -110,3 +110,8 @@ Biên dịch engine/adapter1lần, chạy context mới mỗi trận, giữ chec
 Staging5trận:14query, trung vị3313ms; combat109–209ms trên máy local.
 60 test toàn bộ +1test parity PostgreSQL/SQLite/rollback đều qua.
 Backup riêng cloud-1796208522073.json. APK/giao thức không đổi.
+Render744197f đo3trận: DB1995–2057ms, simulation1811–2364ms,
+setup6–7ms, RTT4455–5329ms. CPU simulation vẫn là nút thắt đáng kể.
+Thử môi trường VM không contextify (Node22), vẫn context mới/trận:
+10seed cố định kết quả khớp từng trường; median local165 ->111ms.
+61/61 test toàn bộ với SQLite/PostgreSQL/migration/parity qua.

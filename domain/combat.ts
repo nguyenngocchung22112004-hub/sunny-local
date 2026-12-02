@@ -1,5 +1,5 @@
 import {readFileSync} from 'node:fs';
-import {createContext,Script} from 'node:vm';
+import {createContext,Script,constants} from 'node:vm';
 import {createHash} from 'node:crypto';
 import {requireValue,integer} from './errors.ts';
 
@@ -18,7 +18,7 @@ export function createCombatContext(raw:any,globals:any={}){
  for(const row of raw.hero_quality)(Config.heroQuality[row.quality]??={})[row.hero_id]={...row};
  for(const row of raw.equip_level)(Config.equip_level[row.lv]??={})[row.quality]={...row};
  const eventBus={addListener:()=>{},removeListener:()=>{},removeListenerByDelgate:()=>{},dispatchEvent:()=>{}};
- const context=createContext({UBYTE_MAX:256,USHORT_MAX:65536,UINT_MAX:4294967296,cc,Config,LANSTR:{},Cache:{getServerTime:()=>0},WINSIZE:{width:1136,height:640},BATTLE_POSITION:{x:-392,y:250},EventDispatcher:{shared:()=>eventBus},EventConst:{moneyDroped:'money',itemDroped:'item'},FightDataManager:{instance:()=>({getSkillEffectInfo:(id:number)=>Config.skillEffect[id]})},NumUnit:{prompts:(message:string)=>{throw Error(message);}},output:null,...globals});
+ const context=createContext(constants.DONT_CONTEXTIFY);Object.assign(context,{UBYTE_MAX:256,USHORT_MAX:65536,UINT_MAX:4294967296,cc,Config,LANSTR:{},Cache:{getServerTime:()=>0},WINSIZE:{width:1136,height:640},BATTLE_POSITION:{x:-392,y:250},EventDispatcher:{shared:()=>eventBus},EventConst:{moneyDroped:'money',itemDroped:'item'},FightDataManager:{instance:()=>({getSkillEffectInfo:(id:number)=>Config.skillEffect[id]})},NumUnit:{prompts:(message:string)=>{throw Error(message);}},output:null,...globals});
  engineScript.runInContext(context,{timeout:5000});
  return context;
 }
