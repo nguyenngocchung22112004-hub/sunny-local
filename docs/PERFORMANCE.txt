@@ -81,3 +81,11 @@ Phần thưởng campaign thông thường gom vàng/EXP/vật phẩm vào một
 áp dụng; drop tướng và trang bị giữ đường xử lý cũ. Đo staging đầu vòng:
 BeforeFight trung vị3517ms so với4038ms; AfterFight5983ms (chưa khác rõ).
 Bổ sung gom thưởng sau phép đo này; kết quả thực tế xác nhận bằng MuMu.
+
+TỐI ƯU ĐỒNG BỘ SAVE — 02/12/2026
+PostgreSQL syncLegacy dùng một UPDATE với subquery JSONB thay cho SELECT
+và UPDATE riêng. Giữ tất cả trường custom/created của save cũ; kiểm tra
+chuẩn hóa gold/EXP/lineup/items/heroes. SQLite không đổi. 57 test toàn bộ
+và1test mới PostgreSQL đều qua. Supabase staging: TLS/parity/receipt đúng,
+production unchanged. Backup riêng cloud-1796207465548.json.
+Giao thức và APK không đổi.
