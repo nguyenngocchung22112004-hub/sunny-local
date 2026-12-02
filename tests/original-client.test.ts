@@ -37,6 +37,7 @@ test('original protocol over HTTP/WebSocket delivers state updates before comman
   for(const cmd of ['PlayerInfo','BagInfo','GetSecrets','ChapterInfo','GetHeros','BeastInfo','GetLastGuide'])assert.ok((await request(cmd,[])).data);
   assert.equal((await request('GMAddItem',[10010,999999])).error.code,400);
   packets.length=0;const battle=await request('BeforeFight',[50011,1,'11010,11060,11050']);assert.ok(battle.data.sign);assert.equal(packets[0].func_name,'PlayerAttr');assert.equal(packets.at(-1).func_name,'BeforeFight');
-  const settled=await request('AfterFight',[battle.data.sign,true,3,[]]);assert.equal(settled.data.gold,500);assert.deepEqual((await request('AfterFight',[battle.data.sign,true,3,[]])).data,settled.data);
+  const controls=JSON.stringify({skillCastLists:[Array.from({length:10000},()=>[2,1,0]),[],[]]});assert.ok(controls.length>65536);
+  const settled=await request('AfterFight',[battle.data.sign,true,3,controls]);assert.equal(settled.data.gold,500);assert.deepEqual((await request('AfterFight',[battle.data.sign,true,3,controls])).data,settled.data);assert.equal((await app.game.full!.store.wallet(Number(session[0]))).gold,4500);
  }finally{ws?.terminate();await app.close();rmSync(dir,{recursive:true,force:true});}
 });

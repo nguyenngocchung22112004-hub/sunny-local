@@ -47,14 +47,14 @@ export class LocalGame {
   async load(id:number){await this.ready;const r:any=await this.db.get('SELECT json FROM saves WHERE account=?',id);if(!r)fail('No player save');return JSON.parse(r.json);}
   async save(id:number,s:any){await this.db.run('UPDATE saves SET json=? WHERE account=?',JSON.stringify(s),id);if(this.full)await this.full.store.mirrorLegacy(id,s);}
   async view(id:number){const s=await this.load(id);return {...s,chapters:this.chapters.map((c:any,i:number)=>({id:c.id,name:c.name,gold:c.coin,heroExp:c.hero_exp,teamExp:c.team_exp,stars:s.stars[c.id]||0,unlocked:i===0||!!s.stars[this.chapters[i-1].id]})),heroes:s.heroes.map((h:any)=>({...h,name:this.config.hero.find((x:any)=>x.id===h.id).name,upgradeCost:h.level*100,maxLevel:20}))};}
-  async dispatch(id:number,cmd:string,p:any[]){await this.ready;if(!this.full)return {data:await this.command(id,cmd,p),events:[]};return this.transaction(async()=>{const before=await this.full!.snapshot(id);await this.full!.regenerate(id);const data=await this.command(id,cmd,p),after=await this.full!.snapshot(id);return {data,events:this.full!.notifications(before,after)};});}
+  async dispatch(id:number,cmd:string,p:any[]){await this.ready;if(!this.full)return {data:await this.command(id,cmd,p),events:[]};return this.transaction(async()=>{const before=await this.full!.snapshot(id);await this.full!.regenerate(id);const data=await this.command(id,cmd,p),after=await this.full!.snapshot(id);return {data,events:[...this.full!.notifications(before,after),...(data?.converted||[]).map((heroId:number)=>({func_name:'Hero2Soul',data:{heroId}}))]};});}
   async command(id:number,cmd:string,p:any[]){
     await this.ready;
     if(!Array.isArray(p))fail('Expected params array');
     if(this.full&&['LocalUpgrade','LocalLineup','BeforeFight','AfterFight'].includes(cmd))return this.full.command(id,cmd,p);
     switch(cmd){
       case 'Time': return {time:Date.now()/1000,offset:25200};
-      case 'Login': return {local:true};
+      case 'Login': return {local:!this.full,fullGame:!!this.full};
       case 'LocalState': return await this.view(id);
       case 'LocalLineup': return this.transaction(async()=>{let s=await this.load(id),ids=p[0];if(!Array.isArray(ids)||ids.length<1||ids.length>5||new Set(ids).size!==ids.length||ids.some(x=>!s.heroes.some((h:any)=>h.id===x)))fail('Choose 1-5 different owned heroes');s.lineup=ids;await this.save(id,s);return await this.view(id);});
       case 'LocalUpgrade': return this.transaction(async()=>{let s=await this.load(id),h=s.heroes.find((h:any)=>h.id===p[0]);if(!h)fail('Hero not owned');if(h.level>=20)fail('Maximum local level is 20');const cost=h.level*100;if(s.gold<cost)fail('Not enough gold');s.gold-=cost;h.level++;await this.save(id,s);return await this.view(id);});

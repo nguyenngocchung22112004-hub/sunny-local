@@ -1,142 +1,526 @@
 {
   "PlayerInfo": {
     "status": "backend-preview",
-    "contract": "reviewed; APK integration pending"
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
   },
   "CreateRole": {
     "status": "backend-preview",
-    "contract": "reviewed; APK integration pending"
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
   },
   "BagInfo": {
     "status": "backend-preview",
-    "contract": "reviewed; APK integration pending"
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
   },
   "GetHeros": {
     "status": "backend-preview",
-    "contract": "reviewed; APK integration pending"
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
   },
   "GetSecrets": {
     "status": "backend-preview",
-    "contract": "reviewed; APK integration pending"
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
   },
   "BeastInfo": {
     "status": "backend-preview",
-    "contract": "reviewed; APK integration pending"
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
   },
   "ChapterInfo": {
     "status": "backend-preview",
-    "contract": "reviewed; APK integration pending"
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
   },
   "GetLastGuide": {
     "status": "backend-preview",
-    "contract": "reviewed; APK integration pending"
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
   },
   "SetLastGuide": {
     "status": "backend-preview",
-    "contract": "reviewed; APK integration pending"
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
   },
   "Get": {
     "status": "backend-preview",
-    "contract": "reviewed; APK integration pending"
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
   },
   "Set": {
     "status": "backend-preview",
-    "contract": "reviewed; APK integration pending"
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
   },
   "DailyGet": {
     "status": "backend-preview",
-    "contract": "reviewed; APK integration pending"
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
   },
   "MidnightGet": {
     "status": "backend-preview",
-    "contract": "reviewed; APK integration pending"
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
   },
   "SpInfo": {
     "status": "backend-preview",
-    "contract": "reviewed; APK integration pending"
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
   },
   "SkillUpgradeInfo": {
     "status": "backend-preview",
-    "contract": "reviewed; APK integration pending"
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
   },
   "DailyInfo": {
     "status": "backend-preview",
-    "contract": "reviewed; APK integration pending"
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
   },
   "ServerInfo": {
     "status": "backend-preview",
-    "contract": "reviewed; APK integration pending"
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
   },
   "GetItems": {
     "status": "backend-preview",
-    "contract": "reviewed; APK integration pending"
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
   },
   "SellItem": {
     "status": "backend-preview",
-    "contract": "reviewed; APK integration pending"
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
   },
   "SellEquip": {
     "status": "backend-preview",
-    "contract": "reviewed; APK integration pending"
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
   },
   "UpgradeSkill": {
     "status": "backend-preview",
-    "contract": "reviewed; APK integration pending"
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
   },
   "LearnEquip": {
     "status": "backend-preview",
-    "contract": "reviewed; APK integration pending"
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
   },
   "UpgradeQuality": {
     "status": "backend-preview",
-    "contract": "reviewed; APK integration pending"
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
   },
   "UseItem": {
     "status": "backend-preview",
-    "contract": "reviewed; APK integration pending"
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
   },
   "SignInInfo": {
     "status": "backend-preview",
-    "contract": "reviewed; APK integration pending"
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
   },
   "SignIn": {
     "status": "backend-preview",
-    "contract": "reviewed; APK integration pending"
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
   },
   "ReceiveAchievement": {
     "status": "backend-preview",
-    "contract": "reviewed; APK integration pending"
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
   },
   "DailyTaskAward": {
     "status": "backend-preview",
-    "contract": "reviewed; APK integration pending"
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
   },
   "MessageInfo": {
     "status": "backend-preview",
-    "contract": "reviewed; APK integration pending"
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
   },
   "ReadMessage": {
     "status": "backend-preview",
-    "contract": "reviewed; APK integration pending"
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
   },
   "ChapterCountInfo": {
     "status": "backend-preview",
-    "contract": "reviewed; APK integration pending"
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
   },
   "GetChapterPerDayCountMulti": {
     "status": "backend-preview",
-    "contract": "reviewed; APK integration pending"
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
   },
   "BeforeFight": {
     "status": "backend-preview",
-    "contract": "reviewed; APK integration pending"
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
   },
   "AfterFight": {
     "status": "backend-preview",
-    "contract": "reviewed; APK integration pending"
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
   },
   "CancelFight": {
     "status": "backend-preview",
-    "contract": "reviewed; APK integration pending"
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "GetLastDialog": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "SetLastDialog": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "GetFaceBookUrl": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "SignInCharge": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "BeforeSpecialFight": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "HasSepcialChapterOpenInEvent": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "ResetChapter": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "Sweep": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "SweepSpecial": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "ShopInfo": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "BuyShopGoods": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "BuyGoods2": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "BuyBox": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "ChangeIcon": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "ChangeFrame": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "GetLvRewardInfo": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "LanternInfo": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "ChatMessage": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "WearSecret": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "UnWearSecret": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "UpgradeSecret": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "ReleaseSecret": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "UnlockBreast": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "UpgradeBeastByEquip": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "UpgradeBeastByStone": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "GetHeroAwakeTasks": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "GenerateAwakeTask": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "ArenaInfo": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "ArenaRank": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "PlayerArenaInfo": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "MatchFighters": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "SetArenaLineup": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "ArenaFight": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "ClearArenaFightCD": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "ArenaFightHistory": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "DarkArenaInfo": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "DarkArenaRank": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "PlayerDarkArenaInfo": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "MatcDarkhFighters": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "SetDarkArenaLineup": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "DarkArenaFight": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "ClearDarkArenaFightCD": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "DarkArenaFightHistory": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "CrossDarkArenaInfo": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "CrossDarkArenaRank": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "CrossPlayerDarkArenaInfo": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "CrossMatcDarkhFighters": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "CrossSetDarkArenaLineup": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "CrossDarkArenaFight": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "CrossClearDarkArenaFightCD": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "CrossDarkArenaFightHistory": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "DarkArenaFightHistoryInfo": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "CrossDarkArenaFightHistoryInfo": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "CrossDarkArenaAllRankInfo": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "ReceiceDarkArenaRecordPoint": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "CrossReceiceDarkArenaRecordPoint": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "TaskInfo": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "RefreshTask": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "BeforeTaskFight": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "AfterTaskFight": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "TaskSweep": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "PlayerSchoolInfo": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "CompleteSchoolWithoutFight": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "SchoolSweep": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "BeforeSchoolFight": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "AfterSchoolFight": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "PlayerGroupInfo": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "GroupMembers": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "BestMatchGroups": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "SearchGroup": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "CreateGroup": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "ApplyGroup": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "CancelApplyGroup": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "GroupApplyLogList": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "AduitGroupApplyLog": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "SetGroupNotice": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "GroupSetting": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "SetGroupRole": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "TransferBoss": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "ExitGroup": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "ExtendGroupBoss": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "GroupEventLogs": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "GetGroupResource": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "Worship": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "GetWorShipGold": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "ReceiveWorship": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "GetAllEvents": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "GetAllEventsProcess": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "ReceivedEventAward": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "CaptainGoals": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "ClaimCaptainGoal": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "CreateOrder": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "ReceiveFirstRecharge": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "ReceiveVipGiftBag": {
+    "status": "backend-preview",
+    "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+  },
+  "Login": {
+    "status": "implemented",
+    "contract": "LocalGame transport/auth handler"
+  },
+  "Time": {
+    "status": "implemented",
+    "contract": "LocalGame transport/auth handler"
   }
 }

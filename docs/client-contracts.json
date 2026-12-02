@@ -206,8 +206,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.Login, [Cache.accountInfo.userId, Cache.accountInfo.sessionKey, 0]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "implemented",
+      "contract": "LocalGame transport/auth handler"
     },
     {
       "symbol": "CreateRole",
@@ -231,7 +231,7 @@
         }
       ],
       "status": "backend-preview",
-      "contract": "reviewed; APK integration pending"
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "Time",
@@ -269,8 +269,8 @@
           "source": "if (nettycommand == SVRCMD.Time)"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "implemented",
+      "contract": "LocalGame transport/auth handler"
     },
     {
       "symbol": "PlayerInfo",
@@ -299,7 +299,7 @@
         }
       ],
       "status": "backend-preview",
-      "contract": "reviewed; APK integration pending"
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "GetHeros",
@@ -328,7 +328,7 @@
         }
       ],
       "status": "backend-preview",
-      "contract": "reviewed; APK integration pending"
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "SkillUpgradeInfo",
@@ -347,7 +347,7 @@
         }
       ],
       "status": "backend-preview",
-      "contract": "reviewed; APK integration pending"
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "UpgradeSkill",
@@ -371,7 +371,7 @@
         }
       ],
       "status": "backend-preview",
-      "contract": "reviewed; APK integration pending"
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "BagInfo",
@@ -400,7 +400,7 @@
         }
       ],
       "status": "backend-preview",
-      "contract": "reviewed; APK integration pending"
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "UseItem",
@@ -539,7 +539,7 @@
         }
       ],
       "status": "backend-preview",
-      "contract": "reviewed; APK integration pending"
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "SellEquip",
@@ -563,7 +563,7 @@
         }
       ],
       "status": "backend-preview",
-      "contract": "reviewed; APK integration pending"
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "SellItem",
@@ -587,7 +587,7 @@
         }
       ],
       "status": "backend-preview",
-      "contract": "reviewed; APK integration pending"
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "SellManyItems",
@@ -619,7 +619,7 @@
       "category": "game",
       "references": [],
       "status": "backend-preview",
-      "contract": "reviewed; APK integration pending"
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "LearnEquip",
@@ -643,7 +643,7 @@
         }
       ],
       "status": "backend-preview",
-      "contract": "reviewed; APK integration pending"
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "HeroEquip",
@@ -664,8 +664,8 @@
           "source": "var cmd = SVRCMD.Sweep"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "UpgradeQuality",
@@ -709,7 +709,7 @@
         }
       ],
       "status": "backend-preview",
-      "contract": "reviewed; APK integration pending"
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "BuyGoods2",
@@ -847,8 +847,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.BuyGoods2, [ConfigGoods2.ID_SP]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "SpInfo",
@@ -892,7 +892,7 @@
         }
       ],
       "status": "backend-preview",
-      "contract": "reviewed; APK integration pending"
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "ChangeIcon",
@@ -925,8 +925,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.ChangeIcon, [parseInt(targe.tag)]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "ChangeFrame",
@@ -949,8 +949,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.ChangeFrame, [parseInt(targe.tag)]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "ChapterInfo",
@@ -979,7 +979,7 @@
         }
       ],
       "status": "backend-preview",
-      "contract": "reviewed; APK integration pending"
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "ChapterCountInfo",
@@ -1003,7 +1003,7 @@
         }
       ],
       "status": "backend-preview",
-      "contract": "reviewed; APK integration pending"
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "GetSecrets",
@@ -1032,7 +1032,7 @@
         }
       ],
       "status": "backend-preview",
-      "contract": "reviewed; APK integration pending"
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "BuyBox",
@@ -1060,8 +1060,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.BuyBox, [this._boxTag, len]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "Hero2Soul",
@@ -1289,7 +1289,7 @@
         }
       ],
       "status": "backend-preview",
-      "contract": "reviewed; APK integration pending"
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "UnlockBreast",
@@ -1327,8 +1327,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.UnlockBreast, [this._hero.id]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "UpgradeBeastByEquip",
@@ -1366,8 +1366,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.UpgradeBeastByEquip, [this._hero.id, this._select_tails.id, TailsUpgrade.use_equips, TailsUpgrade.use_items]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "UpgradeBeastByStone",
@@ -1405,8 +1405,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.UpgradeBeastByStone, [this._hero.id, this._select_tails.id]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "DailyTaskAward",
@@ -1420,7 +1420,7 @@
         }
       ],
       "status": "backend-preview",
-      "contract": "reviewed; APK integration pending"
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "ReceiveAchievement",
@@ -1514,7 +1514,7 @@
         }
       ],
       "status": "backend-preview",
-      "contract": "reviewed; APK integration pending"
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "ShopInfo",
@@ -1537,8 +1537,8 @@
           "source": "EventDispatcher.shared().addListener(SVRCMD.ShopInfo, function(cmd, data) {"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "BuyShopGoods",
@@ -1561,8 +1561,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.BuyShopGoods, [this._data.id, this.shop_type, this._data.boxDropId]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "Goods2Crit",
@@ -1738,7 +1738,7 @@
         }
       ],
       "status": "backend-preview",
-      "contract": "reviewed; APK integration pending"
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "ServerInfo",
@@ -1877,7 +1877,7 @@
         }
       ],
       "status": "backend-preview",
-      "contract": "reviewed; APK integration pending"
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "SignIn",
@@ -1911,7 +1911,7 @@
         }
       ],
       "status": "backend-preview",
-      "contract": "reviewed; APK integration pending"
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "SignInInfo",
@@ -1950,7 +1950,7 @@
         }
       ],
       "status": "backend-preview",
-      "contract": "reviewed; APK integration pending"
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "SignInCharge",
@@ -1973,8 +1973,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.SignInCharge, [i]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "ArenaFight",
@@ -2002,8 +2002,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.ArenaFight, [this._foeData.fighter_id]);  // 发送战斗数据"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "ArenaFightHistory",
@@ -2026,8 +2026,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.ArenaFightHistory, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "ArenaInfo",
@@ -2065,8 +2065,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.ArenaInfo, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "ArenaRank",
@@ -2089,8 +2089,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.ArenaRank, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "PlayerArenaInfo",
@@ -2143,8 +2143,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.PlayerArenaInfo, [this._data.fighter_id]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "SetArenaLineup",
@@ -2162,8 +2162,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.SetArenaLineup, [PkVo.TEAM_ATK, str]);    // 设置默认战斗队伍"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "MatchFighters",
@@ -2201,8 +2201,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.MatchFighters, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "ClearArenaFightCD",
@@ -2225,8 +2225,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.ClearArenaFightCD, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "DarkArenaInfo",
@@ -2264,8 +2264,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.DarkArenaInfo, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "DarkArenaRank",
@@ -2288,8 +2288,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.DarkArenaRank, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "PlayerDarkArenaInfo",
@@ -2342,8 +2342,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.PlayerDarkArenaInfo, [this._data.fighter_id]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "MatcDarkhFighters",
@@ -2381,8 +2381,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.MatcDarkhFighters, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "SetDarkArenaLineup",
@@ -2455,8 +2455,8 @@
           "source": "// Netty.shared().sendPackage(SVRCMD.SetDarkArenaLineup, [2, heroIds1, heroIds2, heroIds3]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "DarkArenaFight",
@@ -2479,8 +2479,8 @@
           "source": "EventDispatcher.shared().removeListenerByDelgate(this, SVRCMD.DarkArenaFight);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "ClearDarkArenaFightCD",
@@ -2503,8 +2503,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.ClearDarkArenaFightCD, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "DarkArenaFightHistory",
@@ -2527,8 +2527,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.DarkArenaFightHistory, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "DarkArenaFightHistoryInfo",
@@ -2551,8 +2551,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.DarkArenaFightHistoryInfo, [this._data.id, (this._index+1)]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "ReceiceDarkArenaRecordPoint",
@@ -2575,8 +2575,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.ReceiceDarkArenaRecordPoint, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "CrossDarkArenaInfo",
@@ -2614,8 +2614,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.CrossDarkArenaInfo, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "CrossDarkArenaRank",
@@ -2668,8 +2668,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.CrossDarkArenaRank, [level]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "CrossPlayerDarkArenaInfo",
@@ -2722,8 +2722,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.CrossPlayerDarkArenaInfo, [this.lv, this._data.server_id, this._data.fighter_id]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "CrossMatcDarkhFighters",
@@ -2761,8 +2761,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.CrossMatcDarkhFighters, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "CrossSetDarkArenaLineup",
@@ -2805,8 +2805,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.CrossSetDarkArenaLineup, [2, heroIdsList[0], heroIdsList[1], heroIdsList[2], heroIdsList[3], heroIdsList[4], heroIdsList[5]||\"\", heroIdsList[6]||\"\"]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "CrossDarkArenaFight",
@@ -2829,8 +2829,8 @@
           "source": "EventDispatcher.shared().removeListenerByDelgate(this, SVRCMD.CrossDarkArenaFight);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "CrossClearDarkArenaFightCD",
@@ -2853,8 +2853,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.CrossClearDarkArenaFightCD, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "CrossDarkArenaFightHistory",
@@ -2877,8 +2877,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.CrossDarkArenaFightHistory, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "CrossDarkArenaFightHistoryInfo",
@@ -2901,8 +2901,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.CrossDarkArenaFightHistoryInfo, [this._data.id, (this._index+1)]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "CrossReceiceDarkArenaRecordPoint",
@@ -2940,8 +2940,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.CrossReceiceDarkArenaRecordPoint, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "CrossDarkArenaAllRankInfo",
@@ -2964,8 +2964,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.CrossDarkArenaAllRankInfo, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "BeforeFight",
@@ -2979,7 +2979,7 @@
         }
       ],
       "status": "backend-preview",
-      "contract": "reviewed; APK integration pending"
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "BeforeSpecialFight",
@@ -2992,8 +2992,8 @@
           "source": "svrcmd_str = SVRCMD.BeforeSpecialFight;"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "AfterFight",
@@ -3012,7 +3012,7 @@
         }
       ],
       "status": "backend-preview",
-      "contract": "reviewed; APK integration pending"
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "NinjaFightInfo",
@@ -3259,7 +3259,7 @@
         }
       ],
       "status": "backend-preview",
-      "contract": "reviewed; APK integration pending"
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "ReadMessage",
@@ -3283,7 +3283,7 @@
         }
       ],
       "status": "backend-preview",
-      "contract": "reviewed; APK integration pending"
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "LanternInfo",
@@ -3301,8 +3301,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.LanternInfo, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "Lantern",
@@ -3379,8 +3379,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.GetAllEvents, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "GetAllEventsProcess",
@@ -3433,8 +3433,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.GetAllEventsProcess, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "GetEventProcess",
@@ -3465,8 +3465,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.ReceivedEventAward, [this._data.types, this._data.id]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "GetLastDialog",
@@ -3504,8 +3504,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.GetLastDialog, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "SetLastDialog",
@@ -3518,8 +3518,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.SetLastDialog, [this._datas[0].character_id * 10 + this._datas[0].wave]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "BuyWorldChatCount",
@@ -3815,8 +3815,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.ChatMessage, [ChatConst.TYPE_PRIVATE]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "GetChatFightData",
@@ -4086,8 +4086,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.ReceiveFirstRecharge, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "ReceiveVipGiftBag",
@@ -4120,8 +4120,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.ReceiveVipGiftBag, [0]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "ResetChapter",
@@ -4144,8 +4144,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.ResetChapter, [this._id, this._difficult]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "GMBuyRMBGoods",
@@ -4201,8 +4201,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.CreateOrder, [this._good.id, Cache.sdk_channelId ? Cache.sdk_channelId : gameFrom]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "GetLastGuide",
@@ -4226,7 +4226,7 @@
         }
       ],
       "status": "backend-preview",
-      "contract": "reviewed; APK integration pending"
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "SetLastGuide",
@@ -4250,7 +4250,7 @@
         }
       ],
       "status": "backend-preview",
-      "contract": "reviewed; APK integration pending"
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "Get",
@@ -4289,7 +4289,7 @@
         }
       ],
       "status": "backend-preview",
-      "contract": "reviewed; APK integration pending"
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "Set",
@@ -4313,7 +4313,7 @@
         }
       ],
       "status": "backend-preview",
-      "contract": "reviewed; APK integration pending"
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "DailyGet",
@@ -4632,7 +4632,7 @@
         }
       ],
       "status": "backend-preview",
-      "contract": "reviewed; APK integration pending"
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "MidnightGet",
@@ -4656,7 +4656,7 @@
         }
       ],
       "status": "backend-preview",
-      "contract": "reviewed; APK integration pending"
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "GetChapterPerDayCountMulti",
@@ -4695,7 +4695,7 @@
         }
       ],
       "status": "backend-preview",
-      "contract": "reviewed; APK integration pending"
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "HasSepcialChapterOpenInEvent",
@@ -4748,8 +4748,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.HasSepcialChapterOpenInEvent, [Config.chapter[55001].difficult]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "CreateGroup",
@@ -4772,8 +4772,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.CreateGroup, [unionName, parseInt(this._icon_id)]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "SearchGroup",
@@ -4796,8 +4796,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.SearchGroup, [id]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "ApplyGroup",
@@ -4835,8 +4835,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.ApplyGroup, [this._obj.id]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "CancelApplyGroup",
@@ -4874,8 +4874,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.CancelApplyGroup, [this._obj.id]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "GroupMembers",
@@ -4943,8 +4943,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.GroupMembers, [_this._data.playerGroup.group_id]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "PlayerGroupInfo",
@@ -5117,8 +5117,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.PlayerGroupInfo, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "GroupApplyLogList",
@@ -5141,8 +5141,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.GroupApplyLogList, [this._result.playerGroup.group_id]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "SetGroupRole",
@@ -5210,8 +5210,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.SetGroupRole, [this._obj.player_id, UnionConst.GROUP_ROLE_NORMAL]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "ExitGroup",
@@ -5264,8 +5264,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.ExitGroup, [gamePlayer.id]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "GroupSetting",
@@ -5288,8 +5288,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.GroupSetting, [parseInt(this._icon_id), (this._type_num+1), this._limit_num]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "AduitGroupApplyLog",
@@ -5327,8 +5327,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.AduitGroupApplyLog, [this._obj.player_id, 0]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "GroupEventLogs",
@@ -5351,8 +5351,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.GroupEventLogs, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "Worship",
@@ -5375,8 +5375,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.Worship, [result[0], result[1]]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "ReceiveWorship",
@@ -5399,8 +5399,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.ReceiveWorship, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "GetWorShipGold",
@@ -5423,8 +5423,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.GetWorShipGold, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "SetGroupNotice",
@@ -5447,8 +5447,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.SetGroupNotice, [this._inputTxt.getString()]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "TransferBoss",
@@ -5471,8 +5471,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.TransferBoss, [_this._obj.player_id]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "SetGroupFightLineup",
@@ -5533,8 +5533,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.ExtendGroupBoss, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "GetGroupHires",
@@ -6607,8 +6607,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.GetGroupResource, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "GetGroupInfo",
@@ -6679,8 +6679,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.BestMatchGroups, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "TaskInfo",
@@ -6733,8 +6733,8 @@
           "source": "EventDispatcher.shared().removeListenerByDelgate(this, SVRCMD.TaskInfo);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "RefreshTask",
@@ -6772,8 +6772,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.RefreshTask, [2]);    // 1为金币刷新，2为钻石刷新"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "BeforeTaskFight",
@@ -6791,8 +6791,8 @@
           "source": "EventDispatcher.shared().addListener(SVRCMD.BeforeTaskFight, function(cmd, response) {"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "AfterTaskFight",
@@ -6810,8 +6810,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.AfterTaskFight, [bm.signCode, iswin]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "TaskSweep",
@@ -6834,8 +6834,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.TaskSweep, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "PlayerSchoolInfo",
@@ -6873,8 +6873,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.PlayerSchoolInfo, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "BeforeSchoolFight",
@@ -6892,8 +6892,8 @@
           "source": "EventDispatcher.shared().addListener(SVRCMD.BeforeSchoolFight, function(cmd, response) {"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "AfterSchoolFight",
@@ -6911,8 +6911,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.AfterSchoolFight, [bm.signCode, iswin]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "CompleteSchoolWithoutFight",
@@ -6935,8 +6935,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.CompleteSchoolWithoutFight, [this._obj.index]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "SchoolSweep",
@@ -6959,8 +6959,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.SchoolSweep, [this._obj.index]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "Secret",
@@ -7011,8 +7011,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.UpgradeSecret, [this._select_tactic.id]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "WearSecret",
@@ -7050,8 +7050,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.WearSecret, [this._curSelectedHero.config.id, this._curSelectedPos, data.id]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "UnWearSecret",
@@ -7089,8 +7089,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.UnWearSecret, [this._curSelectedTactic.id]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "ReleaseSecret",
@@ -7113,8 +7113,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.ReleaseSecret, [tactic_id]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "PlayerTowerInfo",
@@ -7941,8 +7941,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.GetLvRewardInfo, []);  // 刷新礼包可领取"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "GetLvReward",
@@ -7999,8 +7999,8 @@
           "source": "//Netty.shared().sendPackage(SVRCMD.GetHeroAwakeTasks, [this._hero.config.id]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "GenerateAwakeTask",
@@ -8023,8 +8023,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.GenerateAwakeTask, [this._hero.config.id]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "GMAddItem",
@@ -8255,8 +8255,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.GetFaceBookUrl, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "Check_user",
@@ -8358,8 +8358,8 @@
           "source": "cmd = SVRCMD.SweepSpecial"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-preview",
+      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
     },
     {
       "symbol": "SweepNinja",

@@ -33,7 +33,7 @@ export function startServer(options:any={}) {
       json(await game.auth(api,args));
     }catch(e:any){json({err_code:e instanceof DomainError?e.code:400,err_msg:e instanceof GameError||e instanceof DomainError?e.message:e instanceof SyntaxError?'Invalid JSON':'Server temporarily unavailable'},req.url==='/health'?503:200);}
   });
-  const wss=new WebSocketServer({server,maxPayload:65536});
+  const wss=new WebSocketServer({server,maxPayload:2097152});
   wss.on('connection',ws=>{
     let account:number|null=null,chain=Promise.resolve(),alive=true,count=0;
     ws.on('pong',()=>alive=true);
