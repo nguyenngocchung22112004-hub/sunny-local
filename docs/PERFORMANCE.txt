@@ -69,3 +69,15 @@ MuMu Sunny QA sau triển khai b5a17cf: trận MỚI 1-1, 5 tướng, đủ3wave
 3sao, gold+500 và heroEXP+12. RTT BeforeFight3675ms (cũ4646ms),
 AfterFight5851ms (cũ9250ms). Đây là1mẫu native, không phải p95.
 Chỉ đổi server; APK hiện tại tương thích. Không test trên điện thoại.
+
+TỐI ƯU BATCH GHI CAMPAIGN LẦN 2 — 02/12/2026
+Mở trận gửi4ghi độc lập trong1CTE PostgreSQL; lưu kết quả gửi2ghi độc lập
+trong1CTE. SQLite giữ ghi tuần tự. batchWrites chỉ chấp nhận INSERT/UPDATE/
+DELETE độc lập, cùng transaction/khóa hiện tại, hủy toàn bộ cache SELECT.
+Không ghi players/revision khi grantRewards không đổi properties.
+55 kiểm thử toàn bộ +2 kiểm thử mới về cache/rollback/read-only đều qua.
+Backup trước triển khai: cloud-1796206668615.json (riêng, không commit).
+Phần thưởng campaign thông thường gom vàng/EXP/vật phẩm vào một lần
+áp dụng; drop tướng và trang bị giữ đường xử lý cũ. Đo staging đầu vòng:
+BeforeFight trung vị3517ms so với4038ms; AfterFight5983ms (chưa khác rõ).
+Bổ sung gom thưởng sau phép đo này; kết quả thực tế xác nhận bằng MuMu.

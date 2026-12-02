@@ -7,7 +7,7 @@ import {addSecrets} from './traits.ts';
 export type TaskReward={item_type:number,item_id:number,amount:number};
 // These are TaskReward enums, not ConfigBoxDrop enums (their type 3 differs).
 export async function grantRewards(game:FullGame,id:number,source:string,rewards:TaskReward[]){return game.store.db.transaction(async()=>{
- const s=game.store,c=game.config,p=await s.player(id),items:any[]=[],wallet:Record<string,number>={};
+ const s=game.store,c=game.config,p=await s.player(id),beforeProperties=JSON.stringify(p.properties),items:any[]=[],wallet:Record<string,number>={};
  const currencies:Record<number,string>={4:'gold',5:'stone',9:'group_point',11:'arena_point',12:'ninja_point',13:'dark_arena_point',14:'secret_point'};
  for(const r of rewards){const amount=integer(r.amount);if(!amount)continue;
   if([1,2,6,7].includes(r.item_type)){let item=r.item_id,kind=r.item_type===2?'equip':'item';if(r.item_type===7&&!c.optional('item',item))item=c.find('equip',item).forge_id;if(kind==='equip'&&c.find('equip',item).type===2)await addSecrets(game,id,item,amount);else items.push({kind,id:integer(item,1),amount});}
@@ -18,7 +18,7 @@ export async function grantRewards(game:FullGame,id:number,source:string,rewards
   else requireValue(false,'Unsupported reward type '+r.item_type);
  }
  p.properties.vip=captainVip(c,p.properties);
- await s.change(id,source,{wallet,items});await s.updatePlayer(id,p.properties);return rewards;
+ await s.change(id,source,{wallet,items});if(JSON.stringify(p.properties)!==beforeProperties)await s.updatePlayer(id,p.properties);return rewards;
 });}
 
 export async function incrementTask(game:FullGame,id:number,type:number,amount=1){const s=game.store;const key='daily:'+gameCycle(s.clock()),states=await s.systems(id,[key,'counters']),daily=states[key]||{},total=states.counters||{};const name='PLAYER_DIALY_TASK_'+type;daily[name]=(daily[name]||0)+amount;total[type]=(total[type]||0)+amount;await s.setSystems(id,{[key]:daily,counters:total});}

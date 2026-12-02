@@ -67,6 +67,13 @@ export async function openDatabase(path:string,options:{schema?:string}={}) {
     if(cacheable&&revision===ctx.revision)ctx.cache.set(key,{value:structuredClone(value),tables:new Set([...sql.matchAll(/\b(?:FROM|JOIN)\s+(?:[a-z_]+\.)?([a-z_]+)/gi)].map(m=>m[1].toLowerCase()))});return value;
   }
   return {kind:remote?'postgres':'sqlite',schema,transaction,read,
+    async batchWrites(statements:{sql:string,args:any[]}[]){return transaction(async()=>{
+      if(statements.some(s=>!/^\s*(INSERT\s+INTO|UPDATE|DELETE\s+FROM)\b/i.test(s.sql)||/;|\bRETURNING\b/i.test(s.sql)))throw Error('Invalid batch write');
+      if(!statements.length)return;
+      if(!pool){for(const s of statements)await query(s.sql,s.args,'run');return;}
+      // Data-modifying CTEs are for independent writes only; clear all cached tables.
+      return query('WITH '+statements.map((s,i)=>'w'+i+' AS ('+s.sql+' RETURNING 1)').join(',')+' SELECT 1',statements.flatMap(s=>s.args),'run');
+    });},
     afterCommit(fn:()=>void){const ctx=context.getStore();if(!ctx)throw Error('Transaction required');ctx.afterCommit.push(fn);},
     async measure(fn:()=>any){const metrics={queries:0,dbMs:0,queueMs:0,cacheHits:0,totalMs:0},start=performance.now();const value=await measurement.run(metrics,fn);metrics.totalMs=performance.now()-start;return {value,metrics:Object.fromEntries(Object.entries(metrics).map(([k,v])=>[k,Math.round(v)]))};},
     get:(sql:string,...args:any[])=>query(sql,args,'get'),all:(sql:string,...args:any[])=>query(sql,args,'all'),run:(sql:string,...args:any[])=>query(sql,args,'run'),
