@@ -26,13 +26,21 @@ export class PlayerStore {
   async heroes(id:number){const heroes=(await this.db.all('SELECT * FROM heroes WHERE player=? ORDER BY hero',id)).map((r:any)=>({id:Number(r.hero),level:Number(r.level),exp:Number(r.exp),quality:Number(r.quality),...JSON.parse(r.properties)}));const bonus=friendshipBonus(this.config,heroes);return heroes.map(h=>({...h,friendshipStats:bonus}));}
   async hero(id:number,hero:number){const h=(await this.heroes(id)).find((h:any)=>h.id===hero);requireValue(h,'Hero not owned');return h;}
   async saveHero(id:number,h:any){const {id:hero,level,exp,quality,friendshipStats,...properties}=h;await this.db.run('UPDATE heroes SET level=?,exp=?,quality=?,properties=? WHERE player=? AND hero=?',level,exp,quality,JSON.stringify(properties),id,hero);}
+  async saveHeroes(id:number,heroes:any[]){
+    if(!heroes.length)return;
+    if(this.db.kind!=='postgres'){for(const h of heroes)await this.saveHero(id,h);return;}
+    const rows=heroes.map(h=>{const {id:hero,level,exp,quality,friendshipStats,...properties}=h;return {hero,level,exp,quality,properties:JSON.stringify(properties)};});
+    await this.db.run('UPDATE heroes AS h SET level=v.level,exp=v.exp,quality=v.quality,properties=v.properties FROM json_to_recordset(?::json) AS v(hero bigint,level integer,exp bigint,quality integer,properties text) WHERE h.player=? AND h.hero=v.hero',JSON.stringify(rows),id);
+  }
+  async systems(id:number,keys:string[]){const rows=await this.db.all('SELECT system,json FROM player_systems WHERE player=? AND system IN ('+keys.map(()=>'?').join(',')+')',id,...keys);return Object.fromEntries(rows.map((r:any)=>[r.system,JSON.parse(r.json)]));}
+  async setSystems(id:number,values:Record<string,any>){const rows=Object.entries(values);if(!rows.length)return;await this.db.run('INSERT INTO player_systems VALUES '+rows.map(()=>'(?,?,?)').join(',')+' ON CONFLICT(player,system) DO UPDATE SET json=excluded.json',...rows.flatMap(([key,value])=>[id,key,JSON.stringify(value)]));}
   async items(id:number,kind='item'){return (await this.db.all('SELECT item,amount FROM inventory WHERE player=? AND kind=? AND amount>0 ORDER BY item',id,kind)).map((r:any)=>({id:Number(r.item),amount:Number(r.amount)}));}
   async lineup(id:number,mode='pve'){const row=await this.db.get('SELECT json FROM lineups WHERE player=? AND mode=?',id,mode);return row?JSON.parse(row.json):[];}
   async system(id:number,key:string,initial:any={}){const row=await this.db.get('SELECT json FROM player_systems WHERE player=? AND system=?',id,key);return row?JSON.parse(row.json):structuredClone(initial);}
   async setSystem(id:number,key:string,value:any){await this.db.run('INSERT INTO player_systems VALUES(?,?,?) ON CONFLICT(player,system) DO UPDATE SET json=excluded.json',id,key,JSON.stringify(value));}
   async change(id:number,source:string,changes:{wallet?:Record<string,number>,items?:{kind:string,id:number,amount:number}[]}){return this.db.transaction(async()=>{
     requireValue(source.length>0,'Missing economy source');
-    const balances=await this.wallet(id);
+    const balances=Object.keys(changes.wallet||{}).length?await this.wallet(id):{};
     for(const [currency,delta] of Object.entries(changes.wallet||{})){integer(Math.abs(delta));requireValue(Object.hasOwn(balances,currency),'Unknown currency');const next=balances[currency]+delta;requireValue(Number.isSafeInteger(next)&&next>=0,'Not enough '+currency,currency==='gold'?12002:400);await this.db.run('UPDATE wallets SET amount=? WHERE player=? AND currency=?',next,id,currency);}
     for(const item of changes.items||[]){integer(item.id,1);integer(Math.abs(item.amount));requireValue(['item','equip'].includes(item.kind),'Invalid inventory kind');this.config.find(item.kind==='item'?'item':'equip',item.id);const row=await this.db.get('SELECT amount FROM inventory WHERE player=? AND kind=? AND item=?',id,item.kind,item.id);const next=Number(row?.amount||0)+item.amount;requireValue(Number.isSafeInteger(next)&&next>=0,'Not enough items');await this.db.run('INSERT INTO inventory VALUES(?,?,?,?) ON CONFLICT(player,kind,item) DO UPDATE SET amount=excluded.amount',id,item.kind,item.id,next);}
     await this.db.run('INSERT INTO economy_ledger VALUES(?,?,?,?,?)',randomUUID(),id,source,JSON.stringify(changes),this.clock());

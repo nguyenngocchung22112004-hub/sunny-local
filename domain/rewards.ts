@@ -21,7 +21,7 @@ export async function grantRewards(game:FullGame,id:number,source:string,rewards
  await s.change(id,source,{wallet,items});await s.updatePlayer(id,p.properties);return rewards;
 });}
 
-export async function incrementTask(game:FullGame,id:number,type:number,amount=1){const s=game.store;const key='daily:'+gameCycle(s.clock()),daily=await s.system(id,key,{}),total=await s.system(id,'counters',{});const name='PLAYER_DIALY_TASK_'+type;daily[name]=(daily[name]||0)+amount;total[type]=(total[type]||0)+amount;await s.setSystem(id,key,daily);await s.setSystem(id,'counters',total);}
+export async function incrementTask(game:FullGame,id:number,type:number,amount=1){const s=game.store;const key='daily:'+gameCycle(s.clock()),states=await s.systems(id,[key,'counters']),daily=states[key]||{},total=states.counters||{};const name='PLAYER_DIALY_TASK_'+type;daily[name]=(daily[name]||0)+amount;total[type]=(total[type]||0)+amount;await s.setSystems(id,{[key]:daily,counters:total});}
 
 export function registerRewards(game:FullGame){
  const s=game.store,c=game.config;

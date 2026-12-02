@@ -1,0 +1,6 @@
+import {LocalGame} from '../game.ts';
+import assert from 'node:assert/strict';
+import {writeFileSync} from 'node:fs';
+const label=process.argv[2]||'before',schema='sunny_stage_20261202_v2';
+const game=new LocalGame(process.env.DATABASE_URL!,new URL('../assets/ConfigData-en.json',import.meta.url).pathname.replace(/^\/([A-Z]:)/,'$1'),{schema,fullGame:true});
+try{await game.ready;const [id]=await game.auth('signup',['battleperf'+Date.now(),'stage-only-password']),s=game.full!.store;await s.mutate(id,async()=>{const p=await s.player(id);p.properties.sp=1000;await s.updatePlayer(id,p.properties);});const samples=[];for(let i=0;i<5;i++){const start=await game.dispatch(id,'BeforeFight',[50011,1,'11010,11060,11050,11030,11040']);const finish=await game.dispatch(id,'AfterFight',[start.data.sign,true,3,[]]);assert.equal(finish.data.stars,3);const wallet=await s.wallet(id);const duplicate=await game.dispatch(id,'AfterFight',[start.data.sign,true,3,[]]);assert.deepEqual(duplicate.data,finish.data);assert.deepEqual(await s.wallet(id),wallet);samples.push({before:start.metrics,after:finish.metrics,duplicate:duplicate.metrics});}writeFileSync('evidence/battle-'+label+'.json',JSON.stringify({schema,samples},null,2));console.log(JSON.stringify({label,samples}));}finally{await game.close();}

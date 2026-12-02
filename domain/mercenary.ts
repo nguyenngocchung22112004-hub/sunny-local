@@ -18,7 +18,7 @@ export function registerMercenary(game:FullGame){const s=game.store,c=game.confi
 }
 
 export async function hiredParty(game:FullGame,id:number,own:number[],key:any,source:string,order?:any){
- const s=game.store;requireValue(own.length<=5&&new Set(own).size===own.length,'Choose distinct heroes');const heroes=await Promise.all(own.map(x=>s.hero(id,integer(x,1))));requireValue(heroes.every(h=>!h.status),'Hero is busy');let attack=heroes.map(h=>({...h,stats:heroStats(game,h)}));
+ const s=game.store;requireValue(own.length<=5&&new Set(own).size===own.length,'Choose distinct heroes');const roster=await s.heroes(id),heroes=own.map(x=>{const h=roster.find(h=>h.id===integer(x,1));requireValue(h,'Hero not owned');return h;});requireValue(heroes.every(h=>!h.status),'Hero is busy');let attack=heroes.map(h=>({...h,stats:heroStats(game,h)}));
  if(key){requireValue(attack.length<5,'Maximum five heroes');const h=await hireHero(game,id,String(key),source);requireValue(!own.includes(h.id),'Cannot use two copies of a hero');attack.push(h);}
  requireValue(attack.length>0,'Choose a hero');if(order){const ids=String(order).split(',').map(Number),expected=attack.map((h:any)=>h.hireOwner?h.hireOwner*100000+h.id:h.id);requireValue(ids.length===expected.length&&new Set(ids).size===ids.length&&ids.every((x:number)=>expected.includes(x)),'Invalid battle order');attack=ids.map((x:number)=>attack[expected.indexOf(x)]);}
  return attack;

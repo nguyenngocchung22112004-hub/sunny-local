@@ -52,3 +52,16 @@ Không kiểm thử trò chơi trên điện thoại.
 Trận mới 1-1 trên MuMu, tài khoản cá nhân: BeforeFight4646ms (baseline
 native trước tối ưu khoảng15giây); vào được battle nguyên bản. Đây là
 mẫu trận mới riêng, không thay thế benchmark idempotent ở trên.
+
+TỐI ƯU TẠO TRẬN VÀ LƯU KẾT QUẢ — 02/12/2026
+Đọc đội hình từ một roster; lưu kinh nghiệm đội hình bằng một UPDATE
+PostgreSQL. Gom đọc/ghi hệ thống loot và nhiệm vụ, gom phần thưởng vật
+phẩm liên tiếp trong campaign, tránh đọc ví khi không đổi tiền. Giữ khóa
+giao dịch, xác minh battle, snapshot thông báo và receipt cũ.
+Supabase staging, 5 trận MỚI mỗi phiên bản, 5 tướng: trung vị BeforeFight
+5879 -> 4038ms; AfterFight9608 -> 6018ms. Số truy vấn Before22–28 ->16–18,
+After37–44 ->26–30. Loot ngẫu nhiên nên số truy vấn có thể khác giữa trận.
+Đây là thời gian xử lý trực tiếp từ máy tới Supabase, không phải RTT Render.
+55/55 kiểm thử qua (SQLite, PostgreSQL, migration rỗng). Kiểm tra rollback
+batch, Hero notification, legacy save, lặp settlement không nhận thêm thưởng.
+Bản sao lưu riêng trước triển khai: cloud-1796206057371.json, không vào Git.
