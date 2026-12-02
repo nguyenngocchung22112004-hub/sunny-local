@@ -1,0 +1,42 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {Script} from 'node:vm';
+import {LocalGame} from '../game.ts';
+import {createCombatContext} from '../domain/combat.ts';
+import {startServer} from '../server.ts';
+import {WebSocket} from 'ws';
+const config=new URL('../assets/ConfigData-en.json',import.meta.url).pathname.replace(/^\/([A-Z]:)/,'$1');
+
+test('server hero and guide responses are consumed by the recovered original client code',async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'sunny-original-')),game=new LocalGame(join(dir,'game.sqlite'),config,{fullGame:true});
+ try{
+  const [id]=await game.auth('signup',['originalcaptain','password']),wire=(await game.command(id,'GetHeros',[])).heros[11010],context:any=createCombatContext(game.config,{wire});
+  new Script("var hero=new Hero(Config.hero[wire.hero_id]);hero.initUpdate(wire);hero.status=Hero.HERO_HAD;var unit=new BattleUnit(hero,hero.maxhp,0);output={hp:unit.getMaxHp(),attack:unit.physicDmg,level:unit.hero.level,skills:unit.hero.getSkills().filter(function(s){return s.status===0;}).map(function(s){return s.id;})};").runInContext(context);
+  assert.equal(context.output.hp,wire.hp);assert.equal(context.output.attack,wire.atk);assert.equal(context.output.level,wire.lv);assert.ok(context.output.skills.includes(21011));assert.ok(context.output.hp>0);
+  const listeners=new Map<string,any[]>(),queue:Promise<any>[]=[],bus={addListener:(cmd:string,fn:any,owner:any)=>listeners.set(cmd,[...(listeners.get(cmd)||[]),{fn,owner}]),removeListenerByDelgate:(owner:any,cmd:string)=>listeners.set(cmd,(listeners.get(cmd)||[]).filter(x=>x.owner!==owner)),dispatchEvent:(cmd:string,data:any)=>{for(const {fn,owner} of [...listeners.get(cmd)||[]])fn.call(owner,cmd,data);}};
+  context.pkgReader={getPkgError:(packet:any)=>packet.error?.code||0};context.EventDispatcher={shared:()=>bus};context.SVRCMD={GetLastGuide:'GetLastGuide',SetLastGuide:'SetLastGuide',Get:'Get',Set:'Set'};context.Netty={shared:()=>({sendPackage:(cmd:string,p:any[])=>queue.push(game.command(id,cmd,p).then(data=>bus.dispatchEvent(cmd,{data})))})};
+  const source=JSON.parse(readFileSync(new URL('../assets/engine.json',import.meta.url),'utf8')).contracts.find((s:any)=>s.file==='modules/guide/GameGuide.js');new Script(source.source,{filename:source.file}).runInContext(context);
+  new Script('gameGuide.getGuideStep(function(step){output=step;});').runInContext(context);await Promise.all(queue.splice(0));assert.equal(context.output,0);
+  new Script('gameGuide.setGuideStep(7);').runInContext(context);await Promise.all(queue.splice(0));assert.equal(context.GameGuideStep,7);
+  new Script('gameGuide.getGuideStep(function(step){output=step;});').runInContext(context);await Promise.all(queue.splice(0));assert.equal(context.output,7);
+ }finally{await game.close();rmSync(dir,{recursive:true,force:true});}
+});
+
+test('original protocol over HTTP/WebSocket delivers state updates before command acknowledgements',async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'sunny-original-wire-')),app=startServer({port:0,host:'127.0.0.1',db:join(dir,'game.sqlite'),config,fullGame:true});let ws:WebSocket|undefined;
+ try{
+  await new Promise<void>((resolve,reject)=>{app.server.once('listening',resolve);app.server.once('error',reject);});const port=(app.server.address() as any).port;
+  const session=await(await fetch('http://127.0.0.1:'+port+'/auth?api=signup',{method:'POST',body:JSON.stringify(['originalwire','password'])})).json();
+  ws=new WebSocket('ws://127.0.0.1:'+port);await new Promise<void>((resolve,reject)=>{ws!.once('open',resolve);ws!.once('error',reject);});
+  const packets:any[]=[];
+  function request(cmd:string,params:any[]){return new Promise<any>((resolve,reject)=>{const timeout=setTimeout(()=>{ws!.off('message',receive);reject(Error('Timed out: '+cmd));},10000);function receive(raw:any){const packet=JSON.parse(raw.toString());packets.push(packet);if(packet.func_name===cmd){clearTimeout(timeout);ws!.off('message',receive);resolve(packet);}}ws!.on('message',receive);ws!.send(JSON.stringify({func_name:cmd,params}));});}
+  await request('Login',session as any[]);
+  for(const cmd of ['PlayerInfo','BagInfo','GetSecrets','ChapterInfo','GetHeros','BeastInfo','GetLastGuide'])assert.ok((await request(cmd,[])).data);
+  assert.equal((await request('GMAddItem',[10010,999999])).error.code,400);
+  packets.length=0;const battle=await request('BeforeFight',[50011,1,'11010,11060,11050']);assert.ok(battle.data.sign);assert.equal(packets[0].func_name,'PlayerAttr');assert.equal(packets.at(-1).func_name,'BeforeFight');
+  const settled=await request('AfterFight',[battle.data.sign,true,3,[]]);assert.equal(settled.data.gold,500);assert.deepEqual((await request('AfterFight',[battle.data.sign,true,3,[]])).data,settled.data);
+ }finally{ws?.terminate();await app.close();rmSync(dir,{recursive:true,force:true});}
+});

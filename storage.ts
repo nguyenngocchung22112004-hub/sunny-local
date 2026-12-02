@@ -34,7 +34,9 @@ export function postgresOptions(connectionString:string){
       {rejectUnauthorized:true,...(process.env.DATABASE_CA_CERT?{ca:process.env.DATABASE_CA_CERT.replace(/\\n/g,'\n')}:{})}};
 }
 
-export async function openDatabase(path:string) {
+export async function openDatabase(path:string,options:{schema?:string}={}) {
+  const schema=options.schema??process.env.DATABASE_SCHEMA??'sunny';
+  if(!/^sunny(?:_[a-z0-9]+)*$/.test(schema))throw Error('Invalid database schema');
   const remote=/^postgres(ql)?:/.test(path),context=new AsyncLocalStorage<any>();
   let tail=Promise.resolve();
   const db=remote?null:new DatabaseSync(path);
@@ -48,31 +50,34 @@ export async function openDatabase(path:string) {
     try {
       client=pool?await pool.connect():db;
       await (pool?client.query('BEGIN'):db!.exec('BEGIN IMMEDIATE'));
-      if(pool){await client.query('SELECT pg_advisory_xact_lock(878701)');await client.query('SET LOCAL search_path TO sunny, public');}
+      if(pool){await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1,878701))',[schema]);await client.query('SET LOCAL search_path TO '+schema+', public');}
       return await context.run(client,async()=>{
         try{const result=await fn();await(pool?client.query('COMMIT'):db!.exec('COMMIT'));return result;}
         catch(e){await(pool?client.query('ROLLBACK'):db!.exec('ROLLBACK'));throw e;}
       });
     }finally{if(pool&&client)client.release();release();}
   }
-  async function query(sql:string,args:any[],get:boolean):Promise<any>{
-    if(!context.getStore())return transaction(()=>query(sql,args,get));
-    if(pool){let i=0;const result=await context.getStore().query(sql.replace(/\?/g,()=>'$'+(++i)),args);return get?result.rows[0]:{lastInsertRowid:result.rows[0]?.id,changes:result.rowCount};}
+  async function query(sql:string,args:any[],mode:'get'|'all'|'run'):Promise<any>{
+    if(!context.getStore())return transaction(()=>query(sql,args,mode));
+    if(pool){let i=0;const result=await context.getStore().query(sql.replace(/\?/g,()=>'$'+(++i)),args);return mode==='get'?result.rows[0]:mode==='all'?result.rows:{lastInsertRowid:result.rows[0]?.id,changes:result.rowCount};}
     const stmt=db!.prepare(sql);
-    if(get)return stmt.get(...args);
+    if(mode==='get')return stmt.get(...args);
+    if(mode==='all')return stmt.all(...args);
     if(/RETURNING id\s*$/i.test(sql)){const row:any=stmt.get(...args);return {lastInsertRowid:row.id,changes:1};}
     return stmt.run(...args);
   }
   return {
-    kind:remote?'postgres':'sqlite',transaction,
-    get:(sql:string,...args:any[])=>query(sql,args,true),
-    run:(sql:string,...args:any[])=>query(sql,args,false),
+    kind:remote?'postgres':'sqlite',schema,transaction,
+    get:(sql:string,...args:any[])=>query(sql,args,'get'),
+    all:(sql:string,...args:any[])=>query(sql,args,'all'),
+    run:(sql:string,...args:any[])=>query(sql,args,'run'),
+    async exec(sql:string){return transaction(()=>pool?context.getStore().query(sql):db!.exec(sql));},
     async initialize(){
-      if(pool){await transaction(async()=>{await context.getStore().query(postgresSchema);});}
+      if(pool){await transaction(async()=>{await context.getStore().query(postgresSchema.replaceAll('sunny.',schema+'.').replace('SCHEMA IF NOT EXISTS sunny;','SCHEMA IF NOT EXISTS '+schema+';').replace('SCHEMA sunny FROM', 'SCHEMA '+schema+' FROM'));});}
       else{db!.exec('PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON;'+sqliteSchema);}
-      await query('DELETE FROM sessions WHERE expires < ?',[Date.now()],false);
+      await query('DELETE FROM sessions WHERE expires < ?',[Date.now()],'run');
       // Cloud restarts/redeploys must not cancel an active phone battle.
-      if(!pool)await query("UPDATE battles SET status='cancelled' WHERE status='open'",[],false);
+      if(!pool)await query("UPDATE battles SET status='cancelled' WHERE status='open'",[],'run');
     },
     async close(){await tail;if(pool)await pool.end();else db!.close();}
   };

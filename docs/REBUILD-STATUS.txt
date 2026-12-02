@@ -1,0 +1,66 @@
+SUNNY LOCAL — trạng thái triển khai ngày 02/12/2026
+
+Đây là backend đang xây dựng, chưa phải bản hoàn chỉnh của trò chơi.
+FULL_GAME_ENABLED mặc định tắt. Render và APK 0.2.0 vẫn phục vụ bản PvE cũ.
+
+ĐÃ CÓ MÃ VÀ KIỂM TRA
+- Migration v2 có checksum; tách dữ liệu nhân vật, tiền, tướng, kho, đội hình,
+  tiến trình, lịch sử phần thưởng và sổ giao dịch. Giữ snapshot save trước đổi.
+- Giao dịch dùng được trên SQLite và PostgreSQL; khóa theo schema giữa các
+  tiến trình. Chưa tối ưu thành khóa riêng từng người chơi.
+- Đọc các phản hồi bootstrap của client gốc; model Hero và GameGuide gốc đã
+  được thực thi trực tiếp trong kiểm tra tương thích phản hồi server.
+- Dùng sách EXP, triệu hồi bằng Vivre Card, chế tạo từ mảnh, bán đồ, trang bị,
+  nâng kỹ năng; kiểm tra sở hữu, giá, điểm kỹ năng và giới hạn cấp.
+- Thăng phẩm chất thông thường đã có handler và kiểm tra điều kiện. Phần
+  thức tỉnh/Devil Fruit còn thiếu; các điều kiện này hiện từ chối rõ ràng.
+- Phục hồi thể lực/điểm kỹ năng theo thời gian lưu trong database.
+- Mô phỏng chiến đấu bằng 18 file logic khôi phục từ APK trong VM Node.js;
+  seed cố định, nhiều đợt quái, HP/năng lượng truyền giữa các đợt.
+- BeforeFight/AfterFight cho chiến dịch thường/tinh anh/anh hùng: khóa ải,
+  thể lực, lượt/ngày, snapshot đội hình, phần thưởng và biên nhận bền vững.
+  Kết quả thắng được tính lại trên server. Không lấy số sao client làm chuẩn.
+- Đăng nhập ngày, thành tựu theo điều kiện đã hỗ trợ, nhận thư đúng tài khoản;
+  các lượt nhận được khóa và chống nhận trùng. Theo chu kỳ Việt Nam 05:00.
+- Thông báo Hero/Item/Equip/PlayerAttr được gửi trước phản hồi lệnh WebSocket.
+- Backup cloud bao gồm cả bảng normalized; công cụ staging từ chối ghi đè.
+
+KIỂM TRA ĐÃ CHẠY
+- 17 kiểm tra qua, 0 lỗi, 0 bỏ qua khi bật PostgreSQL kiểm thử.
+- Có kiểm tra nâng save SQLite, chuyển SQLite sang PostgreSQL, giữ mật khẩu,
+  restart/reconnect, rollback giao dịch, hai kết nối nhận cùng phần thưởng,
+  schema staging độc lập và giao thức HTTP/WebSocket.
+- Mô phỏng 9 ải đại diện đầu/giữa/cuối của ba độ khó chạy được. Chưa xác minh
+  toàn bộ 576 ải chiến dịch trên APK hoặc mọi đội hình/tương tác kỹ năng.
+- Supabase sunny_stage_rebuild: đã sao chép 1 tài khoản, 1 save, 8 biên nhận;
+  mật khẩu băm và save cũ được giữ nguyên. Schema sunny không bị cập nhật.
+
+CÒN PHẢI LÀM ĐỂ ĐẠT TOÀN BỘ KẾ HOẠCH
+- Khôi phục thành phố/menu/hướng dẫn gốc vào APK mới và thử trên Android.
+- Cửa hàng/tavern/gacha, bí kíp, Devil Fruit, thức tỉnh, tình bạn, đầy đủ nhiệm
+  vụ/ngày, sự kiện và quy tắc thay nội dung nạp tiền bằng thành tích.
+- Các chế độ PvE riêng: thử luyện, săn, tháp, học viện, viễn chinh, boss.
+- 30 bot, 3 guild, arena/cross-server, mỏ, lính đánh thuê, guild war.
+- Job bền vững, xử lý bù lịch và phát thưởng xếp hạng; bảng đã có, logic chưa có.
+- Kiểm tra replay thao tác thủ công, mọi nguồn buff/chỉ số và kết quả giống APK.
+- Bộ kiểm tra UI/tài nguyên/âm thanh, APK mới, triển khai bản đủ lên Render.
+
+QUY TẮC TẠM THAY THẾ CẦN HOÀN THIỆN
+- Mảnh triệu hồi có sum_soul=0 dùng 10 mảnh theo mô tả Vivre Card của APK.
+- Mỗi lượt rơi chiến dịch chọn số lần trong min_box_drop..max_box_drop rồi
+  chọn theo trọng số chapter_box và box_drop. Chưa khẳng định giống server gốc.
+- Loot có day_limit/drop_limit hiện bị từ chối, chưa giả lập luật không biết.
+- Các loại tiền thưởng TaskReward và ConfigBoxDrop có enum riêng, không dùng
+  lẫn nhau. Loại không hỗ trợ bị từ chối và rollback cả giao dịch.
+- Thành tựu loại 10/12 thay điều kiện trả tiền bằng điều kiện ải/cấp tương ứng;
+  các gói tháng/nạp/sự kiện còn lại chưa hoàn tất luật thay thế.
+
+CHẠY PREVIEW
+PowerShell, trong thư mục SunnyCloud:
+  $env:FULL_GAME_ENABLED='true'
+  $env:DATABASE_SCHEMA='sunny_stage_rebuild'
+  node --env-file=../SunnyLocal/.env --experimental-strip-types server.ts
+Không bật preview trên dịch vụ Render hiện có trước khi nối APK và kiểm tra.
+Không commit .env hoặc thư mục backups vào repo công khai.
+
+Logic khôi phục từ APK không được xác nhận có giấy phép mã nguồn mở.

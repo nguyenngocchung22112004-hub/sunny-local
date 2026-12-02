@@ -1,6 +1,7 @@
 import { createServer } from 'node:http';
 import { WebSocketServer } from 'ws';
 import { LocalGame, GameError } from './game.ts';
+import {DomainError} from './domain/errors.ts';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { networkInterfaces } from 'node:os';
@@ -9,7 +10,7 @@ export function startServer(options:any={}) {
   const root=dirname(fileURLToPath(import.meta.url));
   const port=options.port??Number(process.env.PORT||8787);
   if(process.env.RENDER&&!process.env.DATABASE_URL&&!options.db)throw Error('DATABASE_URL is required on Render');
-  const game=new LocalGame(options.db??process.env.DATABASE_URL??join(root,'data','sunny.sqlite'),options.config??join(root,'assets','ConfigData-en.json'));
+  const game=new LocalGame(options.db??process.env.DATABASE_URL??join(root,'data','sunny.sqlite'),options.config??join(root,'assets','ConfigData-en.json'),{fullGame:options.fullGame,schema:options.schema});
   const publicUrl=process.env.PUBLIC_URL||process.env.RENDER_EXTERNAL_URL;
   const attempts=new Map<string,{count:number,until:number}>();
   const log=(s:string)=>console.log(s);
@@ -18,7 +19,7 @@ export function startServer(options:any={}) {
     try{
       await game.ready;
       const url=new URL(req.url||'/', 'http://localhost');
-      if(req.method==='GET'&&url.pathname==='/health'){await game.db.get('SELECT 1 AS ok');return json({ok:true,game:'Sunny Local',version:'0.2.0',storage:game.db.kind});}
+      if(req.method==='GET'&&url.pathname==='/health'){await game.db.get('SELECT 1 AS ok');return json({ok:true,game:'Sunny Local',version:'0.2.0',storage:game.db.kind,protocol:game.full?'original-preview':'local-v2'});}
       if(req.method==='GET'&&url.pathname==='/static/clientConfigData.json')return json({local:true,language_list:['en','vn'],package_sdk:{'com.sunny.local':'local'},version:'0.2.0'});
       if(req.method==='GET'&&url.pathname==='/'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end('<meta name="viewport" content="width=device-width"><title>Sunny Local</title><h1>Sunny Local đang chạy</h1><p>Nhập địa chỉ trang này trong ứng dụng Sunny Local trên điện thoại.</p><p>5 màn PvE · lưu tiến trình trên PC · cùng Wi-Fi.</p>');return;}
       if(req.method!=='POST'||url.pathname!=='/auth')return json({error:'Not found'},404);
@@ -30,7 +31,7 @@ export function startServer(options:any={}) {
       const args=JSON.parse(body),api=url.searchParams.get('api')||'';
       if(api==='get_server_list'){if(!Array.isArray(args))throw new GameError('Expected params');await game.identify(args[0],args[1]);return json([{id:1,name:'Sunny Local',serverip:publicUrl||('http://'+(req.headers.host||'127.0.0.1:'+port)),status:1}]);}
       json(await game.auth(api,args));
-    }catch(e:any){json({err_code:400,err_msg:e instanceof GameError?e.message:e instanceof SyntaxError?'Invalid JSON':'Server temporarily unavailable'},req.url==='/health'?503:200);}
+    }catch(e:any){json({err_code:e instanceof DomainError?e.code:400,err_msg:e instanceof GameError||e instanceof DomainError?e.message:e instanceof SyntaxError?'Invalid JSON':'Server temporarily unavailable'},req.url==='/health'?503:200);}
   });
   const wss=new WebSocketServer({server,maxPayload:65536});
   wss.on('connection',ws=>{
@@ -39,9 +40,10 @@ export function startServer(options:any={}) {
     const heartbeat=setInterval(()=>{if(!alive){ws.terminate();return;}alive=false;count=0;ws.ping();},30000);
     ws.on('message',(raw,binary)=>{if(++count>120){ws.close(1008,'Too many requests');return;}chain=chain.then(async()=>{let cmd='';try{
       if(binary)throw Error('Text JSON required');const msg=JSON.parse(raw.toString());cmd=msg.func_name;if(typeof cmd!=='string'||!Array.isArray(msg.params))throw Error('Malformed command');
-      let data;if(cmd==='Login'){const identified=await game.identify(msg.params[0],msg.params[1]);if(account&&account!==identified)throw new GameError('Reconnect to switch account');account=identified;data=await game.command(account,cmd,msg.params);}else{if(!account)throw new GameError('Login required');data=await game.command(account,cmd,msg.params);}
-      if(ws.readyState===1)ws.send(JSON.stringify({func_name:cmd,data}));
-    }catch(e:any){if(ws.readyState===1)ws.send(JSON.stringify({func_name:cmd,error:{code:-1,msg:e instanceof GameError?e.message:'Invalid request or server unavailable'}}));}});});
+      if(cmd==='Login'){const identified=await game.identify(msg.params[0],msg.params[1]);if(account&&account!==identified)throw new GameError('Reconnect to switch account');account=identified;}else if(!account)throw new GameError('Login required');
+      const result=await game.dispatch(account!,cmd,msg.params);
+      if(ws.readyState===1){for(const event of result.events)ws.send(JSON.stringify(event));ws.send(JSON.stringify({func_name:cmd,data:result.data}));}
+    }catch(e:any){if(ws.readyState===1)ws.send(JSON.stringify({func_name:cmd,error:{code:e instanceof DomainError?e.code:-1,msg:e instanceof GameError||e instanceof DomainError?e.message:'Invalid request or server unavailable'}}));}});});
     ws.on('error',()=>{});
     ws.on('close',()=>clearInterval(heartbeat));
   });

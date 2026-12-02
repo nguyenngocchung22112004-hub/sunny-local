@@ -1,0 +1,142 @@
+{
+  "PlayerInfo": {
+    "status": "backend-preview",
+    "contract": "reviewed; APK integration pending"
+  },
+  "CreateRole": {
+    "status": "backend-preview",
+    "contract": "reviewed; APK integration pending"
+  },
+  "BagInfo": {
+    "status": "backend-preview",
+    "contract": "reviewed; APK integration pending"
+  },
+  "GetHeros": {
+    "status": "backend-preview",
+    "contract": "reviewed; APK integration pending"
+  },
+  "GetSecrets": {
+    "status": "backend-preview",
+    "contract": "reviewed; APK integration pending"
+  },
+  "BeastInfo": {
+    "status": "backend-preview",
+    "contract": "reviewed; APK integration pending"
+  },
+  "ChapterInfo": {
+    "status": "backend-preview",
+    "contract": "reviewed; APK integration pending"
+  },
+  "GetLastGuide": {
+    "status": "backend-preview",
+    "contract": "reviewed; APK integration pending"
+  },
+  "SetLastGuide": {
+    "status": "backend-preview",
+    "contract": "reviewed; APK integration pending"
+  },
+  "Get": {
+    "status": "backend-preview",
+    "contract": "reviewed; APK integration pending"
+  },
+  "Set": {
+    "status": "backend-preview",
+    "contract": "reviewed; APK integration pending"
+  },
+  "DailyGet": {
+    "status": "backend-preview",
+    "contract": "reviewed; APK integration pending"
+  },
+  "MidnightGet": {
+    "status": "backend-preview",
+    "contract": "reviewed; APK integration pending"
+  },
+  "SpInfo": {
+    "status": "backend-preview",
+    "contract": "reviewed; APK integration pending"
+  },
+  "SkillUpgradeInfo": {
+    "status": "backend-preview",
+    "contract": "reviewed; APK integration pending"
+  },
+  "DailyInfo": {
+    "status": "backend-preview",
+    "contract": "reviewed; APK integration pending"
+  },
+  "ServerInfo": {
+    "status": "backend-preview",
+    "contract": "reviewed; APK integration pending"
+  },
+  "GetItems": {
+    "status": "backend-preview",
+    "contract": "reviewed; APK integration pending"
+  },
+  "SellItem": {
+    "status": "backend-preview",
+    "contract": "reviewed; APK integration pending"
+  },
+  "SellEquip": {
+    "status": "backend-preview",
+    "contract": "reviewed; APK integration pending"
+  },
+  "UpgradeSkill": {
+    "status": "backend-preview",
+    "contract": "reviewed; APK integration pending"
+  },
+  "LearnEquip": {
+    "status": "backend-preview",
+    "contract": "reviewed; APK integration pending"
+  },
+  "UpgradeQuality": {
+    "status": "backend-preview",
+    "contract": "reviewed; APK integration pending"
+  },
+  "UseItem": {
+    "status": "backend-preview",
+    "contract": "reviewed; APK integration pending"
+  },
+  "SignInInfo": {
+    "status": "backend-preview",
+    "contract": "reviewed; APK integration pending"
+  },
+  "SignIn": {
+    "status": "backend-preview",
+    "contract": "reviewed; APK integration pending"
+  },
+  "ReceiveAchievement": {
+    "status": "backend-preview",
+    "contract": "reviewed; APK integration pending"
+  },
+  "DailyTaskAward": {
+    "status": "backend-preview",
+    "contract": "reviewed; APK integration pending"
+  },
+  "MessageInfo": {
+    "status": "backend-preview",
+    "contract": "reviewed; APK integration pending"
+  },
+  "ReadMessage": {
+    "status": "backend-preview",
+    "contract": "reviewed; APK integration pending"
+  },
+  "ChapterCountInfo": {
+    "status": "backend-preview",
+    "contract": "reviewed; APK integration pending"
+  },
+  "GetChapterPerDayCountMulti": {
+    "status": "backend-preview",
+    "contract": "reviewed; APK integration pending"
+  },
+  "BeforeFight": {
+    "status": "backend-preview",
+    "contract": "reviewed; APK integration pending"
+  },
+  "AfterFight": {
+    "status": "backend-preview",
+    "contract": "reviewed; APK integration pending"
+  },
+  "CancelFight": {
+    "status": "backend-preview",
+    "contract": "reviewed; APK integration pending"
+  }
+}

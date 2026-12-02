@@ -1,0 +1,13 @@
+const fs=require('fs'),path=require('path');
+const root=path.resolve(process.argv[2]||path.join(__dirname,'../../../work/decoded/res_common/src'));
+const output=path.resolve(__dirname,'../docs');fs.mkdirSync(output,{recursive:true});
+const commandSource=fs.readFileSync(path.join(root,'mainCtrl/Command.js'),'utf8');
+const declarations=[...commandSource.matchAll(/^\s*([A-Za-z0-9_]+)\s*:\s*"([^"\n]+)"/gm)].map(x=>({symbol:x[1],wire:x[2]}));
+const files=[];function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,e.name);if(e.isDirectory())walk(p);else if(p.endsWith('.js'))files.push(p);}}walk(root);
+const sources=files.map(file=>({file:path.relative(root,file).replaceAll('\\','/'),text:fs.readFileSync(file,'utf8')}));
+const events=new Set(['Connected','Disconnected','ConnectError','ServerDown']);
+const reviewPath=path.join(output,'contract-review.json'),review=fs.existsSync(reviewPath)?JSON.parse(fs.readFileSync(reviewPath,'utf8')):{};
+const records=declarations.map(d=>({...d,category:events.has(d.symbol)?'transport-event':/^GM|^ReloadBaseData$/.test(d.symbol)?'admin':'game',references:sources.flatMap(s=>s.text.split(/\r?\n/).flatMap((line,index)=>new RegExp('\\bSVRCMD\\.'+d.symbol+'\\b').test(line)&&s.file!=='mainCtrl/Command.js'?[{file:s.file,line:index+1,source:line.trim()}]:[])),status:review[d.wire]?.status||'not-implemented',contract:review[d.wire]?.contract||'requires-source-review'}));
+fs.writeFileSync(path.join(output,'client-contracts.json'),JSON.stringify({generatedFrom:'APK 1.0.0.5',commands:records},null,2));
+fs.writeFileSync(path.join(output,'FEATURE-MATRIX.md'),'# APK command inventory\n\nSource: recovered APK 1.0.0.5. A reference is evidence of use, not proof of a completed feature.\n\n| Wire command | Category | References | Contract | Implementation |\n|---|---|---:|---|---|\n'+records.map(r=>`| ${r.wire} | ${r.category} | ${r.references.length} | ${r.contract} | ${r.status} |`).join('\n')+'\n');
+console.log(JSON.stringify({declarations:records.length,uniqueWireNames:new Set(records.map(r=>r.wire)).size,sourceFiles:files.length,referenced:records.filter(r=>r.references.length).length}));
