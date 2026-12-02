@@ -20,7 +20,7 @@ export function createCombatContext(raw:any,globals:any={}){
  for(const script of scripts)script.runInContext(context,{timeout:1000});
  return context;
 }
-export function simulateCombat(raw:any,request:{seed:number,attack:any[],waves:any[][],controls?:any[][],defence?:any[],record?:boolean}){
+export function simulateCombat(raw:any,request:{seed:number,attack:any[],waves:any[][],controls?:any[][],defence?:any[],defenceIsMonster?:boolean,record?:boolean}){
  integer(request.seed,1,2147483647);requireValue(request.attack.length>0&&request.attack.length<=5,'Invalid combat party');requireValue(request.waves.length>0&&request.waves.length<=10,'Invalid combat waves');
  if(request.defence)requireValue(request.defence.length>0&&request.defence.length<=5,'Invalid defence party');else for(const wave of request.waves)requireValue(wave.length>0&&wave.length<=5,'Invalid enemy wave');
  const context=createCombatContext(raw,{request});
@@ -30,15 +30,15 @@ export function simulateCombat(raw:any,request:{seed:number,attack:any[],waves:a
    var normal=new Skill(Config.skill[h.id]);normal.setLevel(1);u.hero.addSkill(normal);
    for(var slot=1;slot<=10;slot++){var sid=Config.hero[h.id]['skill_id_'+slot],lv=h.skills[slot-1]||0;if(sid&&lv){var sk=new Skill(Config.skill[sid]);sk.setLevel(lv);u.hero.addSkill(sk);}}
    u.hero._tacticSkills=[];for(var pos in h.secrets){var dial=h.secrets[pos];if(dial.skill&&Config.skill[dial.skill])u.hero._tacticSkills.push({cfg:Config.skill[dial.skill],level:dial.level});}
-   if(h.stats){Object.keys(h.stats).forEach(function(key){u.hero[key]=h.stats[key];});var hero=u.hero;u=new BattleUnit(hero,hero.maxhp,0);u.id=uid;u.isMonster=false;}u.setPower(0);
-   return u;
+   if(h.stats){Object.keys(h.stats).forEach(function(key){u.hero[key]=h.stats[key];});var hero=u.hero;u=new BattleUnit(hero,hero.maxhp,0);u.id=uid;u.isMonster=false;}u.setPower(h.currentPower===undefined?0:h.currentPower);if(h.currentHp!==undefined)u.setHp(Math.max(0,Math.min(h.currentHp,u.getMaxHp())));
+   if(h.runtimeId)u.hero.id=h.runtimeId;return u;
  }var templates=request.attack.map(makeHero),results=[],remaining=null;
  for(var wave=0;wave<request.waves.length;wave++){
    var party=templates.map(function(template){var u=template.clone();if(remaining){u.setHp(remaining[u.id].hp);u.setPower(remaining[u.id].power);}return u;});
-   var model=new BattleModle();model.attackGroup=party;model.attackGroupBackup=party.slice();model.defenceGroup=request.defence?request.defence.map(makeHero):request.waves[wave].map(function(n){var u=MonsterUnitGenerater.gen(n.hero_id,n.hero_quality,n.hero_level,n.isboss);u.id=++uid;u.dropItem=[];u.dropMoney=0;return u;});
+   var model=new BattleModle();model.attackGroup=party;model.attackGroupBackup=party.slice();model.defenceGroup=request.defence?request.defence.map(function(h){var u=makeHero(h);u.isMonster=!!request.defenceIsMonster;return u;}):request.waves[wave].map(function(n){var u=MonsterUnitGenerater.gen(n.hero_id,n.hero_quality,n.hero_level,n.isboss);u.id=++uid;u.dropItem=[];u.dropMoney=0;if(n.currentHp!==undefined)u.setHp(Math.max(0,Math.min(n.currentHp,u.getMaxHp())));if(n.currentPower!==undefined)u.setPower(n.currentPower);return u;});
    manager.init();manager.beginWithModle(model,!!request.record,request.seed,request.controls?{skillCastList:JSON.parse(JSON.stringify(request.controls[wave]||[]))}:null);manager.runOutBattle();
    var replay=null;if(request.record){manager.replaydata.recDmgTotal();replay=manager.replaydata.getStringFromData();}
-   results.push({win:!!model.result,hp:model.attackGroupBackup.map(function(u){return {id:u.hero.id,hp:u.getHp(),power:u.getPower()};}),ticks:manager._runningprocess,randomCount:manager.randomNode.count,controls:manager.skillCastList||[],replay:replay});
+   results.push({win:!!model.result,hp:model.attackGroupBackup.map(function(u){return {id:u.hero.id,hp:u.getHp(),power:u.getPower()};}),defenceHp:(model.defenceGroupBackup||model.defenceGroup).map(function(u){return {id:u.hero.id,hp:u.getHp(),power:u.getPower()};}),ticks:manager._runningprocess,randomCount:manager.randomNode.count,controls:manager.skillCastList||[],replay:replay});
    remaining={};model.attackGroupBackup.forEach(function(u){remaining[u.id]={hp:u.getHp(),power:u.getPower()};});if(!model.result)break;
  }
  output={win:results.length===request.waves.length&&results[results.length-1].win,waves:results};

@@ -3,12 +3,14 @@ import assert from 'node:assert/strict';
 import {readFileSync,mkdtempSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {Script} from 'node:vm';
+import {Script,createContext} from 'node:vm';
 import {LocalGame} from '../game.ts';
 import {createCombatContext} from '../domain/combat.ts';
 import {startServer} from '../server.ts';
 import {WebSocket} from 'ws';
 const config=new URL('../assets/ConfigData-en.json',import.meta.url).pathname.replace(/^\/([A-Z]:)/,'$1');
+
+test('APK transport packs replay controls without dropping action order or zero timepoints',()=>{const context:any=createContext({});new Script(readFileSync(new URL('../client/Original.js',import.meta.url),'utf8')).runInContext(context);const input=JSON.stringify({skillCastLists:[[{type:2,unit_id:1,timepoint:0},{type:1,unit_id:1,timepoint:16}],[]],WINSIZE:{width:1136,height:640}}),packed=context.SunnyOriginal.packControls(input);assert.deepEqual(JSON.parse(packed),{skillCastLists:[[[2,1,0],[1,1,16]],[]]});assert.ok(packed.length<input.length);assert.equal(context.SunnyOriginal.packControls(packed),packed);assert.deepEqual(JSON.parse(context.SunnyOriginal.packControls(JSON.stringify({skillCastList:[{type:2,unit_id:5,timepoint:32}]}))),{skillCastLists:[[[2,5,32]]]});});
 
 test('server hero and guide responses are consumed by the recovered original client code',async()=>{
  const dir=mkdtempSync(join(tmpdir(),'sunny-original-')),game=new LocalGame(join(dir,'game.sqlite'),config,{fullGame:true});
@@ -40,4 +42,9 @@ test('original protocol over HTTP/WebSocket delivers state updates before comman
   const controls=JSON.stringify({skillCastLists:[Array.from({length:10000},()=>[2,1,0]),[],[]]});assert.ok(controls.length>65536);
   const settled=await request('AfterFight',[battle.data.sign,true,3,controls]);assert.equal(settled.data.gold,500);assert.deepEqual((await request('AfterFight',[battle.data.sign,true,3,controls])).data,settled.data);assert.equal((await app.game.full!.store.wallet(Number(session[0]))).gold,4500);
  }finally{ws?.terminate();await app.close();rmSync(dir,{recursive:true,force:true});}
+});
+
+test('native expedition settlement includes current controls before the original UI archives its wave',()=>{
+ const source=readFileSync(new URL('../client/Original.js',import.meta.url),'utf8'),body=source.match(/Netty\.shared\(\)\.sendPackage=function\(cmd,params\)\{([\s\S]*?)\n   \};/)![1];let sent:any;
+ const context:any=createContext({cc:{director:{getRunningScene:()=>({layer:{collectFightDatas:()=>JSON.stringify({skillCastLists:[]}),bmList:[{signCode:'battle',skillCastList:[{type:2,unit_id:1,timepoint:0}]}]}})}}});new Script(source).runInContext(context);context.SunnyOriginal.request=(cmd:any,params:any)=>sent={cmd,params};new Script('var send=function(cmd,params){'+body+'};send("AfterNinjaFight",["battle",1,{},{},{}]);').runInContext(context);assert.equal(sent.params.length,6);assert.deepEqual(JSON.parse(sent.params[5]),{skillCastLists:[[[2,1,0]]]});
 });

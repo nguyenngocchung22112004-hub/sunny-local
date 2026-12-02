@@ -72,8 +72,8 @@
           "source": "EventDispatcher.shared().dispatchEvent(SVRCMD.Connected);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "transport-event",
+      "contract": "client connection lifecycle, not a server gameplay request"
     },
     {
       "symbol": "Disconnected",
@@ -91,24 +91,24 @@
           "source": "EventDispatcher.shared().dispatchEvent(SVRCMD.Disconnected);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "transport-event",
+      "contract": "client connection lifecycle, not a server gameplay request"
     },
     {
       "symbol": "ConnectError",
       "wire": "ConectError",
       "category": "transport-event",
       "references": [],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "transport-event",
+      "contract": "client connection lifecycle, not a server gameplay request"
     },
     {
       "symbol": "ServerDown",
       "wire": "ServerDown",
       "category": "transport-event",
       "references": [],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "transport-event",
+      "contract": "client connection lifecycle, not a server gameplay request"
     },
     {
       "symbol": "Login",
@@ -230,8 +230,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.CreateRole, [newName]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "Time",
@@ -298,8 +298,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.PlayerInfo, []);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "GetHeros",
@@ -327,8 +327,8 @@
           "source": "EventDispatcher.shared().removeListenerByDelgate(this, SVRCMD.GetHeros);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "SkillUpgradeInfo",
@@ -346,8 +346,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.SkillUpgradeInfo, []);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "UpgradeSkill",
@@ -370,8 +370,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.UpgradeSkill, [self._hero.id, self._skill.id]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "BagInfo",
@@ -399,8 +399,8 @@
           "source": "EventDispatcher.shared().removeListenerByDelgate(this, SVRCMD.BagInfo);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "UseItem",
@@ -538,8 +538,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.UseItem, [Number(id), this._hero.id, num]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "SellEquip",
@@ -562,8 +562,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.SellEquip, [this._obj.id, this._sell_num]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "SellItem",
@@ -586,8 +586,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.SellItem, [this._obj.id, this._sell_num]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "SellManyItems",
@@ -610,16 +610,16 @@
           "source": "Netty.shared().sendPackage(SVRCMD.SellManyItems, [str]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "GetItems",
       "wire": "GetItems",
       "category": "game",
       "references": [],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "LearnEquip",
@@ -642,8 +642,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.LearnEquip, [this._equip.id, this._hero.id, this._index]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "HeroEquip",
@@ -664,8 +664,8 @@
           "source": "var cmd = SVRCMD.Sweep"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "UpgradeQuality",
@@ -708,8 +708,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.UpgradeQuality, [this._hero.id]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "BuyGoods2",
@@ -847,8 +847,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.BuyGoods2, [ConfigGoods2.ID_SP]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "SpInfo",
@@ -891,8 +891,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.SpInfo, []); // sp满时停止计时"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "ChangeIcon",
@@ -925,8 +925,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.ChangeIcon, [parseInt(targe.tag)]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "ChangeFrame",
@@ -949,8 +949,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.ChangeFrame, [parseInt(targe.tag)]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "ChapterInfo",
@@ -978,8 +978,8 @@
           "source": "EventDispatcher.shared().removeListenerByDelgate(this, SVRCMD.ChapterInfo);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "ChapterCountInfo",
@@ -1002,8 +1002,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.ChapterCountInfo, [this._id, this._difficult]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "GetSecrets",
@@ -1031,8 +1031,8 @@
           "source": "EventDispatcher.shared().removeListenerByDelgate(this, SVRCMD.GetSecrets);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "BuyBox",
@@ -1060,8 +1060,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.BuyBox, [this._boxTag, len]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "Hero2Soul",
@@ -1079,8 +1079,8 @@
           "source": "EventDispatcher.shared().addListener(SVRCMD.Hero2Soul, function(cmd, data) {"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "server-event",
+      "contract": "server notification, not a client request"
     },
     {
       "symbol": "Hero",
@@ -1108,8 +1108,8 @@
           "source": "EventDispatcher.shared().removeListenerByDelgate(this, SVRCMD.Hero);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "server-event",
+      "contract": "server notification, not a client request"
     },
     {
       "symbol": "Item",
@@ -1127,8 +1127,8 @@
           "source": "EventDispatcher.shared().addListener(SVRCMD.Item, function(cmd, data) {"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "server-event",
+      "contract": "server notification, not a client request"
     },
     {
       "symbol": "Equip",
@@ -1146,8 +1146,8 @@
           "source": "EventDispatcher.shared().addListener(SVRCMD.Equip, function(cmd, data) {"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "server-event",
+      "contract": "server notification, not a client request"
     },
     {
       "symbol": "Beast",
@@ -1165,8 +1165,8 @@
           "source": "EventDispatcher.shared().addListener(SVRCMD.Beast, function(cmd, data) {"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "server-event",
+      "contract": "server notification, not a client request"
     },
     {
       "symbol": "PlayerAttr",
@@ -1204,8 +1204,8 @@
           "source": "EventDispatcher.shared().removeListenerByDelgate(this, SVRCMD.PlayerAttr);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "server-event",
+      "contract": "server notification, not a client request"
     },
     {
       "symbol": "BeastInfo",
@@ -1288,8 +1288,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.BeastInfo, []);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "UnlockBreast",
@@ -1327,8 +1327,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.UnlockBreast, [this._hero.id]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "UpgradeBeastByEquip",
@@ -1366,8 +1366,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.UpgradeBeastByEquip, [this._hero.id, this._select_tails.id, TailsUpgrade.use_equips, TailsUpgrade.use_items]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "UpgradeBeastByStone",
@@ -1405,8 +1405,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.UpgradeBeastByStone, [this._hero.id, this._select_tails.id]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "DailyTaskAward",
@@ -1419,8 +1419,8 @@
           "source": "var item = new HonorItemRender(arr_missions[i], SVRCMD.DailyTaskAward, this);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "ReceiveAchievement",
@@ -1513,8 +1513,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.ReceiveAchievement, [this._curBox.id]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "ShopInfo",
@@ -1537,8 +1537,8 @@
           "source": "EventDispatcher.shared().addListener(SVRCMD.ShopInfo, function(cmd, data) {"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "BuyShopGoods",
@@ -1561,8 +1561,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.BuyShopGoods, [this._data.id, this.shop_type, this._data.boxDropId]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "Goods2Crit",
@@ -1575,8 +1575,8 @@
           "source": "EventDispatcher.shared().addListener(SVRCMD.Goods2Crit, function(cmd, data) {"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "inactive-external",
+      "contract": "old payment/SDK event; personal server uses earned rewards and Captain Milestones"
     },
     {
       "symbol": "GetSoulShopInfo",
@@ -1594,8 +1594,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.GetSoulShopInfo, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "BuySoulShopItem",
@@ -1618,8 +1618,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.BuySoulShopItem, [targe.panel.tag, targe.index]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "DailyInfo",
@@ -1737,8 +1737,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.DailyInfo, []);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "ServerInfo",
@@ -1876,8 +1876,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.ServerInfo, []);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "SignIn",
@@ -1910,8 +1910,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.SignIn, []);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "SignInInfo",
@@ -1949,8 +1949,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.SignInInfo, []);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "SignInCharge",
@@ -1973,8 +1973,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.SignInCharge, [i]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "ArenaFight",
@@ -2002,8 +2002,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.ArenaFight, [this._foeData.fighter_id]);  // 发送战斗数据"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "ArenaFightHistory",
@@ -2026,8 +2026,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.ArenaFightHistory, []);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "ArenaInfo",
@@ -2065,8 +2065,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.ArenaInfo, []);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "ArenaRank",
@@ -2089,8 +2089,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.ArenaRank, []);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "PlayerArenaInfo",
@@ -2143,8 +2143,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.PlayerArenaInfo, [this._data.fighter_id]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "SetArenaLineup",
@@ -2162,8 +2162,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.SetArenaLineup, [PkVo.TEAM_ATK, str]);    // 设置默认战斗队伍"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "MatchFighters",
@@ -2201,8 +2201,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.MatchFighters, []);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "ClearArenaFightCD",
@@ -2225,8 +2225,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.ClearArenaFightCD, []);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "DarkArenaInfo",
@@ -2264,8 +2264,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.DarkArenaInfo, []);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "DarkArenaRank",
@@ -2288,8 +2288,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.DarkArenaRank, []);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "PlayerDarkArenaInfo",
@@ -2342,8 +2342,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.PlayerDarkArenaInfo, [this._data.fighter_id]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "MatcDarkhFighters",
@@ -2381,8 +2381,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.MatcDarkhFighters, []);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "SetDarkArenaLineup",
@@ -2455,8 +2455,8 @@
           "source": "// Netty.shared().sendPackage(SVRCMD.SetDarkArenaLineup, [2, heroIds1, heroIds2, heroIds3]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "DarkArenaFight",
@@ -2479,8 +2479,8 @@
           "source": "EventDispatcher.shared().removeListenerByDelgate(this, SVRCMD.DarkArenaFight);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "ClearDarkArenaFightCD",
@@ -2503,8 +2503,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.ClearDarkArenaFightCD, []);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "DarkArenaFightHistory",
@@ -2527,8 +2527,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.DarkArenaFightHistory, []);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "DarkArenaFightHistoryInfo",
@@ -2551,8 +2551,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.DarkArenaFightHistoryInfo, [this._data.id, (this._index+1)]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "ReceiceDarkArenaRecordPoint",
@@ -2575,8 +2575,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.ReceiceDarkArenaRecordPoint, []);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "CrossDarkArenaInfo",
@@ -2614,8 +2614,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.CrossDarkArenaInfo, []);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "CrossDarkArenaRank",
@@ -2668,8 +2668,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.CrossDarkArenaRank, [level]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "CrossPlayerDarkArenaInfo",
@@ -2722,8 +2722,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.CrossPlayerDarkArenaInfo, [this.lv, this._data.server_id, this._data.fighter_id]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "CrossMatcDarkhFighters",
@@ -2761,8 +2761,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.CrossMatcDarkhFighters, []);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "CrossSetDarkArenaLineup",
@@ -2805,8 +2805,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.CrossSetDarkArenaLineup, [2, heroIdsList[0], heroIdsList[1], heroIdsList[2], heroIdsList[3], heroIdsList[4], heroIdsList[5]||\"\", heroIdsList[6]||\"\"]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "CrossDarkArenaFight",
@@ -2829,8 +2829,8 @@
           "source": "EventDispatcher.shared().removeListenerByDelgate(this, SVRCMD.CrossDarkArenaFight);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "CrossClearDarkArenaFightCD",
@@ -2853,8 +2853,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.CrossClearDarkArenaFightCD, []);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "CrossDarkArenaFightHistory",
@@ -2877,8 +2877,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.CrossDarkArenaFightHistory, []);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "CrossDarkArenaFightHistoryInfo",
@@ -2901,8 +2901,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.CrossDarkArenaFightHistoryInfo, [this._data.id, (this._index+1)]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "CrossReceiceDarkArenaRecordPoint",
@@ -2940,8 +2940,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.CrossReceiceDarkArenaRecordPoint, []);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "CrossDarkArenaAllRankInfo",
@@ -2964,8 +2964,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.CrossDarkArenaAllRankInfo, []);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "BeforeFight",
@@ -2978,8 +2978,8 @@
           "source": "svrcmd_str = SVRCMD.BeforeFight;"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "BeforeSpecialFight",
@@ -2992,8 +2992,8 @@
           "source": "svrcmd_str = SVRCMD.BeforeSpecialFight;"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "AfterFight",
@@ -3011,8 +3011,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.AfterFight, [bm.signCode, iswin, star, this.collectFightDatas()]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "NinjaFightInfo",
@@ -3085,8 +3085,8 @@
           "source": "EventDispatcher.shared().removeListenerByDelgate(this, SVRCMD.NinjaFightInfo);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "OpenNinjaFightBox",
@@ -3109,8 +3109,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.OpenNinjaFightBox, [this._chapter_arr[index].wave]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "ResetNinjaFight",
@@ -3133,8 +3133,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.ResetNinjaFight, [difficult]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "BeforeNinjaFight",
@@ -3152,8 +3152,8 @@
           "source": "EventDispatcher.shared().addListener(SVRCMD.BeforeNinjaFight, function(cmd, response) {"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "AfterNinjaFight",
@@ -3171,8 +3171,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.AfterNinjaFight, [bm.signCode, is_win, hero_obj, npc_obj, hire_obj]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "SetNinjaFightDifficult",
@@ -3195,8 +3195,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.SetNinjaFightDifficult, [(_this._diff_index-1)]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "GetNinjaPassData",
@@ -3219,8 +3219,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.GetNinjaPassData, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "MessageInfo",
@@ -3258,8 +3258,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.MessageInfo, []);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "ReadMessage",
@@ -3282,8 +3282,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.ReadMessage, [this._data.id]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "LanternInfo",
@@ -3301,8 +3301,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.LanternInfo, []);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "Lantern",
@@ -3325,8 +3325,8 @@
           "source": "EventDispatcher.shared().addListener(SVRCMD.Lantern, function(cmd, data) {"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "server-event",
+      "contract": "server notification, not a client request"
     },
     {
       "symbol": "GetAllEvents",
@@ -3379,8 +3379,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.GetAllEvents, []);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "GetAllEventsProcess",
@@ -3433,8 +3433,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.GetAllEventsProcess, []);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "GetEventProcess",
@@ -3465,8 +3465,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.ReceivedEventAward, [this._data.types, this._data.id]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "GetLastDialog",
@@ -3504,8 +3504,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.GetLastDialog, []);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "SetLastDialog",
@@ -3518,8 +3518,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.SetLastDialog, [this._datas[0].character_id * 10 + this._datas[0].wave]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "BuyWorldChatCount",
@@ -3572,8 +3572,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.BuyWorldChatCount, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "Chat",
@@ -3716,8 +3716,8 @@
           "source": "EventDispatcher.shared().addListener(SVRCMD.Chat, function(cmd, data) {"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "ChatMessage",
@@ -3815,8 +3815,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.ChatMessage, [ChatConst.TYPE_PRIVATE]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "GetChatFightData",
@@ -3854,8 +3854,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.GetChatFightData, [this._data.id]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "AddBlack",
@@ -3878,8 +3878,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.AddBlack, [this._obj.player_id, this._obj.player_icon, this._obj.player_lv, this._obj.player_name]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "BlackList",
@@ -3932,8 +3932,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.BlackList, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "RemoveFromBlack",
@@ -3956,8 +3956,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.RemoveFromBlack, [this._obj.target_id]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "GetPlayerId",
@@ -3980,8 +3980,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.GetPlayerId, [this._inputNameTxt.getString()]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "GetPlayerInfo",
@@ -4019,8 +4019,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.GetPlayerInfo, [this._obj.player_id]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "SendLatern",
@@ -4043,8 +4043,8 @@
           "source": "EventDispatcher.shared().removeListenerByDelgate(this, SVRCMD.SendLatern);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "UseGiftBagCode",
@@ -4067,8 +4067,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.UseGiftBagCode, [this._inputTxt.getString()]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "ReceiveFirstRecharge",
@@ -4086,8 +4086,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.ReceiveFirstRecharge, []);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "ReceiveVipGiftBag",
@@ -4120,8 +4120,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.ReceiveVipGiftBag, [0]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "ResetChapter",
@@ -4144,8 +4144,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.ResetChapter, [this._id, this._difficult]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "GMBuyRMBGoods",
@@ -4201,8 +4201,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.CreateOrder, [this._good.id, Cache.sdk_channelId ? Cache.sdk_channelId : gameFrom]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "GetLastGuide",
@@ -4225,8 +4225,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.GetLastGuide, []);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "SetLastGuide",
@@ -4249,8 +4249,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.SetLastGuide, [step]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "Get",
@@ -4288,8 +4288,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.Get, [key]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "Set",
@@ -4312,8 +4312,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.Set, [key, value]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "DailyGet",
@@ -4631,8 +4631,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.DailyGet, [\"WORLD_CHAT_COUNT\"]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "MidnightGet",
@@ -4655,8 +4655,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.MidnightGet, [DAILY_RECHARGE]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "GetChapterPerDayCountMulti",
@@ -4694,8 +4694,8 @@
           "source": "EventDispatcher.shared().removeListenerByDelgate(this, SVRCMD.GetChapterPerDayCountMulti);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "HasSepcialChapterOpenInEvent",
@@ -4748,8 +4748,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.HasSepcialChapterOpenInEvent, [Config.chapter[55001].difficult]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "CreateGroup",
@@ -4772,8 +4772,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.CreateGroup, [unionName, parseInt(this._icon_id)]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "SearchGroup",
@@ -4796,8 +4796,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.SearchGroup, [id]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "ApplyGroup",
@@ -4835,8 +4835,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.ApplyGroup, [this._obj.id]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "CancelApplyGroup",
@@ -4874,8 +4874,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.CancelApplyGroup, [this._obj.id]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "GroupMembers",
@@ -4943,8 +4943,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.GroupMembers, [_this._data.playerGroup.group_id]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "PlayerGroupInfo",
@@ -5117,8 +5117,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.PlayerGroupInfo, []);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "GroupApplyLogList",
@@ -5141,8 +5141,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.GroupApplyLogList, [this._result.playerGroup.group_id]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "SetGroupRole",
@@ -5210,8 +5210,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.SetGroupRole, [this._obj.player_id, UnionConst.GROUP_ROLE_NORMAL]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "ExitGroup",
@@ -5264,8 +5264,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.ExitGroup, [gamePlayer.id]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "GroupSetting",
@@ -5288,8 +5288,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.GroupSetting, [parseInt(this._icon_id), (this._type_num+1), this._limit_num]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "AduitGroupApplyLog",
@@ -5327,8 +5327,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.AduitGroupApplyLog, [this._obj.player_id, 0]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "GroupEventLogs",
@@ -5351,8 +5351,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.GroupEventLogs, []);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "Worship",
@@ -5375,8 +5375,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.Worship, [result[0], result[1]]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "ReceiveWorship",
@@ -5399,8 +5399,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.ReceiveWorship, []);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "GetWorShipGold",
@@ -5423,8 +5423,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.GetWorShipGold, []);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "SetGroupNotice",
@@ -5447,8 +5447,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.SetGroupNotice, [this._inputTxt.getString()]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "TransferBoss",
@@ -5471,8 +5471,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.TransferBoss, [_this._obj.player_id]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "SetGroupFightLineup",
@@ -5495,8 +5495,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.SetGroupFightLineup, [str]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "SetGroupFightLineupEx",
@@ -5509,8 +5509,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.SetGroupFightLineupEx, [str]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "ExtendGroupBoss",
@@ -5533,8 +5533,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.ExtendGroupBoss, []);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "GetGroupHires",
@@ -5662,8 +5662,8 @@
           "source": "EventDispatcher.shared().removeListenerByDelgate(this, SVRCMD.GetGroupHires);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "GetPlayerHires",
@@ -5701,8 +5701,8 @@
           "source": "EventDispatcher.shared().removeListenerByDelgate(this, SVRCMD.GetPlayerHires);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "GetPlayerHireEx",
@@ -5725,8 +5725,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.GetPlayerHireEx, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "SetHire",
@@ -5749,8 +5749,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.SetHire, [parseInt(targe.tag)]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "RemoveHire",
@@ -5773,8 +5773,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.RemoveHire, [this._obj.hero_id]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "PlayerTreasure",
@@ -5842,8 +5842,8 @@
           "source": "EventDispatcher.shared().removeListenerByDelgate(this, SVRCMD.PlayerTreasure);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "GetAllHeroStatus",
@@ -5881,8 +5881,8 @@
           "source": "EventDispatcher.shared().removeListenerByDelgate(this, SVRCMD.GetAllHeroStatus);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "DugTreasure",
@@ -5905,8 +5905,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.DugTreasure, [this._hold, str]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "TreasureInfo",
@@ -5944,8 +5944,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.TreasureInfo, [this._data.player_id, this._data.id]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "SearchTreasure",
@@ -5968,8 +5968,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.SearchTreasure, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "ReviceTreasure",
@@ -5992,8 +5992,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.ReviceTreasure, [this._data.id]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "HeroRecall",
@@ -6016,8 +6016,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.HeroRecall, [treasure_id, _this._hero.id]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "BeforePlunderTreasure",
@@ -6035,8 +6035,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.BeforePlunderTreasure, [this._data.player_id, this._data.id, heroids.join(\",\"), hire_key]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "AfterPlunderTreasure",
@@ -6054,8 +6054,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.AfterPlunderTreasure, [bm.signCode, is_win, this.collectFightData(bm)]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "ResetTreasureLinneup",
@@ -6078,8 +6078,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.ResetTreasureLinneup, [this._data.id, str]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "PlunderHistoryInfo",
@@ -6102,8 +6102,8 @@
           "source": "//        Netty.shared().sendPackage(SVRCMD.PlunderHistoryInfo, [this._data.treasure_id]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "PlunderHistorys",
@@ -6126,8 +6126,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.PlunderHistorys, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "GetTreasureDropMulti",
@@ -6150,8 +6150,8 @@
           "source": "EventDispatcher.shared().removeListenerByDelgate(this, SVRCMD.GetTreasureDropMulti);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "Registration",
@@ -6174,8 +6174,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.Registration, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "GroupFightStatus",
@@ -6208,8 +6208,8 @@
           "source": "EventDispatcher.shared().addListener(SVRCMD.GroupFightStatus, function(cmd, data) {"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "OpponentInfo",
@@ -6262,8 +6262,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.OpponentInfo, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "GroupFightInfo",
@@ -6286,8 +6286,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.GroupFightInfo, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "GetHeroLineup",
@@ -6325,8 +6325,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.GetHeroLineup, [this._group_id, this._obj.player_id]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "BattleInfo",
@@ -6349,8 +6349,8 @@
           "source": "EventDispatcher.shared().removeListenerByDelgate(this, SVRCMD.BattleInfo);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "GetGroupFighter",
@@ -6388,8 +6388,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.GetGroupFighter, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "BeforeGroupFight",
@@ -6420,8 +6420,8 @@
           "source": "EventDispatcher.shared().removeListenerByDelgate(this, SVRCMD.AfterGroupFight);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "GroupRank",
@@ -6444,8 +6444,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.GroupRank, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "GroupFightHistorys",
@@ -6468,8 +6468,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.GroupFightHistorys, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "GroupFightHistoryInfo",
@@ -6507,8 +6507,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.GroupFightHistoryInfo, [target.data.id]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "GroupStatus",
@@ -6531,8 +6531,8 @@
           "source": "EventDispatcher.shared().removeListenerByDelgate(this, SVRCMD.GroupStatus);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "DynamicBattleInfo",
@@ -6545,8 +6545,8 @@
           "source": "EventDispatcher.shared().addListener(SVRCMD.DynamicBattleInfo, this.onItemRenderUpdate, this);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "server-event",
+      "contract": "server notification, not a client request"
     },
     {
       "symbol": "HireStatusInfo",
@@ -6569,8 +6569,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.HireStatusInfo, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "HireStatus",
@@ -6607,8 +6607,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.GetGroupResource, []);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "GetGroupInfo",
@@ -6631,8 +6631,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.GetGroupInfo, [this._data.playerGroup.group_id]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "GetGroupLinuUp",
@@ -6655,8 +6655,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.GetGroupLinuUp, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "BestMatchGroups",
@@ -6679,8 +6679,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.BestMatchGroups, []);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "TaskInfo",
@@ -6733,8 +6733,8 @@
           "source": "EventDispatcher.shared().removeListenerByDelgate(this, SVRCMD.TaskInfo);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "RefreshTask",
@@ -6772,8 +6772,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.RefreshTask, [2]);    // 1为金币刷新，2为钻石刷新"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "BeforeTaskFight",
@@ -6791,8 +6791,8 @@
           "source": "EventDispatcher.shared().addListener(SVRCMD.BeforeTaskFight, function(cmd, response) {"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "AfterTaskFight",
@@ -6810,8 +6810,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.AfterTaskFight, [bm.signCode, iswin]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "TaskSweep",
@@ -6834,8 +6834,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.TaskSweep, []);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "PlayerSchoolInfo",
@@ -6873,8 +6873,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.PlayerSchoolInfo, []);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "BeforeSchoolFight",
@@ -6892,8 +6892,8 @@
           "source": "EventDispatcher.shared().addListener(SVRCMD.BeforeSchoolFight, function(cmd, response) {"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "AfterSchoolFight",
@@ -6911,8 +6911,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.AfterSchoolFight, [bm.signCode, iswin]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "CompleteSchoolWithoutFight",
@@ -6935,8 +6935,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.CompleteSchoolWithoutFight, [this._obj.index]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "SchoolSweep",
@@ -6959,8 +6959,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.SchoolSweep, [this._obj.index]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "Secret",
@@ -6973,8 +6973,8 @@
           "source": "EventDispatcher.shared().addListener(SVRCMD.Secret, function(cmd, data) {"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "server-event",
+      "contract": "server notification, not a client request"
     },
     {
       "symbol": "DeleteSecret",
@@ -6987,8 +6987,8 @@
           "source": "EventDispatcher.shared().addListener(SVRCMD.DeleteSecret, function(cmd, data) {"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "server-event",
+      "contract": "server notification, not a client request"
     },
     {
       "symbol": "UpgradeSecret",
@@ -7011,8 +7011,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.UpgradeSecret, [this._select_tactic.id]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "WearSecret",
@@ -7050,8 +7050,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.WearSecret, [this._curSelectedHero.config.id, this._curSelectedPos, data.id]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "UnWearSecret",
@@ -7089,8 +7089,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.UnWearSecret, [this._curSelectedTactic.id]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "ReleaseSecret",
@@ -7113,8 +7113,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.ReleaseSecret, [tactic_id]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "PlayerTowerInfo",
@@ -7152,8 +7152,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.PlayerTowerInfo, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "BeforeTowerFight",
@@ -7171,8 +7171,8 @@
           "source": "EventDispatcher.shared().addListener(SVRCMD.BeforeTowerFight, function(cmd, response) {"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "AfterTowerFight",
@@ -7190,8 +7190,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.AfterTowerFight, [bm.signCode, hero_obj]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "GetTowerLayer",
@@ -7269,8 +7269,8 @@
           "source": "//     Netty.shared().sendPackage(SVRCMD.GetTowerLayer, [layer]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "OpenTowerBox",
@@ -7293,8 +7293,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.OpenTowerBox, [this._layer]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "CheckTowerTime",
@@ -7332,8 +7332,8 @@
           "source": "// Netty.shared().sendPackage(SVRCMD.CheckTowerTime, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "NoEndTowerInfo",
@@ -7386,8 +7386,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.NoEndTowerInfo, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "NoEndTowerRank",
@@ -7410,8 +7410,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.NoEndTowerRank, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "BeforeNoEndTowerFight",
@@ -7429,8 +7429,8 @@
           "source": "EventDispatcher.shared().addListener(SVRCMD.BeforeNoEndTowerFight, function(cmd, response) {"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "AfterNoEndTowerFight",
@@ -7448,8 +7448,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.AfterNoEndTowerFight, [bm.signCode, is_win, this.collectFightData(bm)]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "OpenNoEndTowerBox",
@@ -7472,8 +7472,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.OpenNoEndTowerBox, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "Lucky",
@@ -7511,8 +7511,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.Lucky, [this._data.basic.id, LotteryConst.tab_diamond_index]); // 活动ID，当前抽奖类型"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "LuckyInfo",
@@ -7565,8 +7565,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.LuckyInfo, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "LuckyLogs",
@@ -7589,8 +7589,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.LuckyLogs, [this._curLotteryData.id]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "PlayerLuckyInfo",
@@ -7658,8 +7658,8 @@
           "source": "EventDispatcher.shared().removeListenerByDelgate(this, SVRCMD.PlayerLuckyInfo);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "CsLuckRank",
@@ -7682,8 +7682,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.CsLuckRank, [this._lotteryId]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "CsLucky",
@@ -7706,8 +7706,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.CsLucky, [this._curLotteryData.id]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "CsPlayerLuckyInfo",
@@ -7790,8 +7790,8 @@
           "source": "EventDispatcher.shared().removeListenerByDelgate(this, SVRCMD.CsPlayerLuckyInfo);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "CsLuckyBigLogs",
@@ -7814,8 +7814,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.CsLuckyBigLogs, [this._lotteryId]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "CsLuckyLogs",
@@ -7838,8 +7838,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.CsLuckyLogs, [this._curLotteryData.id]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "CsLuckyInfo",
@@ -7907,8 +7907,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.CsLuckyInfo, []);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "GetLvRewardInfo",
@@ -7941,8 +7941,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.GetLvRewardInfo, []);  // 刷新礼包可领取"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "GetLvReward",
@@ -7960,8 +7960,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.GetLvReward, [this._data.id]);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "replaced",
+      "contract": "APK level reward table is empty; use Captain Milestones"
     },
     {
       "symbol": "GetHeroAwakeTasks",
@@ -7999,8 +7999,8 @@
           "source": "//Netty.shared().sendPackage(SVRCMD.GetHeroAwakeTasks, [this._hero.config.id]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "GenerateAwakeTask",
@@ -8023,8 +8023,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.GenerateAwakeTask, [this._hero.config.id]);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "GMAddItem",
@@ -8255,8 +8255,8 @@
           "source": "Netty.shared().sendPackage(SVRCMD.GetFaceBookUrl, []);"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "Check_user",
@@ -8274,8 +8274,8 @@
           "source": "httpRequest = Netty.shared().sendHttpRequest(SVRCMD.Check_user, errorCallBack, function(result) {"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "inactive-external",
+      "contract": "old payment/SDK event; personal server uses earned rewards and Captain Milestones"
     },
     {
       "symbol": "Check_anysdk_user",
@@ -8312,8 +8312,8 @@
           "source": "EventDispatcher.shared().addListener(SVRCMD.RechargeSuccess, function(cmd, result) {"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "inactive-external",
+      "contract": "old payment/SDK event; personal server uses earned rewards and Captain Milestones"
     },
     {
       "symbol": "FiveStar",
@@ -8336,8 +8336,8 @@
           "source": "EventDispatcher.shared().removeListenerByDelgate(this, SVRCMD.FiveStar);"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "inactive-external",
+      "contract": "old payment/SDK event; personal server uses earned rewards and Captain Milestones"
     },
     {
       "symbol": "Check_funpax_user",
@@ -8358,8 +8358,8 @@
           "source": "cmd = SVRCMD.SweepSpecial"
         }
       ],
-      "status": "backend-preview",
-      "contract": "implemented; see REBUILD-STATUS.txt for test and APK coverage"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     },
     {
       "symbol": "SweepNinja",
@@ -8372,8 +8372,8 @@
           "source": "cmd = SVRCMD.SweepNinja"
         }
       ],
-      "status": "not-implemented",
-      "contract": "requires-source-review"
+      "status": "backend-rebuilt",
+      "contract": "implemented; see REBUILD-STATUS.txt for rules and verification coverage"
     }
   ]
 }

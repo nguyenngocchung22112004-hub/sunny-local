@@ -1,4 +1,8 @@
-import {GameConfig,gameCycle,captainVip} from './config.ts';
+import {achievementCounters} from './achievements.ts';
+import {registerWar} from './war.ts';
+import {registerLottery} from './lottery.ts';
+import {registerMining} from './mining.ts';
+import {GameConfig,gameCycle,captainVip,friendshipBonus} from './config.ts';
 import {PlayerStore} from './store.ts';
 import {integer,requireValue} from './errors.ts';
 import {registerHeroes} from './heroes.ts';
@@ -12,17 +16,28 @@ import {registerMissions} from './missions.ts';
 import {registerSchool} from './school.ts';
 import {registerGuilds} from './guilds.ts';
 import {registerEvents,seedEvents} from './events.ts';
+import {registerTower} from './tower.ts';
+import {registerEndless} from './endless.ts';
+import {registerExpedition} from './expedition.ts';
+import {registerSocial} from './social.ts';
+import {runScheduledJobs} from './jobs.ts';
+import {registerMercenary} from './mercenary.ts';
 
 export class FullGame {
   store:PlayerStore;config:GameConfig;handlers:Map<string,(id:number,p:any[])=>Promise<any>>=new Map();
   bots:Map<number,any>=new Map();
-  constructor(db:any,raw:any,clock=Date.now){this.config=new GameConfig(raw);this.store=new PlayerStore(db,this.config,clock);this.registerCore();registerHeroes(this);registerRewards(this);registerCampaign(this);registerEconomy(this);registerTraits(this);registerArena(this);registerMissions(this);registerSchool(this);registerGuilds(this);registerEvents(this);}
-  async initialize(){await this.store.initialize();await seedBots(this);await loadBotCache(this);await seedEvents(this);}
+  constructor(db:any,raw:any,clock=Date.now){this.config=new GameConfig(raw);this.store=new PlayerStore(db,this.config,clock);this.registerCore();registerHeroes(this);registerRewards(this);registerCampaign(this);registerEconomy(this);registerTraits(this);registerArena(this);registerMissions(this);registerSchool(this);registerGuilds(this);registerEvents(this);registerTower(this);registerEndless(this);registerExpedition(this);registerSocial(this);registerMercenary(this);registerMining(this);registerLottery(this);registerWar(this);}
+  async initialize(){await this.store.initialize();await seedBots(this);await loadBotCache(this);await seedEvents(this);await runScheduledJobs(this);}
   register(name:string,handler:(id:number,p:any[])=>Promise<any>){requireValue(!this.handlers.has(name),'Duplicate command handler: '+name);this.handlers.set(name,handler);}
   async command(id:number,name:string,p:any[]){const handler=this.handlers.get(name);requireValue(handler,'Unsupported game command: '+name);return handler(id,p);}
   async regenerate(id:number){return this.store.db.transaction(async()=>{const p=await this.store.player(id),a=p.properties,now=this.store.clock();a.lastSeen=now;a.vip=captainVip(this.config,a);const spCap=this.config.find('level',this.config.levelForExp(a.teamExp)).init_sp,skillCap=a.vip>=5?50+a.vip-5:20;for(const [field,timeField,interval,cap,add] of [['sp','spUpdated',this.config.variable('INTERVAL_SP',60)*1000,spCap,this.config.variable('PER_SP_ADD',1)],['skills','skillUpdated',300000,skillCap,1]] as const){if(a[field]>=cap){a[timeField]=now;continue;}const elapsed=Math.max(0,now-a[timeField]),ticks=Math.floor(elapsed/interval);if(ticks){a[field]=Math.min(cap,a[field]+ticks*add);a[timeField]=a[field]>=cap?now:a[timeField]+ticks*interval;}}await this.store.updatePlayer(id,a);return p;});}
-  async attributes(id:number){const p=await this.store.player(id),w=await this.store.wallet(id),a=p.properties,progress=this.config.levelProgress(a.teamExp);return {...w,team_name:p.name,team_lv:progress.level,team_exp:progress.exp,sp:a.sp,vip_lv:a.vip,vip_exp:a.vipExp,icon:a.icon,frame:a.frame,skillPoint:a.skills,best_rank:a.bestRank||0,had_recharge_gift:a.had_recharge_gift||0,had_vip5_gift:a.had_vip5_gift||0,had_vip9_gift:a.had_vip9_gift||0,had_vip11_gift:a.had_vip11_gift||0,had_vip13_gift:a.had_vip13_gift||0,card_time:a.voyagePass?4102444800:0,is_card_forever:a.veteranPass?1:0,card_gold_time:0,card_platina_time:0,start_time:Number(p.created)/1000};}
-  async snapshot(id:number){return {attr:await this.attributes(id),heroes:await this.heroMap(id),items:await this.store.items(id),equip:await this.store.items(id,'equip'),secrets:await this.store.system(id,'secrets',[]),beasts:await this.store.system(id,'beasts',{})};}
+  async attributes(id:number,known?:any){const p=known?.p||await this.store.player(id),w=known?.w||await this.store.wallet(id),a=p.properties,progress=this.config.levelProgress(a.teamExp);return {...w,team_name:p.name,team_lv:progress.level,team_exp:progress.exp,sp:a.sp,vip_lv:a.vip,vip_exp:a.vipExp,icon:a.icon,frame:a.frame,skillPoint:a.skills,best_rank:a.bestRank||0,had_recharge_gift:a.had_recharge_gift||0,had_vip5_gift:a.had_vip5_gift||0,had_vip9_gift:a.had_vip9_gift||0,had_vip11_gift:a.had_vip11_gift||0,had_vip13_gift:a.had_vip13_gift||0,card_time:a.voyagePass?4102444800:0,is_card_forever:a.veteranPass?1:0,card_gold_time:0,card_platina_time:0,start_time:Number(p.created)/1000};}
+  async snapshot(id:number){
+    if(this.store.db.kind!=='postgres')return {attr:await this.attributes(id),heroes:await this.heroMap(id),items:await this.store.items(id),equip:await this.store.items(id,'equip'),secrets:await this.store.system(id,'secrets',[]),beasts:await this.store.system(id,'beasts',{})};
+    const row=await this.store.db.get("SELECT (SELECT row_to_json(p) FROM players p WHERE id=?) AS player,(SELECT json_agg(w ORDER BY currency) FROM wallets w WHERE player=?) AS wallet,(SELECT json_agg(h ORDER BY hero) FROM heroes h WHERE player=?) AS heroes,(SELECT json_agg(i ORDER BY kind,item) FROM inventory i WHERE player=? AND amount>0) AS inventory,(SELECT json_agg(s) FROM player_systems s WHERE player=? AND system IN ('secrets','beasts')) AS systems",id,id,id,id,id);
+    requireValue(row.player,'Player not found');const p={...row.player,properties:JSON.parse(row.player.properties)},w=Object.fromEntries((row.wallet||[]).map((r:any)=>[r.currency,Number(r.amount)])),heroes=(row.heroes||[]).map((r:any)=>({id:Number(r.hero),level:Number(r.level),exp:Number(r.exp),quality:Number(r.quality),...JSON.parse(r.properties)})),bonus=friendshipBonus(this.config,heroes),systems=Object.fromEntries((row.systems||[]).map((r:any)=>[r.system,JSON.parse(r.json)])),inventory=(kind:string)=>(row.inventory||[]).filter((r:any)=>r.kind===kind).map((r:any)=>({id:Number(r.item),amount:Number(r.amount)}));
+    return {attr:await this.attributes(id,{p,w}),heroes:Object.fromEntries(heroes.map((h:any)=>[h.id,this.heroWire({...h,friendshipStats:bonus})])),items:inventory('item'),equip:inventory('equip'),secrets:systems.secrets||[],beasts:systems.beasts||{}};
+  }
   notifications(before:any,after:any){
     const events:any[]=[];
     if(JSON.stringify(before.attr)!==JSON.stringify(after.attr))events.push({func_name:'PlayerAttr',data:after.attr});
@@ -34,7 +49,7 @@ export class FullGame {
     for(const [hero,list] of Object.entries(after.beasts))for(const beast of list as any[]){const old=(before.beasts[hero]||[]).find((b:any)=>b.beast_id===beast.beast_id);if(old&&JSON.stringify(old)!==JSON.stringify(beast))events.push({func_name:'Beast',data:{beast:{...beast,hero_id:Number(hero)}}});}
     return events;
   }
-  heroWire(h:any){const stats=heroStats(this,h),value:any={hero_id:h.id,id:h.id,lv:h.level,exp:h.exp,quality:h.quality,has_awake:h.awake,status:h.status,hp:stats.maxhp,atk:stats.physicDmg,def:stats.physicDef,mp:stats.magicDmg,mp_def:stats.magicDef,cri:stats.physicCirt,mp_cri:stats.magicCirt};for(let i=1;i<=10;i++)value['skill_'+i+'_lv']=h.skills[i-1]||0;for(let i=1;i<=6;i++){value['equip_'+i]=h.equipment[i]?1:0;value['secret_'+i+'_id']=h.secrets[i]?.skill||0;value['secret_'+i+'_lv']=h.secrets[i]?.level||0;}return value;}
+  heroWire(h:any){const stats=heroStats(this,h),value:any={hero_id:h.id,id:h.id,lv:h.level,exp:h.exp,quality:h.quality,has_awake:h.awake,status:1,idle:h.status,hp:stats.maxhp,atk:stats.physicDmg,def:stats.physicDef,mp:stats.magicDmg,mp_def:stats.magicDef,cri:stats.physicCirt,mp_cri:stats.magicCirt};for(let i=1;i<=10;i++)value['skill_'+i+'_lv']=h.skills[i-1]||0;for(let i=1;i<=6;i++){value['equip_'+i]=h.equipment[i]?1:0;value['secret_'+i+'_id']=h.secrets[i]?.skill||0;value['secret_'+i+'_lv']=h.secrets[i]?.level||0;}return value;}
   async heroMap(id:number){return Object.fromEntries((await this.store.heroes(id)).map(h=>[h.id,this.heroWire(h)]));}
   registerCore(){
     const s=this.store,c=this.config;
@@ -57,6 +72,6 @@ export class FullGame {
     this.register('SpInfo',async id=>{const a=(await this.regenerate(id)).properties;return {sp:a.sp,spTime:a.spUpdated/1000};});
     this.register('SkillUpgradeInfo',async id=>{const a=(await this.regenerate(id)).properties;return {leftCount:a.skills,lastTime:a.skillUpdated/1000};});
     this.register('DailyInfo',async id=>({dailyCount:await s.system(id,'daily:'+gameCycle(s.clock()),{})}));
-    this.register('ServerInfo',async id=>{const attr=await this.attributes(id);return {server_id:1,start_time:attr.start_time,serverInfo:{START_TIME:attr.start_time},config_version:c.version,playerInfo:{...await s.system(id,'server-info',{}),PLAYER_CARD_EXPIRE_TIME:attr.card_time,MONTH_CARD_FOREVER:attr.is_card_forever,...Object.fromEntries((await s.db.all('SELECT source FROM reward_claims WHERE player=? AND cycle=?',id,'once')).filter((r:any)=>r.source.startsWith('achievement:')).map((r:any)=>['PLAYER_ACHIEVEMENT_'+r.source.split(':')[1],1]))}};});
+    this.register('ServerInfo',async id=>{const attr=await this.attributes(id);return {server_id:1,start_time:attr.start_time,serverInfo:{START_TIME:attr.start_time},config_version:c.version,playerInfo:{...await s.system(id,'server-info',{}),...Object.fromEntries(Object.entries(await achievementCounters(this,id)).map(([type,value])=>['PLAYER_ACHIEVEMENT_SD_COUNT_'+type,value])),PLAYER_CARD_EXPIRE_TIME:attr.card_time,MONTH_CARD_FOREVER:attr.is_card_forever,...Object.fromEntries((await s.db.all('SELECT source FROM reward_claims WHERE player=? AND cycle=?',id,'once')).filter((r:any)=>r.source.startsWith('achievement:')).map((r:any)=>['PLAYER_ACHIEVEMENT_'+r.source.split(':')[1],1]))}};});
   }
 }

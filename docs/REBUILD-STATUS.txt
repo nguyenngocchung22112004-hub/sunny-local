@@ -1,46 +1,47 @@
-SUNNY LOCAL — trạng thái 02/12/2026
+SUNNY LOCAL — bản 0.3.0, cập nhật 02/12/2026
 
-Bản phát triển, chưa phải toàn bộ trò chơi. Render vẫn chạy PvE0.2.0.
-APK0.3.0 khôi phục thành phố/bản đồ/tướng/chiến đấu gốc. Chỉ QA trên MuMu
-instance2 Sunny QA, serial127.0.0.1:16448; không dùng điện thoại hoặc MuMu1.
+APK dùng lại thành phố, bản đồ, nhân vật, kho và chiến đấu của APK 1.0.0.5.
+Đăng nhập riêng kết nối server cá nhân. Menu MODES mở các chế độ bị bỏ
+liên kết trên bản đồ. Lost Tower thiếu tài nguyên nền cũ được thay bằng
+khung và nút có sẵn trong APK. Cross Arena dùng một bảng cá nhân Lv60–90.
 
-ĐÃ CÓ: 129 handler domain + Login/Time. Migration, save, kho, nâng tướng,
-trang bị, Dial, Devil Fruit, quest thức tỉnh, shop/tavern/vé triệu hồi;
-30bot/3bang x10; normal/dark/cross arena và replay; thu nhập arena theo giờ;
-bang tạo/tìm/duyệt/vào/rời/kick/quyền/chuyển chủ/notice/log/worship;
-chiến dịch3độ khó, đảo thử luyện/săn/boss, quét/reset lượt/cooldown/ngày mở;
-bounty/Research Lab; sign-in/bonus/daily/mail; sự kiện và captain milestones.
-Server tính lại kết quả combat bằng mã gốc/seed/thao tác, biên nhận chống trùng.
-WebSocket2MiB, thao tác nén thành bộ ba số, có giới hạn số sự kiện/VM.
+ĐÃ TRIỂN KHAI TRONG MÃ: 207 handler domain; kho, tướng/trang bị/kỹ năng,
+Dial/Devil Fruit, thức tỉnh, friendship, achievement, tavern/pity, shop,
+Soul Shop, campaign/special/school/bounty, arena/dark/cross/replay,
+Lost Tower/Sabaody, Expedition/mercenary, mining/plunder, bang/guild war,
+lottery/cross lottery, chat/blacklist/chia sẻ replay, mail/gift/sign-in/SP,
+Captain Milestones và job phát thưởng ngày/tuần bền vững/chạy bù.
+SQLite và PostgreSQL, migration có checksum, lưu giao dịch/biên nhận chống
+nhận trùng, kết quả chiến đấu tính lại từ mã combat gốc và thao tác client.
 
-LUẬT CÁ NHÂN THAY NẠP: VIP theo EXP nhiệm vụ hoặc mỗi5cấp đội, tối đa14.
-Kim cương mốc5/10/20/30/40/50/60, thẻ quà ngày cấp15/30, Growth cấp25 rồi
-mốc30..90. First Voyage gift khi thắng1-1; VIP gift5/9/11/13. Nhận SP theo
-Việt Nam12-14(120),18-20(60),21-24(60). Reset ngày05:00, tuầnChủ nhật05:00.
-Đây là luật tái xây dựng; không khẳng định giống server gốc.
+LUẬT CÁ NHÂN: không có backend gốc. Bot được ghi rõ, 30bot/3bang; các trận
+arena hiện đấu bot. Guild war ghép các bang bot và cho bang một người tham
+gia. VIP theo EXP hoặc mỗi5cấp đội, tối đa14. Có quà tiến trình thay nạp tiền;
+không tích hợp thanh toán/SDK cũ. Gift code SUNNYLOCAL nhận một lần.
+Expedition NPC, lottery odds/jackpot, Soul Shop và phần thưởng/ghép trận
+được tái dựng; không khẳng định cân bằng giống server gốc. Reset05:00 Việt
+Nam; tuầnChủ nhật05:00. GetLvReward được thay Captain Milestones vì bảng
+quà cấp cũ trong APK rỗng. SDK, GM và sự kiện thanh toán cũ không bật.
 
-KIỂM TRA: 27qua/0lỗi/0bỏ qua với SQLite + PostgreSQL Docker và database
-migration rỗng riêng. Test save/mật khẩu/rollback/restart/reconnect/claim trùng,
-stock/vé/Dial, bot/replay decode, bounty/Lab/arena income/quyền bang/worship,
-milestone/event/sign-in/SP windows, đảo/ngày/cooldown/quét/gói kết quả lớn.
-MuMu: thành phố/bản đồ/chọn đội/trận1-1 đủ3đợt, server chấp nhận kết quả,
-nhận thưởng,3sao, level13->14. Màn milestones hiện và nhận được mốc5.
-Sự kiện mở được nhưng phát hiện delimiter conditions sai; đã sửa, cần QA lại.
-Chưa kiểm tra tất cả màn, ải, đội hình, buff/kỹ năng hoặc âm thanh.
+KIỂM THỬ: 46/46 qua, 0bỏ qua, SQLite + PostgreSQL Docker và migration rỗng
+riêng. Bao gồm rollback, restart, reconnect, claim trùng, quyền/ACL chat và
+replay, gift/pity/loot quotas, thức tỉnh/friendship/achievement, các mode,
+job chạy bù/đồng hồ lùi; kiểm tra wire cross arena theo client gốc.
+Staging Supabase sunny_stage_20261202_v2 dùng TLS CA xác thực; snapshot
+khớp, gift idempotent, 207handler, không sửa accounts/saves production.
+Backup production riêng được lưu trong backups/ (không commit).
 
-CÒN THIẾU: Expedition, Lost/Endless Tower, mining/plunder, mercenary,
-guild war, lottery/cross lottery, soul shop, chat/blacklist/player lookup;
-friendship/awaken gear, toàn bộ achievement targets và nguồn item;
-job bền vững phát thưởng ngày/tuần/chạy bù; cross gate999 cần hạ đồng bộ;
-kiểm tra UI/reconnect/âm thanh, staging Supabase, build cuối, deploy Render.
-Không đánh dấu toàn bộ chức năng hoàn thành chỉ vì đã có handler/menu.
+MU MU QA: chỉ instance2 Sunny QA, serial127.0.0.1:16448. Không dùng điện
+thoại hoặc MuMu1. Đã quan sát đăng nhập gốc, thành phố/bản đồ/chọn đội,
+campaign1-1 đủ3đợt và nhận3sao/EXP, Captain Milestones nhận mốc5, Events,
+Sabaody thắng1, Expedition thắng1 + rương, Stronghold chiếm/thu hồi tướng,
+Cross Wheel quay+thưởng, Lost Tower thắng1 + rương, Cross Arena15tướng.
+Chưa kiểm tra tay mọi ải/kỹ năng/buff, mọi thao tác bang/war/chat, âm thanh,
+hoặc mọi kích thước màn hình. Handler tồn tại không đồng nghĩa mọi UI đã QA.
 
-GIỚI HẠN: chưa có server gốc/giấy phép mã nguồn mở. Cấu hình loot có bản
-cân bằng chồng nhau; loot chapter có day_limit/drop_limit vẫn từ chối.
-Pity first-paid/ten-summon và toàn bộ buff/stat còn phải rà.
-Production save chưa chuyển full-game; QA không sửa production.
-
-PREVIEW: node --experimental-strip-types tools/run-android-preview.ts
-Chỉ bind127.0.0.1:8788, SQLite work/original-preview.sqlite ở workspace.
-Build: tools/build-original.ps1 hoặc -AssetsOnly. Sau install có thể phải
-đặt lại adb reverse cho MuMu QA. Không commit env/khóa/backup/APK.
+VẬN HÀNH: Render cần FULL_GAME_ENABLED=true, DATABASE_SCHEMA mặc định sunny,
+DATABASE_URL, DATABASE_CA_CERT. Giữ schema/save sẵn có. Render Free có thể
+ngủ; APK chờ đánh thức tối đa120giây và tự reconnect. Không dùng SQLite
+trên Render Free để lưu production. Công cụ QA chỉ bind127.0.0.1:8788 và
+work/original-preview.sqlite; QA_LEVEL/QA_ROSTER chỉ sửa tài khoản QA local.
+Build tools/build-original.ps1 (-AssetsOnly nếu chỉ sửa JS).

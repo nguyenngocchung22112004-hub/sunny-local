@@ -1,3 +1,4 @@
+import {lotteryEvents} from './lottery.ts';
 import type {FullGame} from './game.ts';
 import {integer,requireValue} from './errors.ts';
 import {grantDrops} from './economy.ts';
@@ -5,8 +6,10 @@ import {grantRewards} from './rewards.ts';
 
 export const captainGoals=[...[[3001,5,100],[3002,10,500],[3003,20,1000],[3004,30,2000],[3005,40,5000],[3006,50,10000],[3007,60,15000]].map(([id,level,stone])=>({id,level,stone,name:stone+' Diamonds'})),{id:3101,level:15,stone:600,name:'Daily Voyage Pass'},{id:3102,level:30,stone:3000,name:'Veteran Voyage Pass'},{id:4001,level:25,stone:500,name:'Growth Pack'},...[30,40,50,60,70,80,90].map((level,i)=>({id:4101+i,level,stone:1000,name:'Growth reward Lv '+level}))];
 const definitions=[{id:'900001',types:7,target:1,title:'First Voyage',content:'Sign in once to earn your first voyage reward.',items:'4,0,100-3,0,10000'},{id:'900007',types:7,target:7,title:'Seven Voyages',content:'Sign in on seven different days.',items:'4,0,500-1,10090,1'},{id:'900012',types:12,target:10,title:'Arena Captain',content:'Complete ten arena battles.',items:'4,0,300-1,10250,1'},{id:'900021',types:21,target:10,title:'Research Captain',content:'Complete ten Research Lab courses.',items:'2,30101,1-4,0,100'}];
-export async function seedEvents(game:FullGame){for(const event of definitions)await game.store.db.run('INSERT INTO game_events VALUES(?,?,?,?,?) ON CONFLICT(id) DO NOTHING',event.id,JSON.stringify({...event,kind:1002,sort:100,conditions:event.target+',1',date_type:0,is_global:0}),0,4102444800000,1);}
+export async function seedEvents(game:FullGame){for(const event of [...definitions,...lotteryEvents])await game.store.db.run('INSERT INTO game_events VALUES(?,?,?,?,?) ON CONFLICT(id) DO NOTHING',event.id,JSON.stringify({...event,kind:1002,sort:100,conditions:event.target+',1',date_type:0,is_global:0}),0,4102444800000,1);}
 export function registerEvents(game:FullGame){const s=game.store,c=game.config;
+ game.register('UseGiftBagCode',async(id,p)=>{const code=String(p[0]||'').trim().toUpperCase();requireValue(code==='SUNNYLOCAL','Unknown personal-server gift code');return s.claim(id,'gift-code:'+code,'once',async()=>{await grantRewards(game,id,'gift-code:'+code,[{item_type:5,item_id:0,amount:500},{item_type:4,item_id:0,amount:50000},{item_type:1,item_id:40010,amount:10}]);return {items:[{type:4,item_id:0,amount:500},{type:3,item_id:0,amount:50000},{type:1,item_id:40010,amount:10}]};});});
+ game.register('GetLvReward',async()=>{requireValue(false,'Use Captain Milestones for personal-server level rewards');});
  const rows=()=>s.db.all('SELECT * FROM game_events WHERE starts<=? AND ends>? ORDER BY id',s.clock(),s.clock());
  async function progress(id:number,event:any){if(event.types===7){const all=await s.db.all("SELECT json FROM player_systems WHERE player=? AND system LIKE 'signin:%'",id);return new Set(all.flatMap((r:any)=>JSON.parse(r.json))).size;}const counters=await s.system(id,'counters',{});return Number(counters[event.types===12?8:event.types===21?25:-1]||0);}
  game.register('GetAllEvents',async()=>{const events:any={};for(const row of await rows()){const e=JSON.parse(row.definition);(events[e.types]??=[]).push({...e,conditions:String(e.conditions).replace(';',','),id:Number(row.id),from_time:Number(row.starts)/1000,to_time:Number(row.ends)/1000});}return {events};});

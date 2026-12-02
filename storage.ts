@@ -49,8 +49,9 @@ export async function openDatabase(path:string,options:{schema?:string}={}) {
     let client:any;
     try {
       client=pool?await pool.connect():db;
-      await (pool?client.query('BEGIN'):db!.exec('BEGIN IMMEDIATE'));
-      if(pool){await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1,878701))',[schema]);await client.query('SET LOCAL search_path TO '+schema+', public');}
+      // schema is restricted to lowercase identifiers above. Keep lock acquisition
+      // and search_path in the same transaction with one network round trip.
+      await (pool?client.query("BEGIN;SELECT pg_advisory_xact_lock(hashtextextended('"+schema+"',878701));SET LOCAL search_path TO "+schema+', public'):db!.exec('BEGIN IMMEDIATE'));
       return await context.run(client,async()=>{
         try{const result=await fn();await(pool?client.query('COMMIT'):db!.exec('COMMIT'));return result;}
         catch(e){await(pool?client.query('ROLLBACK'):db!.exec('ROLLBACK'));throw e;}

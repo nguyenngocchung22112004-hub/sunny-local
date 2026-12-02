@@ -3,6 +3,7 @@ import { randomBytes, randomInt, scryptSync, timingSafeEqual, createHash } from 
 import { readFileSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import {FullGame} from './domain/game.ts';
+import {runScheduledJobs} from './domain/jobs.ts';
 
 export class GameError extends Error { code = 400; }
 const fail = (s: string): never => { throw new GameError(s); };
@@ -47,7 +48,17 @@ export class LocalGame {
   async load(id:number){await this.ready;const r:any=await this.db.get('SELECT json FROM saves WHERE account=?',id);if(!r)fail('No player save');return JSON.parse(r.json);}
   async save(id:number,s:any){await this.db.run('UPDATE saves SET json=? WHERE account=?',JSON.stringify(s),id);if(this.full)await this.full.store.mirrorLegacy(id,s);}
   async view(id:number){const s=await this.load(id);return {...s,chapters:this.chapters.map((c:any,i:number)=>({id:c.id,name:c.name,gold:c.coin,heroExp:c.hero_exp,teamExp:c.team_exp,stars:s.stars[c.id]||0,unlocked:i===0||!!s.stars[this.chapters[i-1].id]})),heroes:s.heroes.map((h:any)=>({...h,name:this.config.hero.find((x:any)=>x.id===h.id).name,upgradeCost:h.level*100,maxLevel:20}))};}
-  async dispatch(id:number,cmd:string,p:any[]){await this.ready;if(!this.full)return {data:await this.command(id,cmd,p),events:[]};return this.transaction(async()=>{const before=await this.full!.snapshot(id);await this.full!.regenerate(id);const data=await this.command(id,cmd,p),after=await this.full!.snapshot(id);return {data,events:[...this.full!.notifications(before,after),...(data?.converted||[]).map((heroId:number)=>({func_name:'Hero2Soul',data:{heroId}}))]};});}
+  async dispatch(id:number,cmd:string,p:any[]){
+    await this.ready;if(!this.full)return {data:await this.command(id,cmd,p),events:[],pushes:[]};
+    return this.transaction(async()=>{
+      const passive=!['SpInfo','SkillUpgradeInfo'].includes(cmd)&&(/^(Get|Player|Has)/.test(cmd)||/(Info|Rank|Logs|History|Historys)$/.test(cmd)||['Login','Time','DailyGet','MidnightGet','ChatMessage','BlackList','CaptainGoals','CrossDarkArenaAllRankInfo','MatcDarkhFighters','CrossMatcDarkhFighters','MatchFighters'].includes(cmd));
+      if(passive){if(['Login','Time','MessageInfo'].includes(cmd))await runScheduledJobs(this.full!);if(cmd==='Login'||cmd==='PlayerInfo')await this.full!.regenerate(id);const data=await this.command(id,cmd,p);if(cmd==='ArenaInfo')await runScheduledJobs(this.full!);return {data,events:[],pushes:[]};}
+      await runScheduledJobs(this.full!);const before=await this.full!.snapshot(id);await this.full!.regenerate(id);
+      const data=await this.command(id,cmd,p),after=await this.full!.snapshot(id),pushes=data?._push||[];
+      if(data&&Object.hasOwn(data,'_push'))delete data._push;if(['ArenaFight','CsLucky','ApplyGroup','CreateGroup','ExitGroup','AduitGroupApplyLog'].includes(cmd))await runScheduledJobs(this.full!);
+      return {data,pushes,events:[...this.full!.notifications(before,after),...(data?.converted||[]).map((heroId:number)=>({func_name:'Hero2Soul',data:{heroId}}))]};
+    });
+  }
   async command(id:number,cmd:string,p:any[]){
     await this.ready;
     if(!Array.isArray(p))fail('Expected params array');

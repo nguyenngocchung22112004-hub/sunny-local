@@ -13,6 +13,8 @@ services:
         value: 22.23.2
       - key: NODE_ENV
         value: production
+      - key: FULL_GAME_ENABLED
+        value: "true"
       - key: DATABASE_URL
         sync: false
       - key: DATABASE_CA_CERT

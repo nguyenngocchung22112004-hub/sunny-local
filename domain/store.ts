@@ -1,5 +1,5 @@
 import {randomUUID} from 'node:crypto';
-import {GameConfig} from './config.ts';
+import {GameConfig,friendshipBonus} from './config.ts';
 import {integer,requireValue} from './errors.ts';
 import {migrateDomain} from './migrations.ts';
 
@@ -23,9 +23,9 @@ export class PlayerStore {
   async player(id:number){const p=await this.db.get('SELECT * FROM players WHERE id=?',id);requireValue(p,'Player not found',11002);return {...p,id:Number(p.id),account:Number(p.account),revision:Number(p.revision),properties:JSON.parse(p.properties)};}
   async updatePlayer(id:number,properties:any){await this.db.run('UPDATE players SET properties=?,revision=revision+1 WHERE id=?',JSON.stringify(properties),id);}
   async wallet(id:number){return Object.fromEntries((await this.db.all('SELECT currency,amount FROM wallets WHERE player=?',id)).map((r:any)=>[r.currency,Number(r.amount)]));}
-  async heroes(id:number){return (await this.db.all('SELECT * FROM heroes WHERE player=? ORDER BY hero',id)).map((r:any)=>({id:Number(r.hero),level:Number(r.level),exp:Number(r.exp),quality:Number(r.quality),...JSON.parse(r.properties)}));}
+  async heroes(id:number){const heroes=(await this.db.all('SELECT * FROM heroes WHERE player=? ORDER BY hero',id)).map((r:any)=>({id:Number(r.hero),level:Number(r.level),exp:Number(r.exp),quality:Number(r.quality),...JSON.parse(r.properties)}));const bonus=friendshipBonus(this.config,heroes);return heroes.map(h=>({...h,friendshipStats:bonus}));}
   async hero(id:number,hero:number){const h=(await this.heroes(id)).find((h:any)=>h.id===hero);requireValue(h,'Hero not owned');return h;}
-  async saveHero(id:number,h:any){const {id:hero,level,exp,quality,...properties}=h;await this.db.run('UPDATE heroes SET level=?,exp=?,quality=?,properties=? WHERE player=? AND hero=?',level,exp,quality,JSON.stringify(properties),id,hero);}
+  async saveHero(id:number,h:any){const {id:hero,level,exp,quality,friendshipStats,...properties}=h;await this.db.run('UPDATE heroes SET level=?,exp=?,quality=?,properties=? WHERE player=? AND hero=?',level,exp,quality,JSON.stringify(properties),id,hero);}
   async items(id:number,kind='item'){return (await this.db.all('SELECT item,amount FROM inventory WHERE player=? AND kind=? AND amount>0 ORDER BY item',id,kind)).map((r:any)=>({id:Number(r.item),amount:Number(r.amount)}));}
   async lineup(id:number,mode='pve'){const row=await this.db.get('SELECT json FROM lineups WHERE player=? AND mode=?',id,mode);return row?JSON.parse(row.json):[];}
   async system(id:number,key:string,initial:any={}){const row=await this.db.get('SELECT json FROM player_systems WHERE player=? AND system=?',id,key);return row?JSON.parse(row.json):structuredClone(initial);}

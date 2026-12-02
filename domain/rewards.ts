@@ -1,3 +1,4 @@
+import {achievementEligible} from './achievements.ts';
 import type {FullGame} from './game.ts';
 import {gameCycle,captainVip} from './config.ts';
 import {integer,requireValue} from './errors.ts';
@@ -29,15 +30,7 @@ export function registerRewards(game:FullGame){
  game.register('SignIn',async id=>{const cycle=gameCycle(s.clock());return s.claim(id,'SignIn',cycle,async()=>{const key='signin:'+cycle.slice(0,7),days=await s.system(id,key,[]),month=Number(cycle.slice(5,7)),day=days.length+1,row=c.rows('sign_in').find(r=>r.month===month&&r.day===day);requireValue(row,'No sign-in reward configured');const vip=(await s.player(id)).properties.vip,reward={item_type:row.item_type,item_id:row.item_id,amount:row.amount*(row.twice_drop_vip_lv>0&&vip>=row.twice_drop_vip_lv?2:1)};await grantRewards(game,id,'SignIn:'+cycle,[reward]);days.push(cycle);await s.setSystem(id,key,days);return {items:[reward]};});});
  game.register('ReceiveAchievement',async(id,p)=>{const achievement=integer(p[0],1),row=c.find('achievement',achievement);return s.claim(id,'achievement:'+achievement,'once',async()=>{
   if(row.pre_id)requireValue(await s.db.get('SELECT source FROM reward_claims WHERE player=? AND source=?',id,'achievement:'+row.pre_id),'Previous achievement must be claimed');
-  const heroes=await s.heroes(id),player=await s.player(id),cleared=async()=>Number((await s.db.get('SELECT stars FROM chapter_progress WHERE player=? AND chapter=?',id,row.target_id))?.stars||0)>0;let eligible=false;
-  if([1,2,9,10,14,22,32].includes(row.target_type))eligible=await cleared();
-  else if([3,11,12,20].includes(row.target_type))eligible=c.levelForExp(player.properties.teamExp)>=row.target_count;
-  else if([4,33].includes(row.target_type))eligible=heroes.length>=row.target_count;
-  else if(row.target_type===5)eligible=heroes.some(h=>h.id===row.target_id);
-  else if(row.target_type===6)eligible=heroes.filter(h=>h.quality>=row.target_id).length>=row.target_count;
-  else if(row.target_type===13)eligible=heroes.filter(h=>h.level>=row.target_count).length>=row.target_id;
-  else if(row.target_type===15)eligible=heroes.filter(h=>h.quality>=row.target_count).length>=row.target_id;
-  else if(row.target_type===18)eligible=((await s.system(id,'counters',{}))[7]||0)>=row.target_count;
+  const eligible=await achievementEligible(game,id,row);
   requireValue(eligible,'Achievement requirements not met');
   const rewards=[1,2,3].filter(i=>row['item'+i+'_type']>0).map(i=>({item_type:row['item'+i+'_type'],item_id:row['item'+i+'_id'],amount:row[i===3?'item_3_count':'item'+i+'_count']}));await grantRewards(game,id,'achievement:'+achievement,rewards);return {items:rewards};
  });});

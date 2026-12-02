@@ -19,9 +19,9 @@ export function startServer(options:any={}) {
     try{
       await game.ready;
       const url=new URL(req.url||'/', 'http://localhost');
-      if(req.method==='GET'&&url.pathname==='/health'){await game.db.get('SELECT 1 AS ok');return json({ok:true,game:'Sunny Local',version:'0.2.0',storage:game.db.kind,protocol:game.full?'original-preview':'local-v2'});}
-      if(req.method==='GET'&&url.pathname==='/static/clientConfigData.json')return json({local:true,language_list:['en','vn'],package_sdk:{'com.sunny.local':'local'},version:'0.2.0'});
-      if(req.method==='GET'&&url.pathname==='/'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end('<meta name="viewport" content="width=device-width"><title>Sunny Local</title><h1>Sunny Local đang chạy</h1><p>Nhập địa chỉ trang này trong ứng dụng Sunny Local trên điện thoại.</p><p>5 màn PvE · lưu tiến trình trên PC · cùng Wi-Fi.</p>');return;}
+      if(req.method==='GET'&&url.pathname==='/health'){await game.db.get('SELECT 1 AS ok');return json({ok:true,game:'Sunny Local',version:game.full?'0.3.0':'0.2.0',storage:game.db.kind,protocol:game.full?'original-rebuilt':'local-v2'});}
+      if(req.method==='GET'&&url.pathname==='/static/clientConfigData.json')return json({local:true,language_list:['en','vn'],package_sdk:{'com.sunny.local':'local'},version:game.full?'0.3.0':'0.2.0'});
+      if(req.method==='GET'&&url.pathname==='/'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end('<meta name="viewport" content="width=device-width"><title>Sunny Local</title><h1>Sunny Local đang chạy</h1><p>Nhập địa chỉ trang này trong ứng dụng Sunny Local trên điện thoại.</p><p>Server cá nhân Sunny Rebirth. Dùng APK giao diện gốc phiên bản 0.3.0 để đăng nhập.</p>');return;}
       if(req.method!=='POST'||url.pathname!=='/auth')return json({error:'Not found'},404);
       const ip=req.socket.remoteAddress||'unknown',now=Date.now();
       for(const [key,value] of attempts)if(value.until<now)attempts.delete(key);
@@ -34,21 +34,23 @@ export function startServer(options:any={}) {
     }catch(e:any){json({err_code:e instanceof DomainError?e.code:400,err_msg:e instanceof GameError||e instanceof DomainError?e.message:e instanceof SyntaxError?'Invalid JSON':'Server temporarily unavailable'},req.url==='/health'?503:200);}
   });
   const wss=new WebSocketServer({server,maxPayload:2097152});
+  const connected=new Map<any,number>();
   wss.on('connection',ws=>{
     let account:number|null=null,chain=Promise.resolve(),alive=true,count=0;
     ws.on('pong',()=>alive=true);
     const heartbeat=setInterval(()=>{if(!alive){ws.terminate();return;}alive=false;count=0;ws.ping();},30000);
     ws.on('message',(raw,binary)=>{if(++count>120){ws.close(1008,'Too many requests');return;}chain=chain.then(async()=>{let cmd='';try{
       if(binary)throw Error('Text JSON required');const msg=JSON.parse(raw.toString());cmd=msg.func_name;if(typeof cmd!=='string'||!Array.isArray(msg.params))throw Error('Malformed command');
-      if(cmd==='Login'){const identified=await game.identify(msg.params[0],msg.params[1]);if(account&&account!==identified)throw new GameError('Reconnect to switch account');account=identified;}else if(!account)throw new GameError('Login required');
+      if(cmd==='Login'){const identified=await game.identify(msg.params[0],msg.params[1]);if(account&&account!==identified)throw new GameError('Reconnect to switch account');account=identified;connected.set(ws,identified);}else if(!account)throw new GameError('Login required');
       const result=await game.dispatch(account!,cmd,msg.params);
       if(ws.readyState===1){for(const event of result.events)ws.send(JSON.stringify(event));ws.send(JSON.stringify({func_name:cmd,data:result.data}));}
+      for(const push of result.pushes||[])for(const [socket,id] of connected)if(socket.readyState===1&&push.targets.includes(id))socket.send(JSON.stringify(push.packet));
     }catch(e:any){if(ws.readyState===1)ws.send(JSON.stringify({func_name:cmd,error:{code:e instanceof DomainError?e.code:-1,msg:e instanceof GameError||e instanceof DomainError?e.message:'Invalid request or server unavailable'}}));}});});
     ws.on('error',()=>{});
-    ws.on('close',()=>clearInterval(heartbeat));
+    ws.on('close',()=>{clearInterval(heartbeat);connected.delete(ws);});
   });
   game.ready.then(()=>server.listen(port,options.host??'0.0.0.0',()=>{
-    console.log('\nSUNNY LOCAL 0.2.0 — '+game.db.kind+'\nĐịa chỉ nhập trên điện thoại:');
+    console.log('\nSUNNY LOCAL 0.3.0 — '+game.db.kind+'\nĐịa chỉ nhập trên điện thoại:');
     if(publicUrl)console.log(publicUrl);
     for(const group of Object.values(networkInterfaces()))for(const n of group||[])if(n.family==='IPv4'&&!n.internal)console.log('  http://'+n.address+':'+(server.address() as any).port);
     log('Server listening '+(server.address() as any).port);
