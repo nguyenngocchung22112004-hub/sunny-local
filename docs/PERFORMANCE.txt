@@ -65,3 +65,7 @@ After37–44 ->26–30. Loot ngẫu nhiên nên số truy vấn có thể khác 
 55/55 kiểm thử qua (SQLite, PostgreSQL, migration rỗng). Kiểm tra rollback
 batch, Hero notification, legacy save, lặp settlement không nhận thêm thưởng.
 Bản sao lưu riêng trước triển khai: cloud-1796206057371.json, không vào Git.
+MuMu Sunny QA sau triển khai b5a17cf: trận MỚI 1-1, 5 tướng, đủ3wave,
+3sao, gold+500 và heroEXP+12. RTT BeforeFight3675ms (cũ4646ms),
+AfterFight5851ms (cũ9250ms). Đây là1mẫu native, không phải p95.
+Chỉ đổi server; APK hiện tại tương thích. Không test trên điện thoại.

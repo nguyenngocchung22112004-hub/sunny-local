@@ -1,0 +1,12 @@
+{
+  "date":"2026-12-02",
+  "serverCommit":"b5a17cf",
+  "device":"MuMu Sunny QA 127.0.0.1:16448",
+  "chapter":50011,
+  "freshBattle":true,
+  "beforeFightMs":3675,
+  "afterFightMs":5851,
+  "previousNative":{"beforeFightMs":4646,"afterFightMs":9250},
+  "sqliteAndPostgresTestsPassed":55,
+  "physicalPhoneTested":false
+}
