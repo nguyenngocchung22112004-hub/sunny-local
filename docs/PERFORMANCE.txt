@@ -98,3 +98,15 @@ bao gồm rollback, số dư và thứ tự delta âm/dương của cùng vật 
 Supabase QA5trận mới: AfterFight19query, trung vị4684ms; retry6query,
 không nhận thưởng lặp. Đây là xử lý trực tiếp tới Supabase, không RTT Render.
 Backup riêng cloud-1796207840905.json trước rollout.
+
+ĐO NGUYÊN NHÂN AFTERFIGHT — 02/12/2026
+Render trước cập nhật,3trận QA mới: RTT5508/5725/5752ms; app4860/5067/5089,
+DB2716/2705/2721,19query, queue0. Phần ngoài app khoảng650ms bao gồm
+xác thực session và truyền HTTP. App ngoài DB khoảng2,1–2,4giây.
+Thêm combat/setup/simulation timing trong Server-Timing và PERF (không args).
+Gộp chốt heroes/progress/daily/counters/result/receipt trong1batch PostgreSQL,
+đọc dữ liệu chốt qua1SELECT. Giữ xác minh combat và transaction/notification.
+Biên dịch engine/adapter1lần, chạy context mới mỗi trận, giữ checksum nguồn.
+Staging5trận:14query, trung vị3313ms; combat109–209ms trên máy local.
+60 test toàn bộ +1test parity PostgreSQL/SQLite/rollback đều qua.
+Backup riêng cloud-1796208522073.json. APK/giao thức không đổi.

@@ -75,6 +75,8 @@ export async function openDatabase(path:string,options:{schema?:string}={}) {
       return query('WITH '+statements.map((s,i)=>'w'+i+' AS ('+s.sql+' RETURNING 1)').join(',')+' SELECT 1',statements.flatMap(s=>s.args),'run');
     });},
     afterCommit(fn:()=>void){const ctx=context.getStore();if(!ctx)throw Error('Transaction required');ctx.afterCommit.push(fn);},
+    recordTiming(name:string,ms:number){const m=measurement.getStore();if(m)m[name+'Ms']=(m[name+'Ms']||0)+ms;},
+    async phase(name:string,fn:()=>any){const start=performance.now();try{return await fn();}finally{const m=measurement.getStore();if(m)m[name+'Ms']=(m[name+'Ms']||0)+performance.now()-start;}},
     async measure(fn:()=>any){const metrics={queries:0,dbMs:0,queueMs:0,cacheHits:0,totalMs:0},start=performance.now();const value=await measurement.run(metrics,fn);metrics.totalMs=performance.now()-start;return {value,metrics:Object.fromEntries(Object.entries(metrics).map(([k,v])=>[k,Math.round(v)]))};},
     get:(sql:string,...args:any[])=>query(sql,args,'get'),all:(sql:string,...args:any[])=>query(sql,args,'all'),run:(sql:string,...args:any[])=>query(sql,args,'run'),
     async exec(sql:string){return transaction(()=>{invalidate(sql);return pool?driver(context.getStore().client,sql):db!.exec(sql);});},

@@ -1,0 +1,135 @@
+{
+  "schema": "sunny_stage_20261202_v2",
+  "samples": [
+    {
+      "before": {
+        "queries": 14,
+        "dbMs": 3142,
+        "queueMs": 0,
+        "cacheHits": 2,
+        "totalMs": 3152
+      },
+      "after": {
+        "queries": 14,
+        "dbMs": 3143,
+        "queueMs": 0,
+        "cacheHits": 2,
+        "totalMs": 3345,
+        "combatSetupMs": 7,
+        "combatRunMs": 188,
+        "combatMs": 195
+      },
+      "duplicate": {
+        "queries": 6,
+        "dbMs": 1345,
+        "queueMs": 0,
+        "cacheHits": 2,
+        "totalMs": 1347
+      }
+    },
+    {
+      "before": {
+        "queries": 12,
+        "dbMs": 2686,
+        "queueMs": 0,
+        "cacheHits": 3,
+        "totalMs": 2690
+      },
+      "after": {
+        "queries": 14,
+        "dbMs": 3139,
+        "queueMs": 0,
+        "cacheHits": 2,
+        "totalMs": 3352,
+        "combatSetupMs": 6,
+        "combatRunMs": 203,
+        "combatMs": 209
+      },
+      "duplicate": {
+        "queries": 6,
+        "dbMs": 1343,
+        "queueMs": 0,
+        "cacheHits": 2,
+        "totalMs": 1345
+      }
+    },
+    {
+      "before": {
+        "queries": 14,
+        "dbMs": 3133,
+        "queueMs": 0,
+        "cacheHits": 3,
+        "totalMs": 3137
+      },
+      "after": {
+        "queries": 14,
+        "dbMs": 3139,
+        "queueMs": 0,
+        "cacheHits": 2,
+        "totalMs": 3313,
+        "combatSetupMs": 6,
+        "combatRunMs": 165,
+        "combatMs": 170
+      },
+      "duplicate": {
+        "queries": 6,
+        "dbMs": 1345,
+        "queueMs": 0,
+        "cacheHits": 2,
+        "totalMs": 1347
+      }
+    },
+    {
+      "before": {
+        "queries": 14,
+        "dbMs": 3230,
+        "queueMs": 0,
+        "cacheHits": 3,
+        "totalMs": 3234
+      },
+      "after": {
+        "queries": 14,
+        "dbMs": 3137,
+        "queueMs": 0,
+        "cacheHits": 2,
+        "totalMs": 3290,
+        "combatSetupMs": 8,
+        "combatRunMs": 142,
+        "combatMs": 150
+      },
+      "duplicate": {
+        "queries": 6,
+        "dbMs": 1344,
+        "queueMs": 0,
+        "cacheHits": 2,
+        "totalMs": 1346
+      }
+    },
+    {
+      "before": {
+        "queries": 12,
+        "dbMs": 2687,
+        "queueMs": 0,
+        "cacheHits": 3,
+        "totalMs": 2690
+      },
+      "after": {
+        "queries": 14,
+        "dbMs": 3138,
+        "queueMs": 0,
+        "cacheHits": 2,
+        "totalMs": 3250,
+        "combatSetupMs": 6,
+        "combatRunMs": 102,
+        "combatMs": 109
+      },
+      "duplicate": {
+        "queries": 6,
+        "dbMs": 1396,
+        "queueMs": 0,
+        "cacheHits": 2,
+        "totalMs": 1398
+      }
+    }
+  ]
+}

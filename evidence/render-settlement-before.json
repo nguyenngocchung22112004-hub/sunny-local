@@ -1,0 +1,32 @@
+[
+  {
+    "before": {
+      "ms": 2368,
+      "timing": "app;dur=1711, queue;dur=0, db;dur=1708, queries;desc=\"12\""
+    },
+    "after": {
+      "ms": 5508,
+      "timing": "app;dur=4860, queue;dur=0, db;dur=2716, queries;desc=\"19\""
+    }
+  },
+  {
+    "before": {
+      "ms": 2368,
+      "timing": "app;dur=1711, queue;dur=0, db;dur=1708, queries;desc=\"12\""
+    },
+    "after": {
+      "ms": 5725,
+      "timing": "app;dur=5067, queue;dur=0, db;dur=2705, queries;desc=\"19\""
+    }
+  },
+  {
+    "before": {
+      "ms": 2353,
+      "timing": "app;dur=1717, queue;dur=0, db;dur=1714, queries;desc=\"12\""
+    },
+    "after": {
+      "ms": 5752,
+      "timing": "app;dur=5089, queue;dur=0, db;dur=2721, queries;desc=\"19\""
+    }
+  }
+]
