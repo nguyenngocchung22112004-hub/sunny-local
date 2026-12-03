@@ -10,6 +10,7 @@ import { networkInterfaces } from 'node:os';
 
 export function startServer(options:any={}) {
   const root=dirname(fileURLToPath(import.meta.url));
+  const maintenance=options.maintenance??process.env.MAINTENANCE_MODE==='true';
   const port=options.port??Number(process.env.PORT||8787);
   if(process.env.RENDER&&!process.env.DATABASE_URL&&!options.db)throw Error('DATABASE_URL is required on Render');
   const game=new LocalGame(options.db??process.env.DATABASE_URL??join(root,'data','sunny.sqlite'),options.config??join(root,'assets','ConfigData-en.json'),{fullGame:options.fullGame,schema:options.schema});
@@ -20,13 +21,14 @@ export function startServer(options:any={}) {
   function publish(pushes:any[]=[]){const now=Date.now();for(const [id,client] of httpClients)if(now-client.seen>300000)httpClients.delete(id);for(const push of pushes){for(const [socket,id] of connected)if(socket.readyState===1&&push.targets.includes(id))socket.send(JSON.stringify(push.packet));for(const id of push.targets){const client=httpClients.get(id);if(client){client.packets.push(push.packet);if(client.packets.length>100)client.packets.shift();}}}}
   const log=(s:string)=>console.log(s);
   function timing(cmd:string,result:any,res?:any){const m=result.metrics;if(!m)return;if(res)res.setHeader('Server-Timing',`auth;dur=${m.authMs||0}, app;dur=${m.totalMs}, queue;dur=${m.queueMs}, db;dur=${m.dbMs}, queries;desc="${m.queries}", combat;dur=${m.combatMs||0}, setup;dur=${m.combatSetupMs||0}, simulation;dur=${m.combatRunMs||0}`);if(process.env.PERF_LOG==='true'||m.totalMs>=1000)console.log('PERF '+JSON.stringify({command:cmd,...m}));}
-  const jobsTimer=setInterval(()=>{game.ready.then(()=>game.full&&maybeRunScheduledJobs(game.full)).catch(()=>console.error('Scheduled job retry pending'));},30000);jobsTimer.unref();
+  const jobsTimer=setInterval(()=>{if(maintenance)return;game.ready.then(()=>game.full&&maybeRunScheduledJobs(game.full)).catch(()=>console.error('Scheduled job retry pending'));},30000);jobsTimer.unref();
   const server=createServer(async(req,res)=>{
     const json=(value:any,status=200)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(value));};
     try{
       await game.ready;
       const url=new URL(req.url||'/', 'http://localhost');
-      if(req.method==='GET'&&url.pathname==='/health'){await game.db.get('SELECT 1 AS ok');return json({ok:true,game:'Sunny Local',version:game.full?'0.3.0':'0.2.0',storage:game.db.kind,protocol:game.full?'original-rebuilt':'local-v2'});}
+      if(req.method==='GET'&&url.pathname==='/health'){await game.db.get('SELECT 1 AS ok');return json({ok:true,game:'Sunny Local',version:game.full?'0.3.0':'0.2.0',storage:game.db.kind,protocol:game.full?'original-rebuilt':'local-v2',maintenance,revision:process.env.RENDER_GIT_COMMIT?.slice(0,7)});}
+      if(maintenance)return json({err_code:503,err_msg:'Server is in maintenance. Please try again shortly.'},503);
       if(req.method==='GET'&&url.pathname==='/static/clientConfigData.json')return json({local:true,language_list:['en','vn'],package_sdk:{'com.sunny.local':'local'},version:game.full?'0.3.0':'0.2.0'});
       if(req.method==='GET'&&url.pathname==='/'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end('<meta name="viewport" content="width=device-width"><title>Sunny Local</title><h1>Sunny Local đang chạy</h1><p>Nhập địa chỉ trang này trong ứng dụng Sunny Local trên điện thoại.</p><p>Server cá nhân Sunny Rebirth. Dùng APK giao diện gốc phiên bản 0.3.0 để đăng nhập.</p>');return;}
       if(req.method==='POST'&&url.pathname==='/rpc'){
@@ -49,7 +51,7 @@ export function startServer(options:any={}) {
       json(await game.auth(api,args));
     }catch(e:any){json({err_code:e instanceof DomainError?e.code:400,err_msg:e instanceof GameError||e instanceof DomainError?e.message:e instanceof SyntaxError?'Invalid JSON':'Server temporarily unavailable'},req.url==='/health'?503:200);}
   });
-  const wss=new WebSocketServer({server,maxPayload:2097152});
+  const wss=new WebSocketServer({server,maxPayload:2097152,verifyClient:(_info,done)=>done(!maintenance,503,'Maintenance')});
   wss.on('connection',ws=>{
     let account:number|null=null,chain=Promise.resolve(),alive=true,count=0;
     ws.on('pong',()=>alive=true);
