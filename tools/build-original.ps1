@@ -14,10 +14,10 @@ $source='var SunnyVietContent='+[IO.File]::ReadAllText((Join-Path $project 'clie
 [IO.File]::WriteAllText((Join-Path $stage 'assets/local/Original.js'),"var SunnyPersonalLogin=$profileJson;`n"+$source)
 Copy-Item -LiteralPath (Join-Path $project 'client/main.js') -Destination (Join-Path $stage 'assets/main.js')
 $manifest=Join-Path $stage 'AndroidManifest.xml'
-$text=[IO.File]::ReadAllText($manifest) -replace 'android:versionCode="[0-9]+"','android:versionCode="5"' -replace 'android:versionName="[^"]+"','android:versionName="0.4.1"'
+$text=[IO.File]::ReadAllText($manifest) -replace 'android:versionCode="[0-9]+"','android:versionCode="6"' -replace 'android:versionName="[^"]+"','android:versionName="0.4.2"'
 [IO.File]::WriteAllText($manifest,$text)
 $yaml=Join-Path $stage 'apktool.yml'
-$text=[IO.File]::ReadAllText($yaml) -replace 'versionCode: [0-9]+','versionCode: 5' -replace 'versionName: [0-9.]+','versionName: 0.4.1'
+$text=[IO.File]::ReadAllText($yaml) -replace 'versionCode: [0-9]+','versionCode: 6' -replace 'versionName: [0-9.]+','versionName: 0.4.2'
 [IO.File]::WriteAllText($yaml,$text)
 $unsigned=Join-Path $workspace 'sunny-original-unsigned.apk'
 $aligned=Join-Path $workspace 'sunny-original-aligned.apk'

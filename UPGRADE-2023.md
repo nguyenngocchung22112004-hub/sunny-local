@@ -69,3 +69,19 @@ QA verified shop purchase, achievement and daily reward claims, wheel spin,
 inventory/detail screens and opening advanced modes. Read smoke on deployed
 2023 returned 31/31 commands; client/localization tests returned 13/13.
 This is not an assertion of exhaustive manual coverage of every event/skill.
+
+## Deep QA and APK 0.4.2
+
+Android versionCode 6 / versionName 0.4.2 adds a fallback panel for the missing
+`LostTowerRes.newpanel_reward_bg` reference, preventing the tower reward title,
+item and OK button from overlapping. Opponent name/rank/power rows are separated
+in the cross-server challenge picker. Lost Tower selection labels are translated.
+
+The 2023-config regression run covers 15 scenarios, including five-item awakening
+requirements, level-based VIP, campaign, 500-floor Sabaody, tower, expedition,
+lottery, social and guild war. Legacy expectations were adjusted for the 2023
+500-floor limit and disabled recharge XP thresholds. Native QA verified a tower
+win and free/paid chests, skill 89->90 costing 89000 gold, exclusive 3x5 cross-arena
+selection, a cross-arena win with rank 29->26, and the cooldown-clear purchase.
+All gameplay mutations used sunnyqa1203. The personal account was not used for
+spending or battle tests. MuMu remains hidden and is controlled only through ADB.
