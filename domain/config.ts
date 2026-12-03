@@ -15,6 +15,6 @@ export function gameCycle(now:number,weekly=false){
   if(weekly)shifted.setUTCDate(shifted.getUTCDate()-shifted.getUTCDay());
   return shifted.toISOString().slice(0,10);
 }
-export function captainVip(config:GameConfig,properties:any){let exp=properties.vipExp||0,vip=0;for(const row of config.rows('vip_level').slice().sort((a,b)=>a.vip-b.vip)){if(row.vip!==vip||row.upg_vip_exp<=0||exp<row.upg_vip_exp)break;exp-=row.upg_vip_exp;vip++;}return Math.min(Math.max(...config.rows('vip_level').map(x=>x.vip)),Math.max(vip,Math.floor(config.levelForExp(properties.teamExp)/5)));}
+export function captainVip(config:GameConfig,properties:any){let exp=properties.vipExp||0,vip=0;for(const row of config.rows('vip_level').slice().sort((a,b)=>a.vip-b.vip)){if(row.vip!==vip||row.upg_vip_exp<=0||exp<row.upg_vip_exp)break;exp-=row.upg_vip_exp;vip++;}return Math.min(Math.max(...config.rows('vip_level').map(x=>x.vip)),Math.max(vip,config.raw.__sunnyContent==='2023'?(properties.vip||0):0,Math.floor(config.levelForExp(properties.teamExp)/5)));}
 
 export function friendshipBonus(config:GameConfig,heroes:any[]){const owned=new Map(heroes.map(h=>[h.id,h])),bonus:Record<string,number>={};for(const row of config.rows('friendship')){const members=String(row.heros).split('/').map(Number);if(!members.every(id=>owned.has(id)))continue;const quality=Math.min(...members.map(id=>owned.get(id).quality));for(const stat of ['hp','atk','def','mp','mp_def','cri','mp_cri'])if(row[stat])bonus[stat]=(bonus[stat]||0)+(row[stat]+(quality-1)*row[stat+'_inc'])*(quality>10?2:1);}return bonus;}

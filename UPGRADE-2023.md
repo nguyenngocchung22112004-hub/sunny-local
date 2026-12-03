@@ -1,0 +1,52 @@
+# Recovered 2023 client
+
+The recovered SR Ultimate 1.0.0.2 package supplies the 2023 client scripts,
+resources, configuration and combat sources. This is a reconstructed private
+backend, not the original publisher's server or proof of the final official update.
+Who's-Who and the proposed SSR-to-UR artwork are not included.
+
+## Deployment and save isolation
+
+`npm start` starts the gateway. The root retains the original 2021 config and
+`DATABASE_SCHEMA`. Set `CONTENT_2023_SCHEMA=sunny_2023` to enable `/2023` with
+its separate config, combat bundle and saves. Both profiles use the existing
+Free Render service. Disabling this variable turns off only the 2023 route.
+
+The source `sunny` schema remains intact. The 2023 copy includes all 24 tables,
+passwords, wallets, inventory, heroes and reward receipts. Team/hero XP is
+translated to preserve level and progress within the level. Existing hero IDs,
+qualities and personal balances are preserved. Open fights are cancelled in
+the copied schema. Subsequent progress in the two versions is independent.
+
+Backup/clone tools require the private runtime file outside Git. Clone tools
+refuse a populated destination. Do not rerun them against a played save.
+Private backups and personal-login.json must never be committed.
+
+## APK
+
+The existing native wrapper and signing key are retained. The local prepared
+stage is `work/upgrade-2023/android/apk-local` under the parent workspace.
+All 464 recovered JS files must occupy the priority `assets/src` directory;
+`tools/verify-2023-assets.cjs` verifies their hashes before building. MP3/OGG
+resources must be stored uncompressed for Android audio file descriptors.
+
+Set private personal-login.json host to
+`https://sunny-singapore.onrender.com/2023`, then run
+`tools/build-original.ps1`. `-AssetsOnly` is valid only when the unsigned APK
+already contains the verified 2023 scripts/resources. The APK contains the
+requested saved login: treat it as a personal artifact and do not publish it.
+
+## Verification
+
+- MuMu instance 3, ADB 127.0.0.1:16480 only; no physical-phone tests.
+- Restored 2023 city/menu, English/Vietnamese restart and login, VIP/milestones,
+  Marco model/skills, Sabaody victory/reward and first free reset observed.
+- Automated coverage includes isolated gateway authentication, migration XP,
+  Marco combat determinism, 500 floors, reset receipts, second reset cost,
+  monthly counters and restart persistence.
+- Cloud database smoke: 32 commands passed; personal level 14 and all wallet
+  balances matched the source snapshot. 24 private tables retain RLS.
+- This does not establish exhaustive coverage of every skill, event or floor.
+  Some original labels remain in English in Vietnamese mode.
+
+Native screenshots and private parity/smoke reports remain outside Git.
