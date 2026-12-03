@@ -50,3 +50,22 @@ requested saved login: treat it as a personal artifact and do not publish it.
   Some original labels remain in English in Vietnamese mode.
 
 Native screenshots and private parity/smoke reports remain outside Git.
+
+## Vietnamese APK 0.4.1
+
+`client/Vietnamese-content.json` contains 3,767 display-string translations
+recovered by matching the 2023 English/Vietnamese config rows and their IDs.
+`client/Vietnamese.js` adds missing labels, formatted/quantity strings and
+captions for selected English bitmap text. The builder embeds both before
+Original.js. Engine/config numbers, IDs, network messages and saves are not
+translated. Switching back to English disables the display substitutions.
+
+The build increments Android versionCode to 5 / versionName to 0.4.1. Run one
+full build when changing Android metadata; subsequent private-profile or JS
+updates can use `-AssetsOnly`. The new APK uses the existing signing key and
+2023 endpoint, so it can be installed over 0.4.0 without clearing app data.
+
+QA verified shop purchase, achievement and daily reward claims, wheel spin,
+inventory/detail screens and opening advanced modes. Read smoke on deployed
+2023 returned 31/31 commands; client/localization tests returned 13/13.
+This is not an assertion of exhaustive manual coverage of every event/skill.

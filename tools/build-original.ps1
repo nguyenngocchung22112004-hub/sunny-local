@@ -10,14 +10,14 @@ function Check-Exit {if($LASTEXITCODE -ne 0){throw 'Build tool failed'}}
 $profile=Get-Content -LiteralPath (Join-Path $project 'personal-login.json') -Raw | ConvertFrom-Json
 if($profile.host -notmatch '^https?://[A-Za-z0-9.-]+(?::[0-9]+)?(?:/2023)?$' -or $profile.account -notmatch '^[-A-Za-z0-9_]{3,24}$' -or $profile.password.Length -lt 4){throw 'Invalid personal login profile'}
 $profileJson=$profile | ConvertTo-Json -Compress
-$source=[IO.File]::ReadAllText((Join-Path $project 'client/Original.js'))
+$source='var SunnyVietContent='+[IO.File]::ReadAllText((Join-Path $project 'client/Vietnamese-content.json'))+';'+[Environment]::NewLine+[IO.File]::ReadAllText((Join-Path $project 'client/Vietnamese.js'))+[Environment]::NewLine+[IO.File]::ReadAllText((Join-Path $project 'client/Original.js'))
 [IO.File]::WriteAllText((Join-Path $stage 'assets/local/Original.js'),"var SunnyPersonalLogin=$profileJson;`n"+$source)
 Copy-Item -LiteralPath (Join-Path $project 'client/main.js') -Destination (Join-Path $stage 'assets/main.js')
 $manifest=Join-Path $stage 'AndroidManifest.xml'
-$text=[IO.File]::ReadAllText($manifest).Replace('android:versionCode="3"','android:versionCode="4"').Replace('android:versionName="0.3.0"','android:versionName="0.4.0"')
+$text=[IO.File]::ReadAllText($manifest) -replace 'android:versionCode="[0-9]+"','android:versionCode="5"' -replace 'android:versionName="[^"]+"','android:versionName="0.4.1"'
 [IO.File]::WriteAllText($manifest,$text)
 $yaml=Join-Path $stage 'apktool.yml'
-$text=[IO.File]::ReadAllText($yaml).Replace('versionCode: 3','versionCode: 4').Replace('versionName: 0.3.0','versionName: 0.4.0')
+$text=[IO.File]::ReadAllText($yaml) -replace 'versionCode: [0-9]+','versionCode: 5' -replace 'versionName: [0-9.]+','versionName: 0.4.1'
 [IO.File]::WriteAllText($yaml,$text)
 $unsigned=Join-Path $workspace 'sunny-original-unsigned.apk'
 $aligned=Join-Path $workspace 'sunny-original-aligned.apk'
