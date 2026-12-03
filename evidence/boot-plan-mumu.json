@@ -1,0 +1,16 @@
+{
+  "device":"MuMu Sunny QA 127.0.0.1:16448",
+  "serverCommit":"0413551",
+  "apk":"Sunny-Rebirth-LoginFast-2026-12-03.apk",
+  "sha256":"b8357ac5e4d3f8e04d682221ba23c0bc584dfbfa56637e521e52f6eddc508eb3",
+  "loginBeforeMs":[14274],
+  "beforeScenario":"Same new APK using fallback against server without Bootstrap",
+  "loginAfterMs":[2767,2569],
+  "bootstrapAfterMs":[835,552],
+  "battle":{"chapter":50011,"beforeFightMs":2224,"afterFightMs":3703,"stars":3,"goldAward":500,"heroExp":12,"teamLevelAfter":6},
+  "javascriptErrors":0,
+  "phoneOperated":false,
+  "desktopInputUsedDuringTest":false,
+  "control":"ADB targeted emulator only",
+  "notes":"Small native sample, not p95. Login target1.1-1.5s not reached; measured2.57-2.77s."
+}

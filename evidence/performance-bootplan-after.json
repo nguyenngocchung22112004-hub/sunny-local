@@ -1,0 +1,87 @@
+{
+  "label": "bootplan-after",
+  "summary": {
+    "DailyInfo": {
+      "samples": 3,
+      "p50": 341,
+      "p95": 352
+    },
+    "GetHeros": {
+      "samples": 3,
+      "p50": 340,
+      "p95": 344
+    },
+    "Set": {
+      "samples": 3,
+      "p50": 776,
+      "p95": 777
+    },
+    "BeforeFight": {
+      "samples": 3,
+      "p50": 1042,
+      "p95": 1926
+    }
+  },
+  "results": [
+    {
+      "cmd": "DailyInfo",
+      "ms": 352,
+      "timing": "auth;dur=0, app;dur=142, queue;dur=0, db;dur=141, queries;desc=\"1\", combat;dur=0, setup;dur=0, simulation;dur=0"
+    },
+    {
+      "cmd": "GetHeros",
+      "ms": 344,
+      "timing": "auth;dur=0, app;dur=143, queue;dur=0, db;dur=142, queries;desc=\"1\", combat;dur=0, setup;dur=0, simulation;dur=0"
+    },
+    {
+      "cmd": "Set",
+      "ms": 763,
+      "timing": "auth;dur=0, app;dur=568, queue;dur=0, db;dur=567, queries;desc=\"4\", combat;dur=0, setup;dur=0, simulation;dur=0"
+    },
+    {
+      "cmd": "BeforeFight",
+      "ms": 1926,
+      "timing": "auth;dur=0, app;dur=1710, queue;dur=0, db;dur=1705, queries;desc=\"12\", combat;dur=0, setup;dur=0, simulation;dur=0"
+    },
+    {
+      "cmd": "DailyInfo",
+      "ms": 335,
+      "timing": "auth;dur=0, app;dur=142, queue;dur=0, db;dur=142, queries;desc=\"1\", combat;dur=0, setup;dur=0, simulation;dur=0"
+    },
+    {
+      "cmd": "GetHeros",
+      "ms": 335,
+      "timing": "auth;dur=0, app;dur=142, queue;dur=0, db;dur=142, queries;desc=\"1\", combat;dur=0, setup;dur=0, simulation;dur=0"
+    },
+    {
+      "cmd": "Set",
+      "ms": 777,
+      "timing": "auth;dur=0, app;dur=566, queue;dur=0, db;dur=566, queries;desc=\"4\", combat;dur=0, setup;dur=0, simulation;dur=0"
+    },
+    {
+      "cmd": "BeforeFight",
+      "ms": 1042,
+      "timing": "auth;dur=0, app;dur=851, queue;dur=0, db;dur=849, queries;desc=\"6\", combat;dur=0, setup;dur=0, simulation;dur=0"
+    },
+    {
+      "cmd": "DailyInfo",
+      "ms": 341,
+      "timing": "auth;dur=0, app;dur=142, queue;dur=0, db;dur=142, queries;desc=\"1\", combat;dur=0, setup;dur=0, simulation;dur=0"
+    },
+    {
+      "cmd": "GetHeros",
+      "ms": 340,
+      "timing": "auth;dur=0, app;dur=142, queue;dur=0, db;dur=141, queries;desc=\"1\", combat;dur=0, setup;dur=0, simulation;dur=0"
+    },
+    {
+      "cmd": "Set",
+      "ms": 776,
+      "timing": "auth;dur=0, app;dur=566, queue;dur=0, db;dur=566, queries;desc=\"4\", combat;dur=0, setup;dur=0, simulation;dur=0"
+    },
+    {
+      "cmd": "BeforeFight",
+      "ms": 1042,
+      "timing": "auth;dur=0, app;dur=852, queue;dur=0, db;dur=851, queries;desc=\"6\", combat;dur=0, setup;dur=0, simulation;dur=0"
+    }
+  ]
+}

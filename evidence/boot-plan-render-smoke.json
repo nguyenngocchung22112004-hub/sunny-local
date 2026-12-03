@@ -1,0 +1,16 @@
+{
+  "health": {
+    "ok": true,
+    "game": "Sunny Local",
+    "version": "0.3.0",
+    "storage": "postgres",
+    "protocol": "original-rebuilt"
+  },
+  "account": "renderqa20261202",
+  "httpLogin": true,
+  "originalProtocol": true,
+  "reloginSavePreserved": true,
+  "giftIdempotent": true,
+  "heroCount": 5,
+  "checked": "2026-12-03T02:02:23.822Z"
+}

@@ -44,3 +44,15 @@ Backup production riêng: cloud-1796262976559.json, không vào Git.
 Giới hạn: render.yaml chỉ là cấu hình mong muốn, không dùng nó làm bằng
 chứng vùng triển khai thật. Số đo RTT là thực tế; chưa di chuyển hạ tầng.
 Không hứa các mốc1.1–1.5s hay cold-start trong bảng ước lượng khi chưa đo.
+
+KẾT QUẢ SAU DEPLOY0413551
+HTTP5mẫu/lệnh: Login207ms; PlayerInfo338ms; DailyInfo332ms; GetHeros349ms;
+ServerInfo350ms; Bootstrap341ms (p50), không lỗi trong lần đo hoàn chỉnh.
+Signin1mẫu849ms. Auth cache hit0ms, lệnh đọc1DBcall. Chi tiết boot-http-after.
+MuMu quaADB riêng: login2mẫu2767/2569ms, baseline cùngAPK fallback14274ms.
+Khoảng5lần nhanh hơn ở so sánh nhỏ này; KHÔNG coi làp95 hoặc đạt1.1–1.5s.
+Trận1-1 mới: BeforeFight2224ms; AfterFight3703ms;3sao,500gold,heroEXP12,
+teamlevel6. Không có SUNNY JS ERROR. Đã giữ nguyên APK gốc decoded/UI.
+APK mới SHA256 b8357ac5e4d3f8e04d682221ba23c0bc584dfbfa56637e521e52f6eddc508eb3.
+ChỉADB-s127.0.0.1:16448 để cài/test; không điều khiển desktop hay điện thoại.
+APK cũ vẫn tương thích server; cần APK mới để dùng Bootstrap/prefetch.
