@@ -75,7 +75,7 @@ export class FullGame {
     this.register('MidnightGet',async(id,p)=>({key:p[0],value:(await s.system(id,'daily:'+gameCycle(s.clock())))[String(p[0])]||0}));
     this.register('SpInfo',async id=>{const a=(await this.regenerate(id)).properties;return {sp:a.sp,spTime:a.spUpdated/1000};});
     this.register('SkillUpgradeInfo',async id=>{const a=(await this.regenerate(id)).properties;return {leftCount:a.skills,lastTime:a.skillUpdated/1000};});
-    this.register('DailyInfo',async id=>({dailyCount:await s.system(id,'daily:'+gameCycle(s.clock()),{})}));
+    this.register('DailyInfo',async id=>withPlayerProjection(this,id,async()=>{const a=(await s.player(id)).properties;return {dailyCount:{...await s.system(id,'daily:'+gameCycle(s.clock()),{}),FIRST_RECHARGE:a.had_recharge_gift||0,...Object.fromEntries([5,9,11,13].map(v=>['VIP_GIFTBAG_'+v,a['had_vip'+v+'_gift']||0])),ARENA_BEAST_RANK:a.bestRank||0}};},['players','player_systems']));
     this.register('ServerInfo',async id=>withPlayerProjection(this,id,async()=>{const attr=await this.attributes(id);return {server_id:1,start_time:attr.start_time,serverInfo:{START_TIME:attr.start_time},config_version:c.version,playerInfo:{...await s.system(id,'server-info',{}),...Object.fromEntries(Object.entries(await achievementCounters(this,id)).map(([type,value])=>['PLAYER_ACHIEVEMENT_SD_COUNT_'+type,value])),PLAYER_CARD_EXPIRE_TIME:attr.card_time,MONTH_CARD_FOREVER:attr.is_card_forever,...Object.fromEntries((await s.db.all('SELECT source FROM reward_claims WHERE player=? AND cycle=?',id,'once')).filter((r:any)=>r.source.startsWith('achievement:')).map((r:any)=>['PLAYER_ACHIEVEMENT_'+r.source.split(':')[1],1]))}};},['players','wallets','player_systems','heroes','reward_claims']));
   }
 }
