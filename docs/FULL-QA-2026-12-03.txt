@@ -73,3 +73,19 @@ work/sunny-auto-cross-round3.png
 Deliverable
 Sunny-Rebirth-VIP-Language-2026-12-03.apk (personal profile, Singapore URL).
 QA build is separate and is not the personal deliverable.
+
+FOLLOW-UP UI FIXES — 2026-12-03
+- Rebuilt Cross Arena lobby and defence layout inside one bounded native panel.
+- Defence editor now shares the tested three-team hero grid with the attack selector.
+- Preserved original server commands, cooldown/buy/reward handlers and defence-save events.
+- Plain button labels strip old font tags; parchment labels use dark text.
+- Personal mode button is below game subviews and expanded city menus.
+- VN/EN text added for personal login, mode menu, team title and remaining spins.
+- Wheel rules show configured prices (50 diamonds, 10000 gold or one Sweep Coupon)
+  instead of the old fixed cross-event text.
+- Native QA on MuMu instance 3: VN mode menu, lobby, defence editor, three-team save,
+  updated defence display and wheel rules checked. CrossSetDarkArenaLineup 133ms.
+- Full suite after the logic changes: 78 tests, 77 passed, 0 failed, 1 migration-fixture skip.
+- Known limitations from above still apply to untested branches and baked English artwork.
+  The Cross lobby/defence clipping and static wheel rule cost noted above are now addressed.
+- New personal APK: Sunny-Rebirth-UI-Fix-2026-12-03.apk.
