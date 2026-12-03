@@ -1,0 +1,47 @@
+PHA 3 — HOÀN TẤT CHUYỂN SINGAPORE — 03/12/2026 (Asia/Saigon)
+
+Dịch vụ đang dùng:
+- Render sunny-singapore, Singapore, Node 22.23.2, plan Free.
+- URL: https://sunny-singapore.onrender.com
+- Render service: srv-dc8d7uijnfac73dgerf0; workspace Chung's workspace.
+- Supabase sunny-singapore: rbpenpsksvigddsxgwfz, ap-southeast-1.
+- Kết nối session pooler bằng sunny_service, verify-full với Supabase CA.
+- Mã server: 0ed7ce5; MAINTENANCE_MODE=false sau khi chốt dữ liệu.
+
+Bảo toàn dữ liệu:
+- Nguồn Render Oregon srv-dc7ackd9el5s73ctlp20 đã MAINTENANCE_MODE=true; HTTP RPC trả 503.
+- Nguồn Supabase Sydney pmpbgybtcqcjgpfuphyu được giữ nguyên để dự phòng.
+- Sao lưu cuối sau khi chặn ghi: backups/cloud-1796265083503.json và backups/sunny-region-1796265083958.dump.
+- Dump cuối: 90994 bytes; SHA256 24d1b7ab58ef9667c5a4ac849c9a462a341b6847aceb610459de5c545ba7bb4a.
+- Đối chiếu trước mở ghi: cả 24 bảng khớp từng row, gồm 36 sessions; accounts_id_seq và RLS khớp.
+- 24 bảng đích thuộc sunny_service và bật RLS.
+- Bản phục hồi thử giữ ở schema sunny_preflight_20261203; không xóa dữ liệu nguồn.
+- Bằng chứng riêng: backups/singapore-parity.json. Các backup/config chứa bí mật được gitignore.
+
+Giữ ấm:
+- Supabase pg_cron + pg_net; job sunny-render-keepwarm mỗi 10 phút GET /health trên URL Singapore.
+- Job mới active=true, request thử HTTP 200, không timeout/error.
+- Job nguồn active=false bằng cron.alter_job, để dịch vụ cũ có thể ngủ.
+- Không tạo dịch vụ trả phí. Gói Free vẫn chịu hạn mức, thời gian ngủ và giới hạn nhà cung cấp.
+
+Kiểm thử:
+- Bộ test: 71 passed, 0 failed, 1 skipped (SQLite và PostgreSQL17 Docker; PG_SSL=disable chỉ localhost).
+- HTTP Singapore: signin 412ms; Login 81ms; Bootstrap 138ms; PlayerInfo 82ms; DailyInfo 95ms; GetHeros 93ms.
+- MuMu Sunny QA, ADB 127.0.0.1:16448, không test trên điện thoại và không điều khiển desktop.
+- APK gốc đóng lại với URL Singapore, giữ tài khoản sunnycaptain và đăng nhập điền sẵn.
+- MuMu đăng nhập 1753ms; đăng nhập lại sau mở lại app 1942ms.
+- Campaign 1-1: BeforeFight 173ms; AfterFight 1518ms; thắng 3 sao, +500 vàng, hero EXP+12.
+- Database fight_records: campaign/done/stars=3.
+- Sau mở lại app: level6, vàng991095099, stone999844099, SP148; kết quả lưu bền vững.
+- Đây là số đo mẫu, không phải cam kết mọi lần đều đạt cùng tốc độ.
+
+APK:
+- Sunny-Rebirth-Singapore-2026-12-03.apk (192624609 bytes).
+- SHA256 99c5169770bbd64743f737ca08b9323a1bd27d4eea67006b1b4b9a37f43dbad8.
+- Đã cài -r trên MuMu, để game mở ở màn chính sau kiểm tra.
+- APK cũ dùng URL Oregon cần đổi server sang URL Singapore hoặc cài bản mới.
+
+Quay lại khi cần:
+- Không mở ghi nguồn ngay: tiến độ mới hiện nằm ở Singapore; phải sao lưu và đồng bộ ngược trước để tránh mất tiến độ.
+- Cấu hình nguồn cũ giữ riêng ở backups/source-oregon.env và backups/personal-login-oregon.json.
+- Cấu hình chạy local đã đổi sang Singapore. Không commit mật khẩu/CA/profile cá nhân.
