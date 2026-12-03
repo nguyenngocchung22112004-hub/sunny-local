@@ -1,0 +1,75 @@
+SUNNY FULL QA — 2026-12-03 (Asia/Saigon)
+
+Scope
+MuMu only. Dedicated instance 3: Sunny QA Auto, ADB 127.0.0.1:16480.
+No physical phone was used. Economic QA actions used sunnyqa1203 (id 5).
+Live backend: https://sunny-singapore.onrender.com ; Supabase Singapore.
+
+Fixed in this QA cycle
+- VN/EN switching no longer calls the obsolete SDK logout; saved language survives restart.
+- Missing/empty translation strings fall back to English; invalid language codes rejected.
+- Generic 400 responses display the actual server message.
+- VIP13 guaranteed gift accepts the original one-row positive-weight drop table.
+- First Voyage and VIP gift flags remain permanent across daily refresh/rollover.
+- Gift entry refreshes player flags before opening the next eligible gift.
+- Cross Arena attack selector has three distinct teams, max five heroes each, no duplicates.
+- Cross selector native nodes are retained by their owner (fixes invalid NativeObject).
+- Paid VIP tavern summon result no longer incorrectly says free.
+
+Native checks actually exercised
+- QA login, app restart and saved progress.
+- VN to EN and EN to VN, confirmation/restart and translated city labels.
+- Sound setting toggle (UI only; actual audio not listened to).
+- Campaign 1-1: three waves, win, three stars and saved reward.
+- First Voyage: blocked before first quest, claimed after clear.
+- VIP5/9/11/13 gifts claimed sequentially; inventory and wallet rewards observed.
+  ReceiveVipGiftBag round trips: 145,147,133,136ms (four individual samples).
+- VIP tavern SS.RARE: 3000 diamonds debited per pull, five Kuma/Ace fragments returned.
+  First observed BuyBox round trip: 186ms. Fixed result text verified in final QA APK.
+- Sign-in VIP bonus, Captain level-five reward and First Voyage event reward.
+- Seven shop tabs, one equipment purchase and sold-out state.
+- Bag: potion sale credited 300 gold; Jinbe fragments summoned a new hero.
+- Hero attributes, skill, Devil Fruit and empty Dial screens opened.
+- Wheel: 50 diamonds debited, 1000 gold awarded.
+- Lost Tower: battle win and chest reward. AfterTowerFight 1618ms; OpenTowerBox 121ms.
+- Cross Arena: all three five-hero parties selected; replay won two rounds;
+  rank 31 to 29, hourly reward 150 to 175.
+  CrossSetDarkArenaLineup 132ms; CrossDarkArenaFight 3397ms.
+- Guild: joined QA guild, members/mercenary screens, war battle win, 8000 gold credited.
+  AfterGroupFight 1669ms.
+- Expedition: first battle win, first chest 3000 gold and three beers.
+  AfterNinjaFight 2113ms.
+Timing figures are individual warm-server samples, not a percentile benchmark.
+
+Automated verification
+- Final full suite: 77 tests, 76 passed, 0 failed, 1 skipped.
+- Skipped migration restore test requires a separate migration fixture;
+  migration backup/restore/parity was separately checked in the preceding migration work.
+- VIP tests cover ranks 0-14, insufficient rank, duplicate reward prevention,
+  First Voyage gate and permanent flags surviving a daily rollover.
+- Live Render authenticated read/state smoke: 31 commands passed.
+- APK build includes zipalign and apksigner verification.
+
+Coverage limits / known presentation issues
+This is representative end-to-end QA, not proof of every feature combination.
+- Bundled artwork, personal login and some old labels remain English.
+- Cross Arena lobby/defence still has some clipped/overlapping HUD elements;
+  the attack party selector and actual battle were repaired and tested.
+- Wheel rules contain a static 100-cost string while the actual button/server charge 50.
+- Normal/Dark Arena, Stronghold, Sabaody and every enhancement/awakening branch
+  were not all replayed manually in this cycle; related server tests/read checks ran.
+- All seven language packs were not manually played through.
+- No real payment transaction or public chat message was sent.
+- No exhaustive offline/reconnect, seasonal timer or long-duration soak test.
+
+Evidence
+work/fullqa-final-tests.log
+backups/fullqa-read-smoke.json (private authenticated test evidence)
+work/sunny-fullqa-contact.png
+work/sunny-auto-vietnamese-city.png
+work/sunny-auto-ssr-final.png
+work/sunny-auto-cross-round3.png
+
+Deliverable
+Sunny-Rebirth-VIP-Language-2026-12-03.apk (personal profile, Singapore URL).
+QA build is separate and is not the personal deliverable.
