@@ -1,5 +1,5 @@
 import {createHash} from 'node:crypto';
-const ddl=`
+export const domainSchema=`
 CREATE TABLE IF NOT EXISTS schema_versions(version INTEGER PRIMARY KEY, name TEXT NOT NULL, checksum TEXT NOT NULL, applied BIGINT NOT NULL);
 CREATE TABLE IF NOT EXISTS players(id BIGINT PRIMARY KEY, account BIGINT UNIQUE REFERENCES accounts(id), name TEXT NOT NULL, revision BIGINT NOT NULL DEFAULT 0, properties TEXT NOT NULL, created BIGINT NOT NULL);
 CREATE TABLE IF NOT EXISTS wallets(player BIGINT NOT NULL REFERENCES players(id), currency TEXT NOT NULL, amount BIGINT NOT NULL CHECK(amount>=0), PRIMARY KEY(player,currency));
@@ -25,13 +25,17 @@ CREATE INDEX IF NOT EXISTS ledger_player_idx ON economy_ledger(player,created);
 CREATE INDEX IF NOT EXISTS fights_player_idx ON fight_records(player,status);
 CREATE INDEX IF NOT EXISTS jobs_due_idx ON scheduled_jobs(completed,due);
 `;
+export const migrationChecksum=createHash('sha256').update(domainSchema).digest('hex');
 export async function migrateDomain(db:any){
   await db.transaction(async()=>{
-    await db.exec(ddl);
-    const checksum=createHash('sha256').update(ddl).digest('hex');
+    const checksumNow=createHash('sha256').update(domainSchema).digest('hex');
+    const exists=db.kind==='postgres'?await db.get('SELECT to_regclass(?) AS name',db.schema+'.schema_versions'):await db.get("SELECT name FROM sqlite_master WHERE type='table' AND name='schema_versions'");
+    if(exists?.name){const applied=await db.get('SELECT checksum FROM '+(db.kind==='postgres'?db.schema+'.':'')+'schema_versions WHERE version=?',2);if(applied){if(applied.checksum!==checksumNow)throw Error('Migration checksum mismatch; add a new migration instead of editing an applied migration');return;}}
+    await db.exec(domainSchema);
+    const checksum=createHash('sha256').update(domainSchema).digest('hex');
     const prior=await db.get('SELECT checksum FROM schema_versions WHERE version=?',2);
     if(prior&&prior.checksum!==checksum)throw Error('Migration checksum mismatch; add a new migration instead of editing an applied migration');
     if(!prior)await db.run('INSERT INTO schema_versions VALUES(?,?,?,?)',2,'normalized-game-state',checksum,Date.now());
-    if(db.kind==='postgres')for(const table of ['players','wallets','heroes','inventory','lineups','chapter_progress','player_systems','reward_claims','economy_ledger','migration_snapshots','role_names','game_mail','game_events','guilds','guild_members','bot_profiles','arena_entries','fight_records','scheduled_jobs','schema_versions'])await db.exec('ALTER TABLE '+table+' ENABLE ROW LEVEL SECURITY');
+    if(db.kind==='postgres')await db.exec(['players','wallets','heroes','inventory','lineups','chapter_progress','player_systems','reward_claims','economy_ledger','migration_snapshots','role_names','game_mail','game_events','guilds','guild_members','bot_profiles','arena_entries','fight_records','scheduled_jobs','schema_versions'].map(table=>'ALTER TABLE '+table+' ENABLE ROW LEVEL SECURITY;').join(''));
   });
 }

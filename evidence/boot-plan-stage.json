@@ -1,0 +1,20 @@
+{
+  "readyMs": 3918,
+  "boot": {
+    "queries": 5,
+    "dbMs": 1912,
+    "queueMs": 0,
+    "cacheHits": 0,
+    "totalMs": 3869
+  },
+  "bootstrap": {
+    "queries": 1,
+    "dbMs": 246,
+    "queueMs": 0,
+    "cacheHits": 0,
+    "totalMs": 253
+  },
+  "parity": true,
+  "productionUnchanged": true,
+  "tls": true
+}

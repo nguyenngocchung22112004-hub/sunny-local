@@ -1,7 +1,9 @@
 import { openDatabase } from './storage.ts';
-import { randomBytes, randomInt, scryptSync, timingSafeEqual, createHash } from 'node:crypto';
+import { randomBytes, randomInt, scrypt, timingSafeEqual, createHash } from 'node:crypto';
 import { readFileSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
+import {promisify} from 'node:util';
+const hashPassword=promisify(scrypt);
 import {FullGame} from './domain/game.ts';
 import {refreshScheduledRankings} from './domain/jobs.ts';
 import {commandPolicy,rankingChanges} from './domain/command-policy.ts';
@@ -12,6 +14,9 @@ export class LocalGame {
   db: any; config: any; chapters: any[];
   full:FullGame|undefined;
   constructor(dbPath: string, configPath: string,options:{fullGame?:boolean,schema?:string}={}) { this.ready=this.initialize(dbPath,configPath,options); }
+  bootMetrics:any;
+  sessionCache=new Map<string,{account:number,expires:number,cachedUntil:number}>();
+  cacheSession(token:string,account:number,expires:number){const now=Date.now();for(const [k,v] of this.sessionCache)if(v.cachedUntil<=now||v.expires<=now)this.sessionCache.delete(k);if(this.sessionCache.size>=500)this.sessionCache.delete(this.sessionCache.keys().next().value!);this.sessionCache.set(token,{account,expires,cachedUntil:Math.min(expires,now+60000)});}
   ready: Promise<void>;
   async initialize(dbPath:string,configPath:string,options:{fullGame?:boolean,schema?:string}) {
     if(!/^postgres(ql)?:/.test(dbPath))mkdirSync(dirname(dbPath), {recursive:true});
@@ -19,10 +24,10 @@ export class LocalGame {
     this.chapters=this.config.chapter.filter((c:any)=>c.difficult===1&&c.id>=50011&&c.id<=50015).sort((a:any,b:any)=>a.id-b.id);
     if(this.chapters.length!==5) throw Error('Expected five configured PvE chapters');
     this.db=await openDatabase(dbPath,{schema:options.schema});
-    await this.db.initialize();
-    if(options.fullGame??process.env.FULL_GAME_ENABLED==='true'){this.full=new FullGame(this.db,this.config);await this.full.initialize();}
+    const initialize=async()=>{await this.db.initialize();
+    if(options.fullGame??process.env.FULL_GAME_ENABLED==='true'){this.full=new FullGame(this.db,this.config);await this.full.initialize();}};const boot=await this.db.measure(()=>this.db.kind==='postgres'?this.db.transaction(initialize):initialize());this.bootMetrics=boot.metrics;
   }
-  async close(){await this.ready;await this.db.close();}
+  async close(){await this.ready;this.sessionCache.clear();await this.db.close();}
   async transaction(fn:()=>any){return this.db.transaction(fn);}
 
   initial(name:string){return {name,gold:3000,teamExp:0,lineup:[11010,11060,11050],heroes:[11010,11060,11050,11030,11040].map(id=>({id,level:1,exp:0})),stars:{},items:{},created:Date.now()};}
@@ -36,16 +41,17 @@ export class LocalGame {
     let user:any=await this.db.get('SELECT * FROM accounts WHERE name=?',name);
     if(api==='signup'){
       if(user)fail('Account already exists');
-      const salt=randomBytes(16).toString('hex'),hash=scryptSync(password,salt,32).toString('hex');
+      const salt=randomBytes(16).toString('hex'),hash=Buffer.from(await hashPassword(password,salt,32) as Buffer).toString('hex');
       const id=await this.transaction(async()=>{const r=await this.db.run('INSERT INTO accounts(name,salt,password) VALUES(?,?,?) RETURNING id',name,salt,hash),save=this.initial(name);await this.db.run('INSERT INTO saves VALUES(?,?)',r.lastInsertRowid,JSON.stringify(save));if(this.full)await this.full.store.importLegacy(Number(r.lastInsertRowid),save);return Number(r.lastInsertRowid);});
       user={id};
-    }else if(!user||!timingSafeEqual(scryptSync(password,user.salt,32),Buffer.from(user.password,'hex')))fail('Wrong account or password');
+    }else if(!user||!timingSafeEqual(await hashPassword(password,user.salt,32) as Buffer,Buffer.from(user.password,'hex')))fail('Wrong account or password');
     const token=randomBytes(32).toString('hex');
-    await this.db.run('INSERT INTO sessions VALUES(?,?,?)',this.hash(token),user.id,Date.now()+86400000);
+    const expires=Date.now()+86400000;await this.db.autocommit('INSERT INTO sessions VALUES(?,?,?)',this.hash(token),user.id,expires);this.cacheSession(this.hash(token),Number(user.id),expires);
     return [Number(user.id),token];
   }
   hash(token:string){return createHash('sha256').update(token).digest('hex');}
-  async identify(id:any,token:any){await this.ready;if(!Number.isSafeInteger(id)||typeof token!=='string'||token.length!==64)fail('Invalid session');const s:any=await this.db.get('SELECT account FROM sessions WHERE token=? AND expires>?',this.hash(token),Date.now());if(!s||Number(s.account)!==id)fail('Session expired; sign in again');return id;}
+  async identify(id:any,token:any){await this.ready;if(!Number.isSafeInteger(id)||typeof token!=='string'||token.length!==64)fail('Invalid session');const key=this.hash(token),now=Date.now(),cached=this.sessionCache.get(key);if(cached&&cached.cachedUntil>now&&cached.expires>now){if(cached.account!==id)fail('Invalid session');return id;}this.sessionCache.delete(key);const s=await this.db.get('SELECT account,expires FROM sessions WHERE token=? AND expires>?',key,now);if(!s||Number(s.account)!==id)fail('Session expired; sign in again');this.cacheSession(key,id,Number(s.expires));return id;}
+
   async load(id:number){await this.ready;const r:any=await this.db.get('SELECT json FROM saves WHERE account=?',id);if(!r)fail('No player save');return JSON.parse(r.json);}
   async save(id:number,s:any){await this.db.run('UPDATE saves SET json=? WHERE account=?',JSON.stringify(s),id);if(this.full)await this.full.store.mirrorLegacy(id,s);}
   async view(id:number){const s=await this.load(id);return {...s,chapters:this.chapters.map((c:any,i:number)=>({id:c.id,name:c.name,gold:c.coin,heroExp:c.hero_exp,teamExp:c.team_exp,stars:s.stars[c.id]||0,unlocked:i===0||!!s.stars[this.chapters[i-1].id]})),heroes:s.heroes.map((h:any)=>({...h,name:this.config.hero.find((x:any)=>x.id===h.id).name,upgradeCost:h.level*100,maxLevel:20}))};}
@@ -55,8 +61,8 @@ export class LocalGame {
   }
   async dispatchCommand(id:number,cmd:string,p:any[]){
     await this.ready;if(!this.full)return {data:await this.command(id,cmd,p),events:[],pushes:[]};
-    if(cmd==='Time')return {data:await this.command(id,cmd,p),events:[],pushes:[]};
-    const policy=commandPolicy(cmd),run=policy.readOnly?this.db.read:this.db.transaction;
+    if(cmd==='Time'||cmd==='Login')return {data:await this.command(id,cmd,p),events:[],pushes:[]};
+    const policy=commandPolicy(cmd),single=['PlayerInfo','BagInfo','GetHeros','GetLastGuide','GetLastDialog','GetSecrets','ChapterInfo','BeastInfo','Get','DailyGet','MidnightGet','DailyInfo','GetFaceBookUrl','GetLvRewardInfo','LanternInfo','Bootstrap','ServerInfo','GetAllEventsProcess'].includes(cmd),run=policy.readOnly?(single?this.db.readSingle:this.db.read):this.db.transaction;
     return run(async()=>{
       const before=policy.effects==='none'?null:await this.full!.snapshot(id,policy.effects);
       if(policy.regenerate)await this.full!.regenerate(id);

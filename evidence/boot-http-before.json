@@ -1,0 +1,86 @@
+{
+  "label": "before",
+  "failures": [],
+  "results": [
+    {
+      "command": "signin",
+      "ms": 2277,
+      "timing": null
+    },
+    {
+      "command": "Login",
+      "ms": 1208,
+      "timing": "app;dur=574, queue;dur=0, db;dur=571, queries;desc=\"4\", combat;dur=0, setup;dur=0, simulation;dur=0"
+    },
+    {
+      "command": "PlayerInfo",
+      "ms": 1188,
+      "timing": "app;dur=570, queue;dur=0, db;dur=569, queries;desc=\"4\", combat;dur=0, setup;dur=0, simulation;dur=0"
+    },
+    {
+      "command": "DailyInfo",
+      "ms": 1058,
+      "timing": "app;dur=426, queue;dur=0, db;dur=283, queries;desc=\"2\", combat;dur=0, setup;dur=0, simulation;dur=0"
+    },
+    {
+      "command": "GetHeros",
+      "ms": 1100,
+      "timing": "app;dur=476, queue;dur=0, db;dur=283, queries;desc=\"2\", combat;dur=0, setup;dur=0, simulation;dur=0"
+    },
+    {
+      "command": "ServerInfo",
+      "ms": 1483,
+      "timing": "app;dur=851, queue;dur=0, db;dur=283, queries;desc=\"2\", combat;dur=0, setup;dur=0, simulation;dur=0"
+    },
+    {
+      "command": "Login",
+      "ms": 1057,
+      "timing": "app;dur=426, queue;dur=0, db;dur=425, queries;desc=\"3\", combat;dur=0, setup;dur=0, simulation;dur=0"
+    },
+    {
+      "command": "PlayerInfo",
+      "ms": 1195,
+      "timing": "app;dur=568, queue;dur=0, db;dur=568, queries;desc=\"4\", combat;dur=0, setup;dur=0, simulation;dur=0"
+    },
+    {
+      "command": "DailyInfo",
+      "ms": 1050,
+      "timing": "app;dur=426, queue;dur=0, db;dur=284, queries;desc=\"2\", combat;dur=0, setup;dur=0, simulation;dur=0"
+    },
+    {
+      "command": "GetHeros",
+      "ms": 1047,
+      "timing": "app;dur=426, queue;dur=0, db;dur=284, queries;desc=\"2\", combat;dur=0, setup;dur=0, simulation;dur=0"
+    },
+    {
+      "command": "ServerInfo",
+      "ms": 1505,
+      "timing": "app;dur=852, queue;dur=0, db;dur=284, queries;desc=\"2\", combat;dur=0, setup;dur=0, simulation;dur=0"
+    },
+    {
+      "command": "Login",
+      "ms": 1057,
+      "timing": "app;dur=426, queue;dur=0, db;dur=425, queries;desc=\"3\", combat;dur=0, setup;dur=0, simulation;dur=0"
+    },
+    {
+      "command": "PlayerInfo",
+      "ms": 1179,
+      "timing": "app;dur=568, queue;dur=0, db;dur=567, queries;desc=\"4\", combat;dur=0, setup;dur=0, simulation;dur=0"
+    },
+    {
+      "command": "DailyInfo",
+      "ms": 1045,
+      "timing": "app;dur=425, queue;dur=0, db;dur=283, queries;desc=\"2\", combat;dur=0, setup;dur=0, simulation;dur=0"
+    },
+    {
+      "command": "GetHeros",
+      "ms": 1060,
+      "timing": "app;dur=426, queue;dur=0, db;dur=283, queries;desc=\"2\", combat;dur=0, setup;dur=0, simulation;dur=0"
+    },
+    {
+      "command": "ServerInfo",
+      "ms": 1480,
+      "timing": "app;dur=852, queue;dur=0, db;dur=283, queries;desc=\"2\", combat;dur=0, setup;dur=0, simulation;dur=0"
+    }
+  ]
+}

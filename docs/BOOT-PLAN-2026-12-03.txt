@@ -1,0 +1,46 @@
+KẾ HOẠCH TỐI ƯU BOOT/AUTH/LOGIN — 03/12/2026
+Phạm vi: Pha1 + Pha2. Không đổi gói Render, vùng database, secret hay CA.
+Pha3 (ping giữ ấm/di chuyển Supabase/nâng gói) chưa thực hiện.
+
+Server: pool giữ idle5phút, TCP keepalive; single SELECT auto-commit trên
+session/direct pool, port6543 vẫn dùng transaction+SET LOCAL. read nhiều
+câu giữ REPEATABLE READ. Singleton HTTP packets[] đi qua singleRead đúng.
+Session cache chỉ hash token, tối đa500, TTL60giây và không vượt expires;
+revocation trực tiếp DB có thể mất tối đaTTL để phản ánh. close xóa cache.
+Auth dùng async scrypt, giữ nguyên hash/password cũ. Auth timing có header.
+Login không query; PlayerInfo tính regen thuần, không ghi; mutation/SpInfo
+vẫn ghi regen. BagInfo một SELECT. ServerInfo/EventsProcess một projection.
+
+Boot: toàn bộ initialize PostgreSQL cùng transaction advisory cũ; baseDDL
+và dọn session cùng lượt. Warm manifest bắt lỗi thiếu migration/legacy/
+guide/bot/event/job hoặc war chưa settle và quay về full catch-up. Bot cache
+không dùng dữ liệu trước seed. Job guild refresh khi war thay xếp hạng.
+Migrations kiểm tra checksum với schema qualified. Không đổi config_version.
+Engine checksum/compile lazy ở trận đầu, vẫn kiểm tra SHA256 đầy đủ.
+
+Bootstrap:1SELECT lấy các row liên quan, format qua handler cũ trên view
+SQLite :memory: read-only riêng cho request; không tải account/session/hash.
+FK chỉ tắt trên view partial này; không tắt trên database game. View đóng
+ngay sau response, không giữ cache server. CPU/view memory được đo staging.
+Client dùng cache one-shot theo command+params, clear khi ghi/disconnect;
+epoch chặn response muộn khôi phục cache cũ. Server cũ fallback không kẹt.
+Signin thử auth trước, wake chỉ khi lỗi mạng; không tự gửi lại signup.
+Không sửa work/decoded. Không thêm dependency. APK cũ vẫn dùng server được.
+
+Kiểm thử:71/71 qua với SQLite, Docker PG, migration database rỗng. Có
+HTTP single-batch query budget, cache identity/expiry, Bootstrap parity cả
+membership/blacklist, readonly/cache epoch, lazy checksum, war rank regression.
+Audit read-only độc lập phát hiện6vấn đề, đã sửa và audit lại không còn blocker.
+
+Số đo: warm PostgreSQL local5driver calls (lần đầu39), bots30/events6/jobs4.
+Supabase staging ready3918ms, DBcalls5/db1912ms; còn TLS+CPU nên KHÔNG coi
+mốc<1s của kế hoạch là đã đạt. Bootstrap1call/253ms, parity và TLS đúng,
+production accounts/saves giữ nguyên. Phép đo stage trong boot-plan-stage.json.
+Trước deploy: node HTTP3mẫu (boot-http-before.json), DailyInfo1050ms,
+GetHeros1060ms, ServerInfo1483ms, Login1057ms, PlayerInfo1188ms (p50).
+MuMu cùng APK mới, server cũ không Bootstrap: fallback vào thành14274ms.
+Backup production riêng: cloud-1796262976559.json, không vào Git.
+
+Giới hạn: render.yaml chỉ là cấu hình mong muốn, không dùng nó làm bằng
+chứng vùng triển khai thật. Số đo RTT là thực tế; chưa di chuyển hạ tầng.
+Không hứa các mốc1.1–1.5s hay cold-start trong bảng ước lượng khi chưa đo.
