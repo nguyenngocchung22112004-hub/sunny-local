@@ -18,6 +18,7 @@ export function createCombatContext(raw:any,globals:any={}){
  const eventBus={addListener:()=>{},removeListener:()=>{},removeListenerByDelgate:()=>{},dispatchEvent:()=>{}};
  const context=createContext(constants.DONT_CONTEXTIFY);Object.assign(context,{UBYTE_MAX:256,USHORT_MAX:65536,UINT_MAX:4294967296,cc,Config,LANSTR:{},Cache:{getServerTime:()=>0},WINSIZE:{width:1136,height:640},BATTLE_POSITION:{x:-392,y:250},EventDispatcher:{shared:()=>eventBus},EventConst:{moneyDroped:'money',itemDroped:'item'},FightDataManager:{instance:()=>({getSkillEffectInfo:(id:number)=>Config.skillEffect[id]})},NumUnit:{prompts:(message:string)=>{throw Error(message);}},output:null,...globals});
  getEngineScript(raw).runInContext(context,{timeout:5000});
+ if(raw.__sunnyWhoWho)new Script('Hero.heroLimit2.push(11600);').runInContext(context);
  return context;
 }
 const adapterScript=new Script(`

@@ -8,7 +8,7 @@ export function startGateway(options:any={}){
  const root=dirname(fileURLToPath(import.meta.url)),url=process.env.PUBLIC_URL||process.env.RENDER_EXTERNAL_URL;
  const legacy=startServer({listen:false,db:options.legacyDb,schema:options.legacySchema,fullGame:options.fullGame});
  const enabled=!!(options.contentDb||process.env.CONTENT_2023_SCHEMA);
- const modern=enabled?startServer({listen:false,db:options.contentDb,config:join(root,'assets','2023','ConfigData-en.json'),schema:options.contentSchema||process.env.CONTENT_2023_SCHEMA,pathPrefix:'/2023',fullGame:options.fullGame,publicUrl:url?url+'/2023':undefined}):null;
+ const modern=enabled?startServer({listen:false,db:options.contentDb,config:join(root,'assets','2023',(options.whoWho??process.env.WHOSWHO_ENABLED==='true')?'ConfigData-whoswho.json':'ConfigData-en.json'),schema:options.contentSchema||process.env.CONTENT_2023_SCHEMA,pathPrefix:'/2023',fullGame:options.fullGame,publicUrl:url?url+'/2023':undefined}):null;
  let modernFailure=false;
  legacy.server.on('error',()=>server.emit('error',Error('Legacy database unavailable')));
  modern?.server.on('error',()=>{modernFailure=true;console.error('2023 content unavailable; legacy remains online');});

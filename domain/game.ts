@@ -1,3 +1,4 @@
+import {registerWhoWho} from './whoswho.ts';
 import {endlessResetInfo} from './endless-reset.ts';
 import {restoreWarmBoot} from './boot.ts';
 import {registerBootstrap,withPlayerProjection} from './bootstrap.ts';
@@ -30,7 +31,7 @@ export function computeRegeneratedProperties(config:GameConfig,properties:any,no
 export class FullGame {
   store:PlayerStore;config:GameConfig;handlers:Map<string,(id:number,p:any[])=>Promise<any>>=new Map();
   bots:Map<number,any>=new Map();
-  constructor(db:any,raw:any,clock=Date.now){this.config=new GameConfig(raw);this.store=new PlayerStore(db,this.config,clock);this.registerCore();registerHeroes(this);registerRewards(this);registerCampaign(this);registerEconomy(this);registerTraits(this);registerArena(this);registerMissions(this);registerSchool(this);registerGuilds(this);registerEvents(this);registerTower(this);registerEndless(this);registerExpedition(this);registerSocial(this);registerMercenary(this);registerMining(this);registerLottery(this);registerWar(this);registerBootstrap(this);}
+  constructor(db:any,raw:any,clock=Date.now){this.config=new GameConfig(raw);this.store=new PlayerStore(db,this.config,clock);this.registerCore();registerHeroes(this);registerRewards(this);registerCampaign(this);registerEconomy(this);registerTraits(this);registerArena(this);registerMissions(this);registerSchool(this);registerGuilds(this);registerEvents(this);registerTower(this);registerEndless(this);registerExpedition(this);registerSocial(this);registerMercenary(this);registerMining(this);registerLottery(this);registerWar(this);registerBootstrap(this);registerWhoWho(this);}
   async initialize(){await this.store.db.transaction(async()=>{if(await restoreWarmBoot(this))return;await this.store.initialize();await seedBots(this);await loadBotCache(this);await seedEvents(this);await runScheduledJobs(this);});}
   register(name:string,handler:(id:number,p:any[])=>Promise<any>){requireValue(!this.handlers.has(name),'Duplicate command handler: '+name);this.handlers.set(name,handler);}
   async command(id:number,name:string,p:any[]){const handler=this.handlers.get(name);requireValue(handler,'Unsupported game command: '+name);return handler(id,p);}
