@@ -8,6 +8,10 @@ function buildWhoWho(base){
  const skillSources=[11280,21281,21282,21283,21284,21285,31281,31282,31283],skillIds=[11600,21601,21602,21603,21604,21605,31601,31602,31603];
  skillSources.forEach((old,i)=>{const id=skillIds[i],s=row('skill',old);s.id=id;s.img_id=String(i?21600+Math.min(i,5):11600);add('skill',s);for(const e of base.skill_effect.filter(e=>e.id===old))c.skill_effect.push({...e,id,caster_effect_id:0});if(i)h['skill_id_'+i]=id;});
  add('hero',h);
+ for(const [icon_id,type1,type2] of [[11600,1,0],[11601,0,1]]){
+  if(c.player_head.some(x=>Number(x.icon_id)===icon_id))throw Error('Occupied portrait '+icon_id);
+  c.player_head.push({scale:1,itme_id:0,icon_id,hero_id:11600,type1,type2,type3:0});
+ }
  c.hero_quality.push(...base.hero_quality.filter(x=>x.hero_id===11280).map(x=>({...x,hero_id:11600})));
  add('item',{...row('item',21280),id:21600,icon_id:'11600',merge_id:11600,name:"Who's-Who shards",desc:"Collect shards to recruit and awaken Who's-Who.",function:'Win five story battles each day to claim 20 shards.'});
  function skill(id,patch){Object.assign(c.skill.find(x=>x.id===id),patch);}

@@ -30,7 +30,9 @@ test('free hero and daily shards survive retries/restarts; verified wins count o
  const dir=mkdtempSync(join(tmpdir(),'sunny-whoswho-')),db=join(dir,'qa.sqlite');let game=new LocalGame(db,config,{fullGame:true});let now=Date.parse('2026-12-04T12:00:00+07:00');
  try{
   const [id]=await game.auth('signup',['whoswhoqa','qa-password']);let s=game.full!.store;s.clock=()=>now;
+  await assert.rejects(()=>game.command(id,'ChangeIcon',[11600]));
   const [gift,retry]=await Promise.all([game.command(id,'ClaimWhoWho',[]),game.command(id,'ClaimWhoWho',[])]);assert.deepEqual(retry,gift);assert.deepEqual(await game.command(id,'ClaimWhoWho',[]),gift);assert.equal((await s.heroes(id)).filter(h=>h.id===11600).length,1);assert.equal((await s.hero(id,11600)).quality,1);
+  await game.command(id,'ChangeIcon',[11600]);assert.equal((await s.player(id)).properties.icon,11600);await assert.rejects(()=>game.command(id,'ChangeIcon',[11601]));
   await assert.rejects(()=>game.command(id,'ClaimWhoWhoDaily',[]));
   await s.mutate(id,async()=>{const p=await s.player(id);p.properties.teamExp=100000000;p.properties.sp=1000;await s.updatePlayer(id,p.properties);const h=await s.hero(id,11600);h.level=90;h.quality=10;h.skills=[90,90,90,90];await s.saveHero(id,h);await s.change(id,'fixture',{items:[{kind:'item',id:40010,amount:1}]});});
   const lost=await game.command(id,'BeforeFight',[50011,1,'11600']);await game.command(id,'AfterFight',[lost.sign,false,0,[]]);assert.equal((await game.command(id,'WhoWhoInfo',[])).wins,0);
@@ -73,5 +75,6 @@ test('awakening verifies all three quests and rolls back missing material costs'
   // Bounty rewards can already contain some of these Poneglyphs. Give only the missing pieces.
   const owned=await s.items(id,'equip');await s.change(id,'fixture',{items:String(cfg.awake_equip_id).split(',').map(Number).filter(x=>!owned.some(o=>o.id===x)).map(x=>({kind:'equip',id:x,amount:1}))});
   await game.command(id,'UpgradeQuality',[11600]);const hero=await s.hero(id,11600);assert.equal(hero.quality,12);assert.equal(hero.awake,1);assert.equal(hero.skills[4],1);assert.equal((await s.items(id)).find(x=>x.id===21600),undefined);
+  await game.command(id,'ChangeIcon',[11601]);assert.equal((await s.player(id)).properties.icon,11601);
  }finally{await game.close();rmSync(dir,{recursive:true,force:true});}
 });

@@ -7,6 +7,8 @@ $java='C:/Program Files/Android/Android Studio/jbr/bin'
 $buildTools=Join-Path $env:LOCALAPPDATA 'Android/Sdk/build-tools/35.0.0'
 function Check-Exit {if($LASTEXITCODE -ne 0){throw 'Build tool failed'}}
 & node (Join-Path $PSScriptRoot 'verify-2023-assets.cjs'); Check-Exit
+& node --check (Join-Path $project 'client/WhoWho.js'); Check-Exit
+& node --check (Join-Path $project 'client/Original.js'); Check-Exit
 & node (Join-Path $PSScriptRoot 'prepare-whoswho.cjs'); Check-Exit
 & node (Join-Path $PSScriptRoot 'package-whoswho.cjs') $stage; Check-Exit
 $profileFile=if($ProfilePath){$ProfilePath}else{Join-Path $project 'personal-login.json'}
